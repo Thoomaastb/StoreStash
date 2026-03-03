@@ -1,18 +1,19 @@
 direction: right
 
-User: {
+Benutzer: {
   shape: person
-  label: "Benutzer"
 }
 
-App: {
-  Frontend: {
-    label: "Svelte 5 UI"
-    I18n: "Paraglide-JS"
-  }
-  Backend: {
-    label: "SvelteKit Server"
-    ORM: "Drizzle ORM"
+Cloud: {
+  StoreStash: {
+    UI: {
+      label: "Svelte 5 Frontend"
+      I18n: "Paraglide-JS"
+    }
+    Server: {
+      label: "SvelteKit Backend"
+      ORM: "Drizzle ORM"
+    }
   }
 }
 
@@ -21,7 +22,15 @@ Database: {
   shape: cylinder
 }
 
-User -> App.Frontend: "Interaktion"
-App.Frontend -> App.Backend: "Form Actions"
-App.Backend.ORM -> Database: "SQL"
-App.Frontend.I18n -> App.Frontend.label: "Texte"
+# Verbindungen (sauber definiert)
+Benutzer -> Cloud.StoreStash.UI: "Interaktion"
+Cloud.StoreStash.UI -> Cloud.StoreStash.Server: "Form Actions"
+Cloud.StoreStash.Server.ORM -> Database: "SQL Queries"
+
+# Visuelle Anpassung (Global)
+vars: {
+  d2-config: {
+    layout-engine: dagre
+    theme: 200
+  }
+}
