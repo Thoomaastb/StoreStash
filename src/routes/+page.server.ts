@@ -1,6 +1,7 @@
 import { db } from '$lib/server/db';
 import { products } from '$lib/server/db/schema';
 import { fail } from '@sveltejs/kit';
+import type { Actions } from './$types';
 
 export const load = async () => {
     const allProducts = await db.select().from(products);
