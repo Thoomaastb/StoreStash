@@ -8,7 +8,7 @@ export const load = async () => {
     return { products: allProducts };
 };
 
-export const actions = {
+export const actions: Actions = {
     default: async ({ request }) => {
         const formData = await request.formData();
         const name = formData.get('name')?.toString();

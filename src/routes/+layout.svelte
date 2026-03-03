@@ -14,7 +14,7 @@
             <LanguageSwitcher />
         </div>
     </header>
-    
+
     <main>
         {@render children?.()}
     </main>
