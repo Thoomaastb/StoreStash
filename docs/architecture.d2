@@ -1,4 +1,10 @@
 direction: right
+vars: {
+  d2-config: {
+    layout-engine: dagre
+    theme: 200
+  }
+}
 
 User: {
   shape: person
@@ -12,6 +18,8 @@ App: {
     label: "Svelte 5 UI"
     Components: "Shadcn Components"
     I18n: "Paraglide-JS (DE/EN)"
+    
+    Components -> I18n: "nutzt"
   }
 
   Backend: {
@@ -26,11 +34,10 @@ Database: {
   shape: cylinder
 }
 
-# Verbindungen
+# Saubere Verbindungen
 User -> App.Frontend: "Interaktion / Sprache wählen"
-App.Frontend -> App.Backend.Actions: "Produktdaten senden"
+App.Frontend -> App.Backend.Actions: "Produktdaten via FormAction"
 App.Backend.ORM -> Database: "SQL Abfragen"
-App.Frontend.I18n -> App.Frontend: "Dynamische Texte"
 
-# Infrastruktur-Hinweis
-App.Backend.Actions -> Database: "via host.docker.internal"
+# Infrastruktur-Detail
+App.Backend -> Database: "via host.docker.internal"
