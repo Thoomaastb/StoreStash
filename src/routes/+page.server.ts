@@ -1,12 +1,27 @@
 import { db } from '$lib/server/db';
 import { products } from '$lib/server/db/schema';
+import { fail } from '@sveltejs/kit';
 
 export const load = async () => {
-    // Holt alle Produkte aus der Datenbank
     const allProducts = await db.select().from(products);
-    
-    // Gibt die Daten an das Frontend weiter
-    return { 
-        products: allProducts 
-    };
+    return { products: allProducts };
+};
+
+export const actions = {
+    default: async ({ request }) => {
+        const formData = await request.formData();
+        const name = formData.get('name')?.toString();
+        const minStock = parseInt(formData.get('minStock')?.toString() || '0');
+
+        if (!name || name.length < 2) {
+            return fail(400, { name, missing: true });
+        }
+
+        await db.insert(products).values({
+            name,
+            minStock
+        });
+
+        return { success: true };
+    }
 };
