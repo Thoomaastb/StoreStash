@@ -1,12 +1,10 @@
 /**
  * StoreStash — API Client
  * Typed fetch wrapper for the FastAPI backend.
+ * Uses relative URLs — all /api/* requests are proxied by Nginx to the backend.
  */
 
-import { env } from '$env/dynamic/public';
-
-const BASE_URL = env.PUBLIC_API_URL ?? '';
-const API = `${BASE_URL}/api/v1`;
+const API = '/api/v1';
 
 class ApiError extends Error {
 	status: number;

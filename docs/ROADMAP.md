@@ -1,0 +1,86 @@
+# StoreStash — Versioning & Roadmap
+
+## Versionsschema
+
+StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen:
+
+| Version         | Bedeutung                                        |
+|-----------------|--------------------------------------------------|
+| `0.x.0-dev`     | Aktive Entwicklung, instabil, keine Garantien    |
+| `0.x.0-alpha`   | Feature-komplett für die Version, ungetestet      |
+| `0.x.0-beta`    | Getestet, Bugfixes only, bereit für Feedback     |
+| `0.x.0`         | Stabiler Release                                  |
+| `1.0.0-rc.1`    | Release Candidate — letzter Check vor v1         |
+| `1.0.0`         | Erster stabiler Major Release, GitHub Release     |
+
+## Roadmap
+
+### v0.1.0 — Projekt-Skeleton ✅
+- Projektstruktur, Docker Compose, Dockerfiles
+- FastAPI + SvelteKit Grundgerüst
+- PostgreSQL-Anbindung
+
+### v0.2.0 — Datenmodell & API ✅
+- SQLAlchemy Models (Products, Categories, Locations, Stock)
+- REST API Endpoints (CRUD)
+- Pydantic Schemas, Service Layer
+- Alembic Migration Setup
+
+### v0.3.0 — Frontend UI ✅ ← aktuell
+- Mobile-first UI mit Tailwind CSS
+- Dashboard, Produkte, Bestand, Lagerorte
+- Dark/Light Theme
+- Bottom Navigation
+- API Client Integration
+
+### v0.4.0 — Stabilität & UX
+- [ ] Fehlerbehandlung verbessern (Retry, Offline-Hinweis)
+- [ ] Formular-Validierung im Frontend
+- [ ] Lade-Skeletons statt Spinner
+- [ ] Produktdetail-Seite mit Bestandsübersicht
+- [ ] Bestand hinzufügen (Bottom Sheet auf Produktseite)
+
+### v0.5.0 — Erweiterte Features
+- [ ] Kategorie-Verwaltung (eigene Seite mit CRUD)
+- [ ] Sortierung & erweiterte Filter
+- [ ] Bestandsverlauf / Audit Log Ansicht
+- [ ] Bulk-Aktionen (mehrere Produkte verbrauchen)
+
+### v0.6.0 — Barcode Scanner
+- [ ] Kamera-basierter Barcode-Scanner
+- [ ] Produkt-Lookup via Barcode
+- [ ] Quick-Add Workflow: Scan → Menge → Fertig
+
+### v0.7.0 — Einkaufsliste
+- [ ] Automatische Einkaufsliste (basierend auf Mindestbestand)
+- [ ] Manuelle Einkaufsliste
+- [ ] Einkaufsliste abhaken → Bestand buchen
+
+### v0.8.0-beta — Authentifizierung
+- [ ] Lokale User-Verwaltung (Username/Passwort)
+- [ ] Session Management
+- [ ] Multi-User Support
+- [ ] EntraID (Azure AD) OAuth2 Integration
+
+### v0.9.0-beta — Production Readiness
+- [ ] Automated Tests (Backend + Frontend)
+- [ ] CI/CD Pipeline (GitHub Actions)
+- [ ] Dokumentation vervollständigen
+- [ ] Performance-Optimierung
+- [ ] Security Audit
+
+### v1.0.0 — Erster stabiler Release 🎉
+- [ ] GitHub Release mit Changelog
+- [ ] Docker Hub Image
+- [ ] Vollständige README mit Screenshots
+- [ ] Contributing Guide finalisiert
+
+## Release-Prozess (ab v1.0)
+
+1. Feature-Freeze auf `main`
+2. Branch `release/vX.Y.Z` erstellen
+3. Version-Bumps in `package.json`, `config.py`, `README.md`
+4. Changelog schreiben
+5. Tag `vX.Y.Z` setzen
+6. GitHub Release mit Changelog erstellen
+7. Docker Image bauen und pushen

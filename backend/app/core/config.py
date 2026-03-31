@@ -12,7 +12,7 @@ class Settings(BaseSettings):
 
     # App
     app_name: str = "StoreStash"
-    app_version: str = "1.0.0-alpha"
+    app_version: str = "0.3.0-dev"
     debug: bool = False
     log_level: str = "info"
 
@@ -23,8 +23,8 @@ class Settings(BaseSettings):
     secret_key: str = "dev-secret-change-in-production"
     access_token_expire_minutes: int = 60 * 24 * 7  # 7 days
 
-    # CORS
-    cors_origins: str = "http://localhost:3000"
+    # CORS — accepts comma-separated origins, "*" for dev
+    cors_origins: str = "http://localhost:3000,http://localhost:8000,*"
 
     # API
     api_v1_prefix: str = "/api/v1"
