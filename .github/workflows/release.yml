@@ -1,11 +1,8 @@
 # StoreStash — Automated Release Pipeline
-# Triggers on push to main/beta/alpha branches
-# Uses semantic-release with Conventional Commits
+# Uses cycjimmy/semantic-release-action which bundles semantic-release
+# and avoids the lodash-es ESM/CJS compatibility issues.
 #
-# Required GitHub Secrets:
-#   - GITHUB_TOKEN (automatically provided)
-#
-# Commit format:
+# Commit format (Conventional Commits):
 #   feat: ...    → minor version bump (0.3.0 → 0.4.0)
 #   fix: ...     → patch version bump (0.3.0 → 0.3.1)
 #   feat!: ...   → major version bump (0.3.0 → 1.0.0)
@@ -39,15 +36,15 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 20
 
-      - name: Install semantic-release
-        run: |
-          cd .github/release
-          npm install
-
-      - name: Run semantic-release
+      - name: Semantic Release
+        uses: cycjimmy/semantic-release-action@v4
+        with:
+          semantic_version: 19.0.5
+          extra_plugins: |
+            @semantic-release/changelog@6.0.3
+            @semantic-release/git@10.0.1
+            conventional-changelog-conventionalcommits@7.0.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_PATH: .github/release/node_modules
-        run: .github/release/node_modules/.bin/semantic-release

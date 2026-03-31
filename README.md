@@ -1,10 +1,14 @@
 # StoreStash
 
+<p align="center">
+  <img src="docs/logo.png" alt="StoreStash Logo" width="180" />
+</p>
+
 > Modern, self-hosted inventory management — built for speed, designed for touch.
 
 ![License](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Docker](https://img.shields.io/badge/docker-ready-brightgreen)
-![Version](https://img.shields.io/badge/version-0.3.3--dev-orange)
+![Version](https://img.shields.io/badge/version-0.3.4--dev-orange)
 
 ## What is StoreStash?
 

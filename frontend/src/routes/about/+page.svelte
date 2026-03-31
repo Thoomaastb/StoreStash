@@ -5,7 +5,7 @@
 <script lang="ts">
 	import Header from '$components/layout/Header.svelte';
 
-	const version = '0.3.3-dev';
+	const version = '0.3.4-dev';
 	const year = new Date().getFullYear();
 
 	const techStack = [
@@ -27,14 +27,7 @@
 <main class="page">
 	<!-- App Identity -->
 	<div class="flex flex-col items-center text-center mb-8 pt-4 animate-fade-in">
-		<div class="w-20 h-20 rounded-3xl bg-brand-600 dark:bg-brand-500 flex items-center justify-center mb-4 shadow-soft">
-			<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-				<path d="m7.5 4.27 9 5.15"/>
-				<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-				<path d="m3.3 7 8.7 5 8.7-5"/>
-				<path d="M12 22V12"/>
-			</svg>
-		</div>
+		<img src="/logo.png" alt="StoreStash Logo" class="w-24 h-24 rounded-3xl shadow-soft mb-4" />
 		<h2 class="font-display font-bold text-2xl tracking-tight">StoreStash</h2>
 		<p class="text-sm text-surface-500 mt-1">
 			Moderne Inventarverwaltung — selbst gehostet

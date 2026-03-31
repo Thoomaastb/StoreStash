@@ -33,7 +33,12 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen
 - Bottom Navigation
 - API Client Integration
 
-### v0.3.3 — CI/CD Stabilisierung ✅ ← aktuell
+### v0.3.4 — Logo & Release-Fix ✅ ← aktuell
+- [x] semantic-release: cycjimmy/semantic-release-action@v4 + v19.0.5
+- [x] pip-licenses Format-Fix
+- [x] StoreStash Logo (Favicon, Header, About, README)
+
+### v0.3.3 — CI/CD Stabilisierung ✅
 - [x] semantic-release lodash-es Fix (npm overrides)
 - [x] Build-Workflow: SECRET_KEY für CI-Umgebung
 - [x] Lizenzprüfung (Frontend + Backend) im Build-Workflow

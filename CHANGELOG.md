@@ -7,6 +7,22 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.3.4] — 2026-03-31
+
+### Bugfixes
+- semantic-release: Komplett-Umbau auf `cycjimmy/semantic-release-action@v4` mit
+  gepinnter semantic-release v19.0.5 (vermeidet lodash-es ESM/CJS Konflikt)
+- semantic-release: `@semantic-release/exec` und `@semantic-release/npm` entfernt
+  (verursachten lodash template Fehler)
+- License Compliance: `pip-licenses` Format-Flag auf `-f plain` korrigiert
+
+### Hinzugefügt
+- StoreStash Logo: Favicon, Header, About-Seite, README
+- Logo-Datei in `frontend/static/` und `docs/`
+
+### Geändert
+- Release-Config vereinfacht (nur changelog + git + github Plugins)
+
 ## [0.3.3] — 2026-03-31
 
 ### Bugfixes

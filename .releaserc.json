@@ -35,18 +35,9 @@
     ["@semantic-release/changelog", {
       "changelogFile": "CHANGELOG.md"
     }],
-    ["@semantic-release/npm", {
-      "npmPublish": false,
-      "pkgRoot": "frontend"
-    }],
-    ["@semantic-release/exec", {
-      "prepareCmd": "sed -i 's/app_version: str = \".*\"/app_version: str = \"${nextRelease.version}\"/' backend/app/core/config.py"
-    }],
     ["@semantic-release/git", {
       "assets": [
-        "CHANGELOG.md",
-        "frontend/package.json",
-        "backend/app/core/config.py"
+        "CHANGELOG.md"
       ],
       "message": "chore(release): v${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
     }],

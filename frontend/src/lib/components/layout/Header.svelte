@@ -23,6 +23,10 @@
 			</a>
 		{/if}
 
+		{#if !showBack}
+			<img src="/logo.png" alt="StoreStash" class="w-8 h-8 rounded-lg" />
+		{/if}
+
 		<h1 class="font-display font-semibold text-xl tracking-tight flex-1">
 			{title}
 		</h1>

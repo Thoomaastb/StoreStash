@@ -81,7 +81,7 @@ jobs:
           pip install -r requirements.txt pip-licenses
           pip-licenses --allow-only \
             "MIT License;BSD License;Apache Software License;ISC License (ISCL);Mozilla Public License 2.0 (MPL 2.0);Python Software Foundation License;PostgreSQL License" \
-            --format=table
+            -f plain
 
   docker-compose:
     name: Docker Compose Validation
