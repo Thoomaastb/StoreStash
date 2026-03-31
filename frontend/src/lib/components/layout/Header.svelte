@@ -1,0 +1,46 @@
+<!--
+  StoreStash — Header
+  App header with title and theme toggle.
+-->
+<script lang="ts">
+	import { theme } from '$stores';
+
+	export let title: string = 'StoreStash';
+	export let showBack: boolean = false;
+</script>
+
+<header class="sticky top-0 z-30 bg-surface-50/80 dark:bg-surface-950/80 backdrop-blur-xl pt-safe">
+	<div class="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
+		{#if showBack}
+			<a
+				href="/"
+				class="btn-icon btn-ghost -ml-2"
+				aria-label="Zurück"
+			>
+				<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="m15 18-6-6 6-6"/>
+				</svg>
+			</a>
+		{/if}
+
+		<h1 class="font-display font-semibold text-xl tracking-tight flex-1">
+			{title}
+		</h1>
+
+		<button
+			on:click={theme.toggle}
+			class="btn-icon btn-ghost"
+			aria-label="Theme wechseln"
+		>
+			{#if $theme === 'dark'}
+				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+				</svg>
+			{:else}
+				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+				</svg>
+			{/if}
+		</button>
+	</div>
+</header>
