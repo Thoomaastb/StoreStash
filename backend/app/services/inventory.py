@@ -14,6 +14,11 @@ from sqlalchemy.orm import selectinload
 from app.models.inventory import Category, Location, Product, StockEntry, StockLog
 
 
+def _escape_like(value: str) -> str:
+    """Escape special LIKE characters to prevent pattern injection."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 # ─── Categories ─────────────────────────────────────────────
 
 async def get_categories(db: AsyncSession) -> list[Category]:
@@ -120,10 +125,11 @@ async def get_products(
     )
 
     if search:
+        safe_search = _escape_like(search)
         query = query.where(
             or_(
-                Product.name.ilike(f"%{search}%"),
-                Product.barcode.ilike(f"%{search}%"),
+                Product.name.ilike(f"%{safe_search}%"),
+                Product.barcode.ilike(f"%{safe_search}%"),
             )
         )
 

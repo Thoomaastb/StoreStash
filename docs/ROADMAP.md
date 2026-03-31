@@ -33,7 +33,15 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen
 - Bottom Navigation
 - API Client Integration
 
-### v0.3.1 — CI/CD & Info ✅ ← aktuell
+### v0.3.2 — Security Audit & Fixes ✅ ← aktuell
+- [x] Security Audit (8 Findings gefixt, 3 dokumentiert)
+- [x] CORS-Wildcard entfernt, Secret Key Validierung
+- [x] SQL LIKE-Injection Fix, Swagger nur im Debug-Modus
+- [x] Nginx Security-Header (CSP, Permissions-Policy)
+- [x] semantic-release Fix (Node 22 + v25)
+- [x] GitHub-URLs auf echtes Repo aktualisiert
+
+### v0.3.1 — CI/CD & Info ✅
 - [x] GitHub Actions: Build-Pipeline (Backend, Frontend, Docker Compose)
 - [x] GitHub Actions: Release-Pipeline mit semantic-release
 - [x] Automatisches Versionieren und Tagging via Conventional Commits

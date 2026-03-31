@@ -15,7 +15,7 @@ Danke für dein Interesse an StoreStash! Hier sind die Richtlinien für Beiträg
 
 ```bash
 # Clone
-git clone https://github.com/YOUR_USER/storestash.git
+git clone https://github.com/Thoomaastb/StoreStash.git
 cd storestash
 
 # Backend

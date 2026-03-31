@@ -7,6 +7,27 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.3.2] — 2026-03-31
+
+### Sicherheit
+- CORS: Wildcard `*` entfernt, nur explizite Origins erlaubt
+- Secret Key: Startup-Validierung, App startet nicht ohne gesetzten Key
+- SQL LIKE-Injection: Sonderzeichen in Suchfeld werden escaped
+- Swagger UI/OpenAPI: nur im Debug-Modus erreichbar
+- Nginx: Content-Security-Policy und Permissions-Policy Header
+- Nginx: Explizites `client_max_body_size 2m`
+- Nginx: `/docs`, `/redoc`, `/openapi.json` blockiert
+- CORS: `allow_methods` und `allow_headers` auf benötigte Werte eingeschränkt
+- Health-Endpoint gibt Version nur im Debug-Modus aus
+
+### Geändert
+- semantic-release: Node 22 + v25 (Fix für lodash-es/assignWith Bug)
+- GitHub-URLs auf https://github.com/Thoomaastb/StoreStash aktualisiert
+- .env.example: stärkere Sicherheitshinweise, SECRET_KEY ohne Default
+
+### Hinzugefügt
+- Security Audit Dokument (`docs/SECURITY_AUDIT_v0.3.2.md`)
+
 ## [0.3.1] — 2026-03-31
 
 ### Hinzugefügt

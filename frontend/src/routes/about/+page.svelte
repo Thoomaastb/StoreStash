@@ -5,7 +5,7 @@
 <script lang="ts">
 	import Header from '$components/layout/Header.svelte';
 
-	const version = '0.3.1-dev';
+	const version = '0.3.2-dev';
 	const year = new Date().getFullYear();
 
 	const techStack = [
@@ -47,7 +47,7 @@
 	<!-- Links -->
 	<div class="flex flex-col gap-2 mb-8">
 		<a
-			href="https://github.com/YOUR_USER/storestash/blob/main/CHANGELOG.md"
+			href="https://github.com/Thoomaastb/StoreStash/blob/main/CHANGELOG.md"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="card px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.98] transition-transform duration-100"
@@ -67,7 +67,7 @@
 		</a>
 
 		<a
-			href="https://github.com/YOUR_USER/storestash"
+			href="https://github.com/Thoomaastb/StoreStash"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="card px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.98] transition-transform duration-100"
@@ -87,7 +87,7 @@
 		</a>
 
 		<a
-			href="https://github.com/YOUR_USER/storestash/blob/main/docs/ROADMAP.md"
+			href="https://github.com/Thoomaastb/StoreStash/blob/main/docs/ROADMAP.md"
 			target="_blank"
 			rel="noopener noreferrer"
 			class="card px-4 py-3.5 flex items-center gap-3.5 active:scale-[0.98] transition-transform duration-100"

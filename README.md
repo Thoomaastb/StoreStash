@@ -4,7 +4,7 @@
 
 ![License](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Docker](https://img.shields.io/badge/docker-ready-brightgreen)
-![Version](https://img.shields.io/badge/version-0.3.1--dev-orange)
+![Version](https://img.shields.io/badge/version-0.3.2--dev-orange)
 
 ## What is StoreStash?
 
@@ -57,7 +57,7 @@ StoreStash is a modern inventory management application inspired by [Grocy](http
 ### Run
 
 ```bash
-git clone https://github.com/YOUR_USER/storestash.git
+git clone https://github.com/Thoomaastb/StoreStash.git
 cd storestash
 cp .env.example .env   # Edit with your settings
 docker compose up -d

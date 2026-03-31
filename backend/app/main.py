@@ -28,20 +28,19 @@ app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
     description="Modern self-hosted inventory management",
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url="/docs" if settings.debug else None,
+    redoc_url="/redoc" if settings.debug else None,
+    openapi_url="/openapi.json" if settings.debug else None,
     lifespan=lifespan,
 )
 
-# CORS
-_origins = settings.cors_origins_list
-_has_wildcard = "*" in _origins
+# CORS — configured via CORS_ORIGINS env var
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"] if _has_wildcard else _origins,
-    allow_credentials=not _has_wildcard,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 # Mount API v1
@@ -51,4 +50,7 @@ app.include_router(api_router, prefix=settings.api_v1_prefix)
 @app.get("/health", tags=["System"])
 async def health_check():
     """Health check endpoint for Docker and load balancers."""
-    return {"status": "ok", "version": settings.app_version}
+    response = {"status": "ok"}
+    if settings.debug:
+        response["version"] = settings.app_version
+    return response
