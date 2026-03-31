@@ -1,12 +1,3 @@
-# Changelog
-
-Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
-Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/)
-und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
-
-> Ab v0.3.1 wird dieses Changelog automatisch durch
-> [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
-
 ## [0.4.2] — 2026-03-31
 
 ### Features
