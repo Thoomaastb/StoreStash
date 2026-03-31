@@ -1,7 +1,7 @@
 # StoreStash Frontend
 # Multi-stage build: install → build → serve
 
-FROM node:22-alpine AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
@@ -14,7 +14,7 @@ COPY . .
 RUN npm run build
 
 # Production stage — minimal Node.js runtime
-FROM node:22-alpine AS runner
+FROM node:20-alpine AS runner
 
 RUN addgroup --system --gid 1001 app && \
     adduser --system --uid 1001 app
