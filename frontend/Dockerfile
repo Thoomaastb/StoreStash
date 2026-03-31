@@ -6,8 +6,8 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 
 # Install dependencies
-COPY package.json package-lock.json* ./
-RUN npm ci
+COPY package.json ./
+RUN npm install
 
 # Copy source and build
 COPY . .
@@ -21,9 +21,10 @@ RUN addgroup --system --gid 1001 app && \
 
 WORKDIR /app
 
-# Copy built output
+# Copy built output and production dependencies
 COPY --from=builder --chown=app:app /app/build ./build
 COPY --from=builder --chown=app:app /app/package.json ./
+COPY --from=builder --chown=app:app /app/node_modules ./node_modules
 
 USER app
 
