@@ -1,3 +1,10 @@
+## [0.3.5](https://github.com/Thoomaastb/StoreStash/compare/v0.3.4...v0.3.5) (2026-03-31)
+
+
+### Bugfixes
+
+* license compliance and semantic-release tag creation (v0.3.5) ([506dc7e](https://github.com/Thoomaastb/StoreStash/commit/506dc7e658a844a8ea4cf17b01c5d243ea0820a5))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
