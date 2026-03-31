@@ -33,7 +33,13 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen
 - Bottom Navigation
 - API Client Integration
 
-### v0.3.2 — Security Audit & Fixes ✅ ← aktuell
+### v0.3.3 — CI/CD Stabilisierung ✅ ← aktuell
+- [x] semantic-release lodash-es Fix (npm overrides)
+- [x] Build-Workflow: SECRET_KEY für CI-Umgebung
+- [x] Lizenzprüfung (Frontend + Backend) im Build-Workflow
+- [x] D2-Architekturdiagramm (generiert bei Minor/Major-Releases)
+
+### v0.3.2 — Security Audit & Fixes ✅
 - [x] Security Audit (8 Findings gefixt, 3 dokumentiert)
 - [x] CORS-Wildcard entfernt, Secret Key Validierung
 - [x] SQL LIKE-Injection Fix, Swagger nur im Debug-Modus
@@ -71,11 +77,13 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen
 - [ ] Manuelle Einkaufsliste
 - [ ] Einkaufsliste abhaken → Bestand buchen
 
-### v0.8.0-beta — Authentifizierung
+### v0.8.0-beta — Authentifizierung & Distribution
 - [ ] Lokale User-Verwaltung (Username/Passwort)
 - [ ] Session Management
 - [ ] Multi-User Support
 - [ ] EntraID (Azure AD) OAuth2 Integration
+- [ ] GHCR Docker Images (Multi-Arch: amd64 + arm64, rootless)
+- [ ] Automatischer Image-Push bei GitHub Release
 
 ### v0.9.0-beta — Production Readiness
 - [ ] Automated Tests (Backend + Frontend)

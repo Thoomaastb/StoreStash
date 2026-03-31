@@ -7,6 +7,22 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.3.3] — 2026-03-31
+
+### Bugfixes
+- semantic-release: lodash-es `assignWith` Fix via npm overrides (lodash-es → lodash CJS)
+- semantic-release: pinned v24.2.0 mit lokaler package.json statt globaler Installation
+- Build-Workflow: SECRET_KEY + DEBUG env für CI-Umgebung gesetzt
+
+### Hinzugefügt
+- Lizenzprüfung im Build-Workflow (Frontend: license-checker-rseidelsohn, Backend: pip-licenses)
+- D2-Architekturdiagramm (`docs/architecture.d2`) — wird bei Minor/Major-Releases generiert
+- D2-Diagramm-Job in GitHub Actions (generiert SVG + PNG)
+
+### Geändert
+- Release-Workflow: lokales npm install statt globaler Pakete (reproduzierbar)
+- GHCR Docker Images auf Roadmap v0.8.0 verschoben
+
 ## [0.3.2] — 2026-03-31
 
 ### Sicherheit

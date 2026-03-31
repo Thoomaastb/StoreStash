@@ -1,0 +1,160 @@
+# StoreStash — Architecture Diagram
+# Generated with D2 (https://d2lang.com/) — Apache 2.0 License
+# Regenerated on minor/major releases via GitHub Actions
+
+direction: down
+
+title: {
+  label: StoreStash Architecture
+  near: top-center
+  shape: text
+  style.font-size: 24
+  style.bold: true
+}
+
+# ─── External ──────────────────────────────
+
+user: {
+  label: "Browser / Tablet / Smartphone"
+  shape: person
+  style.fill: "#f5f5f4"
+  style.stroke: "#78716c"
+}
+
+# ─── Docker Compose ────────────────────────
+
+docker: {
+  label: "Docker Compose"
+  style.fill: "#faf7f2"
+  style.stroke: "#d6d3d1"
+  style.border-radius: 16
+  style.font-size: 14
+  style.bold: true
+
+  nginx: {
+    label: "Nginx"
+    sublabel: "Reverse Proxy\nPort 3000 → 80"
+    shape: rectangle
+    style.fill: "#EEEDFE"
+    style.stroke: "#534AB7"
+    style.border-radius: 8
+  }
+
+  frontend: {
+    label: "SvelteKit"
+    sublabel: "TypeScript + Tailwind CSS\nMobile-first UI"
+    shape: rectangle
+    style.fill: "#E1F5EE"
+    style.stroke: "#0F6E56"
+    style.border-radius: 8
+  }
+
+  backend: {
+    label: "FastAPI"
+    sublabel: "Python 3.12\nAsync REST API"
+    shape: rectangle
+    style.fill: "#FAECE7"
+    style.stroke: "#993C1D"
+    style.border-radius: 8
+
+    api: {
+      label: "API v1"
+      sublabel: "Products, Categories\nLocations, Stock"
+      shape: rectangle
+      style.fill: "#F5C4B3"
+      style.stroke: "#993C1D"
+      style.border-radius: 6
+    }
+
+    services: {
+      label: "Service Layer"
+      sublabel: "Business Logic\nStock Operations"
+      shape: rectangle
+      style.fill: "#F5C4B3"
+      style.stroke: "#993C1D"
+      style.border-radius: 6
+    }
+
+    models: {
+      label: "SQLAlchemy ORM"
+      sublabel: "Models + Alembic"
+      shape: rectangle
+      style.fill: "#F5C4B3"
+      style.stroke: "#993C1D"
+      style.border-radius: 6
+    }
+
+    api -> services: {style.stroke: "#993C1D"}
+    services -> models: {style.stroke: "#993C1D"}
+  }
+
+  db: {
+    label: "PostgreSQL 16"
+    sublabel: "Persistent Volume\npgdata"
+    shape: cylinder
+    style.fill: "#E6F1FB"
+    style.stroke: "#185FA5"
+  }
+
+  # Connections inside Docker
+  nginx -> frontend: "/*" {style.stroke: "#534AB7"}
+  nginx -> backend: "/api/*" {style.stroke: "#534AB7"}
+  backend.models -> db: "asyncpg" {style.stroke: "#185FA5"}
+}
+
+# ─── External Connections ──────────────────
+
+user -> docker.nginx: "HTTPS" {
+  style.stroke: "#78716c"
+  style.stroke-width: 2
+}
+
+# ─── CI/CD ─────────────────────────────────
+
+ci: {
+  label: "GitHub Actions"
+  style.fill: "#FAEEDA"
+  style.stroke: "#854F0B"
+  style.border-radius: 16
+  style.font-size: 14
+  style.bold: true
+
+  build: {
+    label: "Build"
+    sublabel: "Backend + Frontend"
+    shape: rectangle
+    style.fill: "#FAC775"
+    style.stroke: "#854F0B"
+    style.border-radius: 6
+  }
+
+  license: {
+    label: "License Check"
+    sublabel: "AGPL-3.0 compliance"
+    shape: rectangle
+    style.fill: "#FAC775"
+    style.stroke: "#854F0B"
+    style.border-radius: 6
+  }
+
+  release: {
+    label: "semantic-release"
+    sublabel: "Auto versioning\n+ GitHub Release"
+    shape: rectangle
+    style.fill: "#FAC775"
+    style.stroke: "#854F0B"
+    style.border-radius: 6
+  }
+
+  diagram: {
+    label: "D2 Diagram"
+    sublabel: "On minor/major"
+    shape: rectangle
+    style.fill: "#FAC775"
+    style.stroke: "#854F0B"
+    style.border-radius: 6
+  }
+
+  build -> license -> release
+  release -> diagram: "minor/major only" {style.stroke-dash: 3}
+}

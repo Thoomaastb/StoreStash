@@ -41,20 +41,13 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install semantic-release plugins
+      - name: Install semantic-release
         run: |
-          npm install -g \
-            semantic-release@25 \
-            @semantic-release/commit-analyzer@13 \
-            @semantic-release/release-notes-generator@14 \
-            @semantic-release/changelog@6 \
-            @semantic-release/npm@12 \
-            @semantic-release/exec@7 \
-            @semantic-release/git@10 \
-            @semantic-release/github@11 \
-            conventional-changelog-conventionalcommits@8
+          cd .github/release
+          npm install
 
       - name: Run semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+          NODE_PATH: .github/release/node_modules
+        run: .github/release/node_modules/.bin/semantic-release

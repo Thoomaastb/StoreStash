@@ -4,11 +4,17 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.github/release/node_modules/
+.github/release/package-lock.json
 
 # Build output
 frontend/build/
 frontend/.svelte-kit/
 backend/*.egg-info/
+
+# Generated (rebuilt in CI)
+docs/architecture.svg
+docs/architecture.png
 
 # Environment
 .env
