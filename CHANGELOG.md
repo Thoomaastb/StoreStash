@@ -7,6 +7,21 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.4.1] — 2026-03-31
+
+### Sicherheit
+- H5: Referenz-ID Validierung bei Stock-Operationen — ungültige product_id/location_id
+  geben jetzt HTTP 400 statt 500 Internal Server Error
+- M5: max_length auf alle Textfelder (description: 5000, note: 2000, unit: 50 Zeichen)
+- M5: Obere Grenzen für numerische Felder (amount, price: max 1.000.000)
+- M5: best_before_days begrenzt auf 0–36500 (100 Jahre)
+- N6: Docker Compose DEBUG-Default von `true` auf `false` geändert
+
+### Hinzugefügt
+- Pictogram-Logo-Varianten (transparent, black-bg, white-bg) in `/static/assets/`
+- Security Audit v0.4.0 Dokument (`docs/SECURITY_AUDIT_v0.4.0.md`)
+- Pictogram als Favicon (besser erkennbar in Browser-Tabs)
+
 ## [0.4.0] — 2026-03-31
 
 ### Features

@@ -220,6 +220,20 @@ async def get_stock_entries(
 
 
 async def add_stock(db: AsyncSession, **kwargs) -> StockEntry:
+    # H5 Fix: Validate that product and location exist before inserting
+    product_id = kwargs.get("product_id")
+    location_id = kwargs.get("location_id")
+
+    if product_id:
+        product = await get_product(db, product_id)
+        if not product:
+            raise ValueError(f"Product {product_id} not found")
+
+    if location_id:
+        location = await get_location(db, location_id)
+        if not location:
+            raise ValueError(f"Location {location_id} not found")
+
     entry = StockEntry(**kwargs)
     db.add(entry)
     await db.flush()

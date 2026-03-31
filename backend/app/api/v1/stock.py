@@ -47,7 +47,10 @@ async def list_stock(
 @router.post("", response_model=StockEntryResponse, status_code=status.HTTP_201_CREATED)
 async def add_stock(data: StockEntryCreate, db: AsyncSession = Depends(get_db)):
     """Add a new stock entry (purchase / restock)."""
-    return await svc.add_stock(db, **data.model_dump())
+    try:
+        return await svc.add_stock(db, **data.model_dump())
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 @router.post("/consume", response_model=Optional[StockEntryResponse])

@@ -5,7 +5,7 @@
 <script lang="ts">
 	import Header from '$components/layout/Header.svelte';
 
-	const version = '0.4.0-dev';
+	const version = '0.4.1-dev';
 	const year = new Date().getFullYear();
 
 	const techStack = [

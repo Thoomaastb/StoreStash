@@ -9,12 +9,17 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
+# Max lengths for text fields (M5 security hardening)
+_MAX_DESC = 5000
+_MAX_NOTE = 2000
+_MAX_UNIT = 50
+
 
 # ─── Category ───────────────────────────────────────────────
 
 class CategoryBase(BaseModel):
     name: str = Field(..., min_length=1, max_length=200)
-    description: Optional[str] = None
+    description: Optional[str] = Field(None, max_length=_MAX_DESC)
     icon: Optional[str] = Field(None, max_length=50)
     color: Optional[str] = Field(None, pattern=r"^#[0-9a-fA-F]{6}$")
     sort_order: int = 0
@@ -26,9 +31,9 @@ class CategoryCreate(CategoryBase):
 
 class CategoryUpdate(BaseModel):
     name: Optional[str] = Field(None, min_length=1, max_length=200)
-    description: Optional[str] = None
-    icon: Optional[str] = None
-    color: Optional[str] = None
+    description: Optional[str] = Field(None, max_length=_MAX_DESC)
+    icon: Optional[str] = Field(None, max_length=50)
+    color: Optional[str] = Field(None, pattern=r"^#[0-9a-fA-F]{6}$")
     sort_order: Optional[int] = None
 
 
@@ -43,7 +48,7 @@ class CategoryResponse(CategoryBase):
 
 class LocationBase(BaseModel):
     name: str = Field(..., min_length=1, max_length=200)
-    description: Optional[str] = None
+    description: Optional[str] = Field(None, max_length=_MAX_DESC)
     icon: Optional[str] = Field(None, max_length=50)
     is_freezer: bool = False
     sort_order: int = 0
@@ -55,8 +60,8 @@ class LocationCreate(LocationBase):
 
 class LocationUpdate(BaseModel):
     name: Optional[str] = Field(None, min_length=1, max_length=200)
-    description: Optional[str] = None
-    icon: Optional[str] = None
+    description: Optional[str] = Field(None, max_length=_MAX_DESC)
+    icon: Optional[str] = Field(None, max_length=50)
     is_freezer: Optional[bool] = None
     sort_order: Optional[int] = None
 
@@ -72,13 +77,13 @@ class LocationResponse(LocationBase):
 
 class ProductBase(BaseModel):
     name: str = Field(..., min_length=1, max_length=300)
-    description: Optional[str] = None
+    description: Optional[str] = Field(None, max_length=_MAX_DESC)
     barcode: Optional[str] = Field(None, max_length=100)
     category_id: Optional[uuid.UUID] = None
     default_location_id: Optional[uuid.UUID] = None
-    min_stock_amount: float = 0
-    default_quantity_unit: str = "Stück"
-    default_best_before_days: Optional[int] = None
+    min_stock_amount: float = Field(0, ge=0)
+    default_quantity_unit: str = Field("Stück", max_length=_MAX_UNIT)
+    default_best_before_days: Optional[int] = Field(None, ge=0, le=36500)
 
 
 class ProductCreate(ProductBase):
@@ -87,13 +92,13 @@ class ProductCreate(ProductBase):
 
 class ProductUpdate(BaseModel):
     name: Optional[str] = Field(None, min_length=1, max_length=300)
-    description: Optional[str] = None
-    barcode: Optional[str] = None
+    description: Optional[str] = Field(None, max_length=_MAX_DESC)
+    barcode: Optional[str] = Field(None, max_length=100)
     category_id: Optional[uuid.UUID] = None
     default_location_id: Optional[uuid.UUID] = None
-    min_stock_amount: Optional[float] = None
-    default_quantity_unit: Optional[str] = None
-    default_best_before_days: Optional[int] = None
+    min_stock_amount: Optional[float] = Field(None, ge=0)
+    default_quantity_unit: Optional[str] = Field(None, max_length=_MAX_UNIT)
+    default_best_before_days: Optional[int] = Field(None, ge=0, le=36500)
 
 
 class ProductResponse(ProductBase):
@@ -120,11 +125,11 @@ class ProductListResponse(BaseModel):
 class StockEntryBase(BaseModel):
     product_id: uuid.UUID
     location_id: uuid.UUID
-    amount: float = Field(..., gt=0)
+    amount: float = Field(..., gt=0, le=1_000_000)
     best_before_date: Optional[date] = None
     purchased_date: Optional[date] = None
-    price: Optional[float] = Field(None, ge=0)
-    note: Optional[str] = None
+    price: Optional[float] = Field(None, ge=0, le=1_000_000)
+    note: Optional[str] = Field(None, max_length=_MAX_NOTE)
 
 
 class StockEntryCreate(StockEntryBase):
@@ -133,10 +138,10 @@ class StockEntryCreate(StockEntryBase):
 
 class StockEntryUpdate(BaseModel):
     location_id: Optional[uuid.UUID] = None
-    amount: Optional[float] = Field(None, gt=0)
+    amount: Optional[float] = Field(None, gt=0, le=1_000_000)
     best_before_date: Optional[date] = None
-    price: Optional[float] = None
-    note: Optional[str] = None
+    price: Optional[float] = Field(None, ge=0, le=1_000_000)
+    note: Optional[str] = Field(None, max_length=_MAX_NOTE)
     opened: Optional[bool] = None
 
 
@@ -155,17 +160,17 @@ class StockEntryResponse(StockEntryBase):
 class StockConsumeRequest(BaseModel):
     """Consume stock (reduce amount or remove entry)."""
     stock_entry_id: uuid.UUID
-    amount: float = Field(..., gt=0)
+    amount: float = Field(..., gt=0, le=1_000_000)
     spoiled: bool = False
-    note: Optional[str] = None
+    note: Optional[str] = Field(None, max_length=_MAX_NOTE)
 
 
 class StockTransferRequest(BaseModel):
     """Transfer stock to a different location."""
     stock_entry_id: uuid.UUID
     target_location_id: uuid.UUID
-    amount: Optional[float] = None  # None = transfer entire entry
-    note: Optional[str] = None
+    amount: Optional[float] = Field(None, gt=0, le=1_000_000)
+    note: Optional[str] = Field(None, max_length=_MAX_NOTE)
 
 
 # ─── Stock Log ──────────────────────────────────────────────
