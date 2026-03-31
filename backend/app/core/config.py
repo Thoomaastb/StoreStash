@@ -14,12 +14,15 @@ class Settings(BaseSettings):
 
     # App
     app_name: str = "StoreStash"
-    app_version: str = "0.4.1-dev"
+    app_version: str = "0.4.2-dev"
     debug: bool = False
     log_level: str = "info"
 
     # Database
     database_url: str = "postgresql+asyncpg://storestash:changeme@db:5432/storestash"
+
+    # Seed — populate default locations on first start
+    seed_default_data: bool = True
 
     # Security — no default! Must be set via env or .env file.
     secret_key: str = ""

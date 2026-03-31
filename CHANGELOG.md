@@ -1,10 +1,3 @@
-## [0.4.0](https://github.com/Thoomaastb/StoreStash/compare/v0.3.5...v0.4.0) (2026-03-31)
-
-
-### Features
-
-* product detail page, skeleton loading, error handling (v0.4.0) ([9003fd0](https://github.com/Thoomaastb/StoreStash/commit/9003fd09f11d65ee8ab01459e94c59be36d126d9))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,20 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.4.2] — 2026-03-31
+
+### Features
+- Standard-Lagerorte und -Kategorien beim ersten Start (Seed Data)
+  - 6 Lagerorte: Kühlschrank, Gefrierschrank, Speisekammer, Keller, Vorratsschrank, Gewürzregal
+  - 10 Kategorien: Obst & Gemüse, Milchprodukte, Fleisch & Fisch, Backwaren, etc.
+  - Steuerbar via `SEED_DEFAULT_DATA=true/false` (Default: true)
+  - Idempotent — überspringt Seed wenn Tabellen bereits Daten haben
+
+### Bugfixes
+- Bottom Sheets: Buttons verschwinden nicht mehr hinter der Bottom Navigation
+  - Neue `.bottom-sheet` CSS-Klasse mit 80px Bottom-Padding
+  - Alle 6 Bottom Sheets (Produkte, Lagerorte, Bestand, Detail) aktualisiert
 
 ## [0.4.1] — 2026-03-31
 

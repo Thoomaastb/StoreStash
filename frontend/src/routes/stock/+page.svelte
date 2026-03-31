@@ -133,7 +133,7 @@
 {#if showConsumeDialog && consumeTarget}
 	<div class="overlay" on:click={() => (showConsumeDialog = false)} on:keydown={() => {}}></div>
 	<div class="fixed bottom-0 left-0 right-0 z-50 animate-slide-up">
-		<div class="bg-white dark:bg-surface-900 rounded-t-3xl shadow-elevated p-6 pb-safe max-w-2xl mx-auto">
+		<div class="bottom-sheet">
 			<div class="w-10 h-1 bg-surface-200 dark:bg-surface-700 rounded-full mx-auto mb-5"></div>
 			<h2 class="font-display font-semibold text-lg mb-1">Verbrauchen</h2>
 			<p class="text-sm text-surface-500 mb-4">

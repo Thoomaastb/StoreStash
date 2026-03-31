@@ -3,6 +3,7 @@ StoreStash — Main Application
 FastAPI application factory with startup/shutdown lifecycle.
 """
 
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -10,16 +11,26 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1 import api_router
 from app.core.config import get_settings
-from app.core.database import engine, Base
+from app.core.database import engine, async_session, Base
+from app.core.seed import seed_default_data
 
 settings = get_settings()
+logger = logging.getLogger("storestash")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Create tables on startup (dev convenience). Use Alembic in production."""
+    """Create tables on startup, optionally seed default data."""
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+
+    # Seed default locations & categories if enabled
+    if settings.seed_default_data:
+        async with async_session() as session:
+            await seed_default_data(session)
+    else:
+        logger.info("SEED_DEFAULT_DATA is false, skipping seed.")
+
     yield
     await engine.dispose()
 

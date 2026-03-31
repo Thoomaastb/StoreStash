@@ -105,6 +105,13 @@
 		@apply fixed inset-0 bg-black/40 backdrop-blur-sm z-40;
 	}
 
+	/* Bottom sheet content — padded above bottom nav */
+	.bottom-sheet {
+		@apply bg-white dark:bg-surface-900 rounded-t-3xl shadow-elevated 
+		       p-6 max-w-2xl mx-auto;
+		padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
+	}
+
 	/* Page container for mobile-first */
 	.page {
 		@apply max-w-2xl mx-auto px-4 pb-24 pt-4;
