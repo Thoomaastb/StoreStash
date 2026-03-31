@@ -1,3 +1,10 @@
+## [0.4.2](https://github.com/Thoomaastb/StoreStash/compare/v0.4.1...v0.4.2) (2026-03-31)
+
+
+### Bugfixes
+
+* bottom sheet padding and add default seed data (v0.4.2) ([d3dee03](https://github.com/Thoomaastb/StoreStash/commit/d3dee0391f0415a050de6d5a2d5b9f0a2cd3e8f6))
+
 ## [0.4.2] — 2026-03-31
 
 ### Features
