@@ -1,3 +1,10 @@
+## [0.4.1](https://github.com/Thoomaastb/StoreStash/compare/v0.4.0...v0.4.1) (2026-03-31)
+
+
+### Bugfixes
+
+* security hardening from v0.4.0 audit (v0.4.1) ([9af86e3](https://github.com/Thoomaastb/StoreStash/commit/9af86e38444b891fd79c4e31cef0c8918384454d))
+
 ## [0.4.0](https://github.com/Thoomaastb/StoreStash/compare/v0.3.5...v0.4.0) (2026-03-31)
 
 
