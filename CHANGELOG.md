@@ -7,6 +7,18 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.3.5] — 2026-03-31
+
+### Bugfixes
+- License Compliance: `greenlet` Dual-Lizenz `MIT AND PSF-2.0` zur Allowlist hinzugefügt,
+  `--partial-match` Flag für flexiblere Lizenz-Erkennung
+- semantic-release: `persist-credentials` auf `true` (nötig für `@semantic-release/git` Push)
+- semantic-release: `conventional-changelog-conventionalcommits` v7 → v6.1.0
+  (Kompatibilität mit semantic-release v19)
+
+### Geändert
+- Logo aktualisiert (dunkler Hintergrund)
+
 ## [0.3.4] — 2026-03-31
 
 ### Bugfixes
