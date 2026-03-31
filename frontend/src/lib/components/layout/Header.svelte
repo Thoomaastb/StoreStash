@@ -1,6 +1,6 @@
 <!--
   StoreStash — Header
-  App header with title and theme toggle.
+  App header with title, info link, and theme toggle.
 -->
 <script lang="ts">
 	import { theme } from '$stores';
@@ -26,6 +26,16 @@
 		<h1 class="font-display font-semibold text-xl tracking-tight flex-1">
 			{title}
 		</h1>
+
+		<a
+			href="/about"
+			class="btn-icon btn-ghost"
+			aria-label="Über StoreStash"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+			</svg>
+		</a>
 
 		<button
 			on:click={theme.toggle}

@@ -26,12 +26,19 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen
 - Pydantic Schemas, Service Layer
 - Alembic Migration Setup
 
-### v0.3.0 — Frontend UI ✅ ← aktuell
+### v0.3.0 — Frontend UI ✅
 - Mobile-first UI mit Tailwind CSS
 - Dashboard, Produkte, Bestand, Lagerorte
 - Dark/Light Theme
 - Bottom Navigation
 - API Client Integration
+
+### v0.3.1 — CI/CD & Info ✅ ← aktuell
+- [x] GitHub Actions: Build-Pipeline (Backend, Frontend, Docker Compose)
+- [x] GitHub Actions: Release-Pipeline mit semantic-release
+- [x] Automatisches Versionieren und Tagging via Conventional Commits
+- [x] Info-Seite (Version, Changelog, Copyright, Tech Stack, Lizenz)
+- [x] CHANGELOG.md
 
 ### v0.4.0 — Stabilität & UX
 - [ ] Fehlerbehandlung verbessern (Retry, Offline-Hinweis)

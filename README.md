@@ -4,7 +4,7 @@
 
 ![License](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Docker](https://img.shields.io/badge/docker-ready-brightgreen)
-![Version](https://img.shields.io/badge/version-0.3.0--dev-orange)
+![Version](https://img.shields.io/badge/version-0.3.1--dev-orange)
 
 ## What is StoreStash?
 
