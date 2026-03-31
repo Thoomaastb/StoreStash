@@ -1,3 +1,10 @@
+## [0.4.0](https://github.com/Thoomaastb/StoreStash/compare/v0.3.5...v0.4.0) (2026-03-31)
+
+
+### Features
+
+* product detail page, skeleton loading, error handling (v0.4.0) ([9003fd0](https://github.com/Thoomaastb/StoreStash/commit/9003fd09f11d65ee8ab01459e94c59be36d126d9))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
