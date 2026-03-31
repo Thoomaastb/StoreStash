@@ -33,7 +33,17 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen
 - Bottom Navigation
 - API Client Integration
 
-### v0.3.4 — Logo & Release-Fix ✅ ← aktuell
+### v0.4.0 — Stabilität & UX ✅ ← aktuell
+- [x] Fehlerbehandlung verbessern (Retry, Offline-Hinweis)
+- [x] Formular-Validierung im Frontend
+- [x] Lade-Skeletons statt Spinner
+- [x] Produktdetail-Seite mit Bestandsübersicht
+- [x] Bestand hinzufügen (Bottom Sheet auf Produktseite)
+- [x] Logo-Varianten (transparent, weiß, schwarz) theme-aware
+
+### v0.3.5 — License & Release Fix ✅
+
+### v0.3.4 — Logo & Release-Fix ✅
 - [x] semantic-release: cycjimmy/semantic-release-action@v4 + v19.0.5
 - [x] pip-licenses Format-Fix
 - [x] StoreStash Logo (Favicon, Header, About, README)
@@ -59,12 +69,12 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen
 - [x] Info-Seite (Version, Changelog, Copyright, Tech Stack, Lizenz)
 - [x] CHANGELOG.md
 
-### v0.4.0 — Stabilität & UX
-- [ ] Fehlerbehandlung verbessern (Retry, Offline-Hinweis)
-- [ ] Formular-Validierung im Frontend
-- [ ] Lade-Skeletons statt Spinner
-- [ ] Produktdetail-Seite mit Bestandsübersicht
-- [ ] Bestand hinzufügen (Bottom Sheet auf Produktseite)
+### v0.4.0 — Stabilität & UX ✅
+- [x] Fehlerbehandlung verbessern (Retry, Offline-Hinweis)
+- [x] Formular-Validierung im Frontend
+- [x] Lade-Skeletons statt Spinner
+- [x] Produktdetail-Seite mit Bestandsübersicht
+- [x] Bestand hinzufügen (Bottom Sheet auf Produktseite)
 
 ### v0.5.0 — Erweiterte Features
 - [ ] Kategorie-Verwaltung (eigene Seite mit CRUD)

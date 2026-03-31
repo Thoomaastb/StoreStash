@@ -7,6 +7,8 @@
 	import SearchBar from '$components/ui/SearchBar.svelte';
 	import ProductCard from '$components/inventory/ProductCard.svelte';
 	import EmptyState from '$components/ui/EmptyState.svelte';
+	import Skeleton from '$components/ui/Skeleton.svelte';
+	import ConnectionBanner from '$components/ui/ConnectionBanner.svelte';
 	import { api } from '$api/client';
 	import {
 		products, categories, filteredProducts,
@@ -16,11 +18,15 @@
 	import type { ProductCreate } from '$types';
 
 	let loading = true;
+	let error = '';
 	let showAddForm = false;
 	let newProduct: ProductCreate = { name: '', default_quantity_unit: 'Stück' };
 	let saving = false;
+	let nameError = '';
 
-	onMount(async () => {
+	async function loadData() {
+		loading = true;
+		error = '';
 		try {
 			const [prodRes, cats] = await Promise.all([
 				api.products.list(),
@@ -29,14 +35,27 @@
 			$products = prodRes.items;
 			$categories = cats;
 		} catch {
-			showToast('Fehler beim Laden', 'error');
+			error = 'Produkte konnten nicht geladen werden';
 		} finally {
 			loading = false;
 		}
-	});
+	}
+
+	onMount(loadData);
+
+	function validateName(name: string): string {
+		if (!name.trim()) return 'Name ist erforderlich';
+		if (name.trim().length < 2) return 'Mindestens 2 Zeichen';
+		if (name.trim().length > 200) return 'Maximal 200 Zeichen';
+		return '';
+	}
+
+	$: nameError = newProduct.name ? validateName(newProduct.name) : '';
+	$: canSave = newProduct.name.trim().length >= 2 && !saving;
 
 	async function addProduct() {
-		if (!newProduct.name.trim()) return;
+		const err = validateName(newProduct.name);
+		if (err) { nameError = err; return; }
 		saving = true;
 		try {
 			await api.products.create(newProduct);
@@ -58,6 +77,8 @@
 </svelte:head>
 
 <Header title="Produkte" />
+
+<ConnectionBanner {error} onRetry={loadData} />
 
 <main class="page">
 	<!-- Search -->
@@ -91,8 +112,8 @@
 
 	<!-- Product list -->
 	{#if loading}
-		<div class="flex items-center justify-center py-20">
-			<div class="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
+		<div class="flex flex-col gap-2">
+			<Skeleton variant="list" lines={6} />
 		</div>
 	{:else if $filteredProducts.length === 0}
 		{#if $searchQuery}
@@ -101,7 +122,7 @@
 				title="Keine Treffer"
 				description="Versuche einen anderen Suchbegriff."
 			/>
-		{:else}
+		{:else if !error}
 			<EmptyState
 				icon="package"
 				title="Keine Produkte"
@@ -143,17 +164,19 @@
 				<h2 class="font-display font-semibold text-lg mb-4">Neues Produkt</h2>
 
 				<div class="flex flex-col gap-3">
-					<input
-						bind:value={newProduct.name}
-						placeholder="Produktname *"
-						class="input"
-						autofocus
-					/>
+					<div>
+						<input
+							bind:value={newProduct.name}
+							placeholder="Produktname *"
+							class="input {nameError && newProduct.name ? 'border-accent-danger focus:border-accent-danger focus:ring-accent-danger/20' : ''}"
+							autofocus
+						/>
+						{#if nameError && newProduct.name}
+							<p class="text-xs text-accent-danger mt-1 px-1">{nameError}</p>
+						{/if}
+					</div>
 
-					<select
-						bind:value={newProduct.category_id}
-						class="input"
-					>
+					<select bind:value={newProduct.category_id} class="input">
 						<option value={undefined}>Kategorie (optional)</option>
 						{#each $categories as cat (cat.id)}
 							<option value={cat.id}>{cat.icon ?? ''} {cat.name}</option>
@@ -161,25 +184,11 @@
 					</select>
 
 					<div class="grid grid-cols-2 gap-3">
-						<input
-							bind:value={newProduct.default_quantity_unit}
-							placeholder="Einheit"
-							class="input"
-						/>
-						<input
-							bind:value={newProduct.min_stock_amount}
-							type="number"
-							min="0"
-							placeholder="Mindestbestand"
-							class="input"
-						/>
+						<input bind:value={newProduct.default_quantity_unit} placeholder="Einheit" class="input" />
+						<input bind:value={newProduct.min_stock_amount} type="number" min="0" placeholder="Mindestbestand" class="input" />
 					</div>
 
-					<button
-						on:click={addProduct}
-						disabled={!newProduct.name.trim() || saving}
-						class="btn-primary mt-2"
-					>
+					<button on:click={addProduct} disabled={!canSave} class="btn-primary mt-2">
 						{saving ? 'Wird erstellt…' : 'Produkt erstellen'}
 					</button>
 				</div>

@@ -6,6 +6,8 @@
 	import Header from '$components/layout/Header.svelte';
 	import ProductCard from '$components/inventory/ProductCard.svelte';
 	import EmptyState from '$components/ui/EmptyState.svelte';
+	import Skeleton from '$components/ui/Skeleton.svelte';
+	import ConnectionBanner from '$components/ui/ConnectionBanner.svelte';
 	import { api } from '$api/client';
 	import { products, lowStockProducts, showToast } from '$stores';
 	import { onMount } from 'svelte';
@@ -14,8 +16,11 @@
 	let expiringItems: StockEntry[] = [];
 	let totalProducts = 0;
 	let loading = true;
+	let error = '';
 
-	onMount(async () => {
+	async function loadData() {
+		loading = true;
+		error = '';
 		try {
 			const [prodRes, expiring] = await Promise.all([
 				api.products.list(),
@@ -25,11 +30,13 @@
 			totalProducts = prodRes.total;
 			expiringItems = expiring;
 		} catch (err) {
-			showToast('Fehler beim Laden der Daten', 'error');
+			error = 'Daten konnten nicht geladen werden';
 		} finally {
 			loading = false;
 		}
-	});
+	}
+
+	onMount(loadData);
 </script>
 
 <svelte:head>
@@ -38,18 +45,24 @@
 
 <Header title="StoreStash" />
 
+<ConnectionBanner {error} onRetry={loadData} />
+
 <main class="page">
 	{#if loading}
-		<div class="flex items-center justify-center py-20">
-			<div class="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
+		<!-- Skeleton stats -->
+		<div class="grid grid-cols-3 gap-3 mb-6">
+			<Skeleton variant="stat" />
+			<Skeleton variant="stat" />
+			<Skeleton variant="stat" />
 		</div>
+		<Skeleton variant="list" lines={4} />
 	{:else}
 		<!-- Quick stats -->
 		<div class="grid grid-cols-3 gap-3 mb-6">
-			<div class="card p-4 text-center">
+			<a href="/products" class="card p-4 text-center active:scale-[0.97] transition-transform">
 				<p class="font-display text-2xl font-bold text-brand-600 dark:text-brand-400">{totalProducts}</p>
 				<p class="text-xs text-surface-500 mt-0.5">Produkte</p>
-			</div>
+			</a>
 			<div class="card p-4 text-center">
 				<p class="font-display text-2xl font-bold text-accent-warning">{$lowStockProducts.length}</p>
 				<p class="text-xs text-surface-500 mt-0.5">Knapper Bestand</p>
@@ -82,7 +95,7 @@
 				</h2>
 				<div class="flex flex-col gap-2">
 					{#each expiringItems.slice(0, 5) as entry (entry.id)}
-						<div class="card px-4 py-3 flex items-center gap-3">
+						<a href="/products/{entry.product_id}" class="card px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform">
 							<div class="flex-1 min-w-0">
 								<p class="font-medium text-sm truncate">{entry.product?.name ?? '–'}</p>
 								<p class="text-xs text-surface-500">{entry.location?.name ?? '–'}</p>
@@ -95,14 +108,14 @@
 								{/if}
 								<p class="text-xs text-surface-400">{entry.amount}×</p>
 							</div>
-						</div>
+						</a>
 					{/each}
 				</div>
 			</section>
 		{/if}
 
 		<!-- Empty state -->
-		{#if totalProducts === 0}
+		{#if totalProducts === 0 && !error}
 			<EmptyState
 				icon="package"
 				title="Willkommen bei StoreStash"

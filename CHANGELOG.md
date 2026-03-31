@@ -1,10 +1,3 @@
-## [0.3.5](https://github.com/Thoomaastb/StoreStash/compare/v0.3.4...v0.3.5) (2026-03-31)
-
-
-### Bugfixes
-
-* license compliance and semantic-release tag creation (v0.3.5) ([506dc7e](https://github.com/Thoomaastb/StoreStash/commit/506dc7e658a844a8ea4cf17b01c5d243ea0820a5))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,27 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.4.0] — 2026-03-31
+
+### Features
+- **Produktdetail-Seite** (`/products/[id]`): Produktinfo, Bestandsübersicht,
+  Bestand hinzufügen, Verbrauchen, Bearbeiten, Löschen — alles auf einer Seite
+- **Bestand hinzufügen**: Bottom Sheet mit Lagerort, Menge, MHD, Preis, Notiz
+- **Produkt bearbeiten**: Inline-Edit für Name, Beschreibung, Einheit, Mindestbestand
+- **Skeleton Loading**: Animierte Platzhalter statt Spinner auf allen Seiten
+- **Offline-/Fehlerbanner**: Erkennt Netzwerkstatus, zeigt Retry-Button
+- **Formular-Validierung**: Name-Validierung beim Produkt erstellen (min 2 Zeichen)
+- **Verlinkte Navigation**: Dashboard-Stats und ablaufende Einträge sind klickbar
+
+### Geändert
+- Logo: Alle 3 Varianten (transparent, weiß, schwarz) in `/static/assets/`
+- Logo: Theme-aware — helles Logo im Dark Mode, dunkles im Light Mode
+- Dashboard: Produkte-Stat verlinkt zur Produktliste
+
+### Bugfixes
+- License Compliance: `greenlet` MIT+PSF-2.0 Dual-Lizenz in Allowlist
+- semantic-release: `conventional-changelog-conventionalcommits` v7 → v6.1.0
 
 ## [0.3.5] — 2026-03-31
 

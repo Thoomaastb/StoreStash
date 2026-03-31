@@ -24,7 +24,8 @@
 		{/if}
 
 		{#if !showBack}
-			<img src="/logo.png" alt="StoreStash" class="w-8 h-8 rounded-lg" />
+			<img src="/assets/logo-white-bg.png" alt="StoreStash" class="w-8 h-8 rounded-lg dark:hidden" />
+			<img src="/assets/logo-black-bg.png" alt="StoreStash" class="w-8 h-8 rounded-lg hidden dark:block" />
 		{/if}
 
 		<h1 class="font-display font-semibold text-xl tracking-tight flex-1">
