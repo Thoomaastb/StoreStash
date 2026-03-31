@@ -1,8 +1,0 @@
-{
-  "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "lint": "eslint .",
-    "check-licenses": "npx license-checker-rseidelsohn --summary --onlyAllow 'MIT;ISC;Apache-2.0;BSD-2-Clause;BSD-3-Clause'"
-  }
-}
