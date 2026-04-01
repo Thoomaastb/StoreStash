@@ -8,11 +8,15 @@
 	import Toast from '$components/ui/Toast.svelte';
 	import { theme } from '$stores';
 	import { colorTheme } from '$stores/themes';
+	import { locale } from '$lib/i18n';
+	import { deviceSession } from '$stores/device';
 	import { onMount } from 'svelte';
 
 	onMount(() => {
 		theme.init();
 		colorTheme.init();
+		locale.init();
+		deviceSession.init();
 	});
 </script>
 

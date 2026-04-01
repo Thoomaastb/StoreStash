@@ -1,0 +1,100 @@
+<!--
+  StoreStash — Settings Page
+  Theme selection, language, and management links.
+-->
+<script lang="ts">
+	import Header from '$components/layout/Header.svelte';
+	import ThemePicker from '$components/ui/ThemePicker.svelte';
+	import { locale, LOCALES } from '$lib/i18n';
+	import { t } from '$lib/i18n';
+	import { deviceSession } from '$stores/device';
+
+	function setLocale(id: string) {
+		locale.set(id as 'de' | 'en');
+		deviceSession.patch({ locale: id });
+	}
+</script>
+
+<svelte:head>
+	<title>{$t('settings.title')} — StoreStash</title>
+</svelte:head>
+
+<Header title={$t('settings.title')} showBack={true} />
+
+<main class="page">
+	<!-- Theme -->
+	<section class="mb-8">
+		<h3 class="font-display font-semibold text-sm text-surface-500 uppercase tracking-wider mb-3 px-1">
+			{$t('settings.theme')}
+		</h3>
+		<ThemePicker />
+	</section>
+
+	<!-- Language -->
+	<section class="mb-8">
+		<h3 class="font-display font-semibold text-sm text-surface-500 uppercase tracking-wider mb-3 px-1">
+			{$t('settings.language')}
+		</h3>
+		<div class="flex gap-2">
+			{#each LOCALES as loc (loc.id)}
+				<button
+					on:click={() => setLocale(loc.id)}
+					class="card px-4 py-3 flex-1 text-center active:scale-[0.97] transition-all
+					       {$locale === loc.id ? 'ring-2 ring-brand-600 dark:ring-brand-400' : ''}"
+				>
+					<span class="text-2xl block mb-1">{loc.flag}</span>
+					<span class="text-sm font-medium">{loc.name}</span>
+				</button>
+			{/each}
+		</div>
+	</section>
+
+	<!-- Management links -->
+	<section class="mb-8">
+		<h3 class="font-display font-semibold text-sm text-surface-500 uppercase tracking-wider mb-3 px-1">
+			{$t('settings.manage')}
+		</h3>
+		<div class="flex flex-col gap-2">
+			<a href="/categories" class="card px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform">
+				<div class="w-9 h-9 rounded-xl bg-surface-100 dark:bg-surface-800 flex items-center justify-center shrink-0">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-surface-500">
+						<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+					</svg>
+				</div>
+				<div class="flex-1"><p class="font-medium text-sm">{$t('about.categories')}</p></div>
+				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
+			</a>
+
+			<a href="/log" class="card px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform">
+				<div class="w-9 h-9 rounded-xl bg-surface-100 dark:bg-surface-800 flex items-center justify-center shrink-0">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-surface-500">
+						<path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/>
+					</svg>
+				</div>
+				<div class="flex-1"><p class="font-medium text-sm">{$t('about.stockLog')}</p></div>
+				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
+			</a>
+
+			<a href="/about" class="card px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform">
+				<div class="w-9 h-9 rounded-xl bg-surface-100 dark:bg-surface-800 flex items-center justify-center shrink-0">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-surface-500">
+						<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+					</svg>
+				</div>
+				<div class="flex-1"><p class="font-medium text-sm">{$t('settings.about')}</p></div>
+				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
+			</a>
+
+			<a href="https://github.com/Thoomaastb/StoreStash/issues/new?template=feature_request.md" target="_blank" rel="noopener noreferrer"
+				class="card px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform">
+				<div class="w-9 h-9 rounded-xl bg-accent-warning/10 flex items-center justify-center shrink-0">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-accent-warning">
+						<path d="M12 2v4"/><path d="m15.5 7.5 2.8-2.8"/><path d="M20 12h4"/><path d="m15.5 16.5 2.8 2.8"/><path d="M12 20v4"/><path d="m4.9 19.1 2.8-2.8"/><path d="M4 12H0"/><path d="m4.9 4.9 2.8 2.8"/>
+					</svg>
+				</div>
+				<div class="flex-1"><p class="font-medium text-sm">{$t('about.featureRequest')}</p></div>
+				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
+			</a>
+		</div>
+	</section>
+</main>

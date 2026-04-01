@@ -12,6 +12,15 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
+			version: '0.7.3', date: '2026-04-01', type: 'patch',
+			highlights: [
+				'Settings-Seite mit Theme, Sprache, Verwaltungslinks',
+				'i18n: Deutsch + Englisch, erweiterbar',
+				'Device Session ohne Login',
+				'OLED Theme Fix, Scrollbar Fix',
+			]
+		},
+		{
 			version: '0.7.2', date: '2026-04-01', type: 'patch',
 			highlights: [
 				'Sortierung: Name, Bestand, Kategorie',

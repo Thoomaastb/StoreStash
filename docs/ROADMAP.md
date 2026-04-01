@@ -53,7 +53,14 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ## Geplant
 
-### v0.7.2 — Sortierung, Filter, Bulk-Aktionen ✅ ← aktuell
+### v0.7.3 — Settings, i18n, Device Session ✅ ← aktuell
+- [x] Settings-Seite (Gear-Icon → /settings)
+- [x] i18n-System (DE + EN, erweiterbar durch Community)
+- [x] Device Session (Geräte-ID + Einstellungen ohne Login)
+- [x] OLED Theme Fix (Schrift kontrastreich)
+- [x] Scrollbar-Fix (Chips horizontal)
+
+### v0.7.2 — Sortierung, Filter, Bulk-Aktionen ✅
 - [x] Sortierung (Name, Bestand, Kategorie) auf Produktliste
 - [x] Bestandsfilter (Alle, Ausreichend, Knapp, Leer)
 - [x] Bulk-Aktionen (Mehrfachauswahl + Verbrauchen)

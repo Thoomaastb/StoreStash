@@ -7,6 +7,23 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.7.3] — 2026-04-01
+
+### Features
+- **Settings-Seite** (`/settings`): Zentraler Ort für Theme, Sprache, Verwaltungslinks
+  - Gear-Icon im Header ersetzt Info-Icon
+- **i18n-System**: Deutsch (komplett) + Englisch (komplett), erweiterbar
+  - Sprachauswahl in Settings, Browser-Sprache als Fallback
+  - `$t('key', { param })` Helper mit Platzhaltern
+- **Device Session**: Geräte-ID + Einstellungen persistent ohne Login
+  - Vorbereitet für spätere Sync-API mit Auth
+
+### Bugfixes
+- **Scrollbar-Fix**: Horizontaler Scrollbar bei Kategorie-Chips versteckt
+  (CSS `scrollbar-none` Utility implementiert)
+- **OLED Theme**: Schrift jetzt weiß/hellgrau auf True Black
+  (Surface-Skala korrigiert: niedrige Werte = hell für Text)
+
 ## [0.7.2] — 2026-04-01
 
 ### Features
