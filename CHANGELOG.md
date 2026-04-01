@@ -1,3 +1,12 @@
+# Changelog
+
+Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
+Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/)
+und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
+
+> Ab v0.3.1 wird dieses Changelog automatisch durch
+> [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
 ## [0.7.1](https://github.com/Thoomaastb/StoreStash/compare/v0.7.0...v0.7.1) (2026-04-01)
 
 
@@ -11,15 +20,6 @@
 ### Features
 
 * working theme system, category management, audit log, feature requests (v0.5.1) ([b94fc0e](https://github.com/Thoomaastb/StoreStash/commit/b94fc0e569869fc48de7f7d2cfbfb24336ab1627))
-
-# Changelog
-
-Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
-Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/)
-und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
-
-> Ab v0.3.1 wird dieses Changelog automatisch durch
-> [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
 ## [0.7.1] — 2026-04-01
 
