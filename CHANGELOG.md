@@ -1,3 +1,10 @@
+## [0.5.0](https://github.com/Thoomaastb/StoreStash/compare/v0.4.2...v0.5.0) (2026-04-01)
+
+
+### Features
+
+* color themes, inline changelog, version badge, README redesign (v0.4.3) ([c4a5193](https://github.com/Thoomaastb/StoreStash/commit/c4a51930f2db045242db0efc760f2c8335e94db6))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
