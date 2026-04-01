@@ -12,9 +12,24 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
-			version: '0.4.3', date: '2026-04-01', type: 'minor',
+			version: '0.5.1', date: '2026-04-01', type: 'minor',
 			highlights: [
-				'6 Farbthemes (Classic, OLED, Ocean, Forest, Danger, Light Danger)',
+				'Theme-System funktioniert! 5 Presets + Custom mit 5 Farben',
+				'Kategorie-Verwaltung mit Icon-Picker und Farbwahl',
+				'Bestandsverlauf / Audit Log Seite',
+				'GitHub Issue-Templates für Feature Requests',
+			]
+		},
+		{
+			version: '0.5.0', date: '2026-04-01', type: 'minor',
+			highlights: [
+				'Automatisch von semantic-release erstellt',
+				'Enthält v0.4.3 Features (Themes, Changelog, README)',
+			]
+		},
+		{
+			version: '0.4.3', date: '2026-04-01', type: 'patch',
+			highlights: [
 				'Inline-Changelog als Timeline',
 				'Versionsbadge im Header',
 				'README mit Screenshots-Sektion',

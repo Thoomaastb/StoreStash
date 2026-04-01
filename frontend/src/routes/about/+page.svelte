@@ -7,7 +7,7 @@
 	import ThemePicker from '$components/ui/ThemePicker.svelte';
 	import ChangelogTimeline from '$components/ui/ChangelogTimeline.svelte';
 
-	const version = '0.4.3-dev';
+	const version = '0.5.1-dev';
 	const year = new Date().getFullYear();
 
 	const techStack = [
@@ -83,6 +83,39 @@
 					</svg>
 				</div>
 				<div class="flex-1"><p class="font-medium text-sm">Roadmap</p></div>
+				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
+			</a>
+
+			<a href="https://github.com/Thoomaastb/StoreStash/issues/new?template=feature_request.md" target="_blank" rel="noopener noreferrer"
+				class="card px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform">
+				<div class="w-9 h-9 rounded-xl bg-accent-warning/10 flex items-center justify-center shrink-0">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-accent-warning">
+						<path d="M12 2v4"/><path d="m15.5 7.5 2.8-2.8"/><path d="M20 12h4"/><path d="m15.5 16.5 2.8 2.8"/><path d="M12 20v4"/><path d="m4.9 19.1 2.8-2.8"/><path d="M4 12H0"/><path d="m4.9 4.9 2.8 2.8"/>
+					</svg>
+				</div>
+				<div class="flex-1"><p class="font-medium text-sm">Feature vorschlagen</p></div>
+				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
+			</a>
+
+			<a href="/log"
+				class="card px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform">
+				<div class="w-9 h-9 rounded-xl bg-surface-100 dark:bg-surface-800 flex items-center justify-center shrink-0">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-surface-500">
+						<path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/>
+					</svg>
+				</div>
+				<div class="flex-1"><p class="font-medium text-sm">Bestandsverlauf</p></div>
+				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
+			</a>
+
+			<a href="/categories"
+				class="card px-4 py-3 flex items-center gap-3 active:scale-[0.98] transition-transform">
+				<div class="w-9 h-9 rounded-xl bg-surface-100 dark:bg-surface-800 flex items-center justify-center shrink-0">
+					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-surface-500">
+						<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+					</svg>
+				</div>
+				<div class="flex-1"><p class="font-medium text-sm">Kategorien verwalten</p></div>
 				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
 			</a>
 		</div>

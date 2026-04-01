@@ -1,10 +1,3 @@
-## [0.5.0](https://github.com/Thoomaastb/StoreStash/compare/v0.4.2...v0.5.0) (2026-04-01)
-
-
-### Features
-
-* color themes, inline changelog, version badge, README redesign (v0.4.3) ([c4a5193](https://github.com/Thoomaastb/StoreStash/commit/c4a51930f2db045242db0efc760f2c8335e94db6))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,35 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.5.1] — 2026-04-01
+
+### Features
+- **Theme-System funktioniert!** Tailwind komplett auf CSS-Variablen umgestellt
+  - 5 Preset-Themes: Classic, Friendly OLED, Ocean Blue, Forest Green, Danger Red
+  - Custom Theme: Wähle aus 5 Primärfarben (Violett, Türkis, Orange, Pink, Gold)
+  - Themes werden live angewendet, Auswahl im Browser gespeichert
+- **Kategorie-Verwaltung** — Eigene Seite (`/categories`) mit:
+  - Erstellen mit Icon-Picker und Farbwahl
+  - Inline-Bearbeitung (Name, Icon, Farbe)
+  - Löschen mit Bestätigung
+- **Bestandsverlauf** — Audit-Log-Seite (`/log`) mit:
+  - Chronologische Ansicht aller Stock-Operationen
+  - Gruppiert nach Datum (Heute, Gestern, Datum)
+  - Farbcodierte Aktionen (Hinzugefügt, Verbraucht, Entsorgt, Umgelagert)
+- **Feature Requests** — GitHub Issue-Templates:
+  - Feature Request Template mit strukturiertem Formular
+  - Bug Report Template
+  - Link in About-Seite zum direkten Erstellen
+
+### Geändert
+- Tailwind Config: Alle Farben über CSS Custom Properties (`var(--brand-*)`, `var(--surface-*)`)
+- About-Seite: Links zu Kategorien, Bestandsverlauf, Feature Requests
+- Roadmap auf v0.5.0-Basis aktualisiert
+
+## [0.5.0] — 2026-04-01
+
+> Automatisch von semantic-release erstellt (enthält v0.4.3 Features)
 
 ## [0.4.3] — 2026-04-01
 

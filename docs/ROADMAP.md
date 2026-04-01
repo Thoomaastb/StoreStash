@@ -76,16 +76,25 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/) mit Suffixen
 - [x] Produktdetail-Seite mit Bestandsübersicht
 - [x] Bestand hinzufügen (Bottom Sheet auf Produktseite)
 
-### v0.5.0 — Erweiterte Features
-- [ ] Kategorie-Verwaltung (eigene Seite mit CRUD)
-- [ ] Sortierung & erweiterte Filter
-- [ ] Bestandsverlauf / Audit Log Ansicht
-- [ ] Bulk-Aktionen (mehrere Produkte verbrauchen)
+### v0.5.1 — Theme-System, Kategorien, Audit Log ✅ ← aktuell
+- [x] Theme-System: Tailwind auf CSS-Variablen, 5 Presets + Custom Theme
+- [x] Kategorie-Verwaltung (eigene Seite mit CRUD, Icon-Picker, Farbwahl)
+- [x] Bestandsverlauf / Audit Log Seite
+- [x] GitHub Issue-Templates (Feature Request + Bug Report)
+- [x] Feature Request Link in About-Seite
 
-### v0.6.0 — Barcode Scanner
+### v0.5.0 — Erweiterte Features ✅
+- [x] Kategorie-Verwaltung (eigene Seite mit CRUD)
+- [ ] Sortierung & erweiterte Filter *(→ v0.6.0)*
+- [x] Bestandsverlauf / Audit Log Ansicht
+- [ ] Bulk-Aktionen (mehrere Produkte verbrauchen) *(→ v0.6.0)*
+
+### v0.6.0 — Barcode Scanner & Polish
 - [ ] Kamera-basierter Barcode-Scanner
 - [ ] Produkt-Lookup via Barcode
 - [ ] Quick-Add Workflow: Scan → Menge → Fertig
+- [ ] Sortierung & erweiterte Filter (aus v0.5.0)
+- [ ] Bulk-Aktionen (mehrere Produkte verbrauchen, aus v0.5.0)
 
 ### v0.7.0 — Einkaufsliste
 - [ ] Automatische Einkaufsliste (basierend auf Mindestbestand)

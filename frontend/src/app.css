@@ -3,6 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+	/* ─── Theme CSS Variables (Classic theme defaults) ─── */
+	:root {
+		--brand-50: #faf7f2;
+		--brand-100: #f3ede3;
+		--brand-200: #e6d9c5;
+		--brand-300: #d4bea0;
+		--brand-400: #c1a07a;
+		--brand-500: #b38a5e;
+		--brand-600: #a67652;
+		--brand-700: #8a5f45;
+		--brand-800: #714e3c;
+		--brand-900: #5d4134;
+		--brand-950: #31211a;
+		--surface-0: #ffffff;
+		--surface-50: #fafaf9;
+		--surface-100: #f5f5f4;
+		--surface-200: #e7e5e4;
+		--surface-300: #d6d3d1;
+		--surface-400: #a8a29e;
+		--surface-500: #78716c;
+		--surface-600: #57534e;
+		--surface-700: #44403c;
+		--surface-800: #292524;
+		--surface-900: #1c1917;
+		--surface-950: #0c0a09;
+	}
+
 	/* Smooth scrolling on touch devices */
 	html {
 		-webkit-tap-highlight-color: transparent;
