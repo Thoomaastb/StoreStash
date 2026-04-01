@@ -1,3 +1,10 @@
+## [0.9.0](https://github.com/Thoomaastb/StoreStash/compare/v0.8.0...v0.9.0) (2026-04-01)
+
+
+### Features
+
+* **minor:** PWA installable and quick consume dashboard (v0.9.0) ([a15969d](https://github.com/Thoomaastb/StoreStash/commit/a15969dc1fc0b80ffabef5b6f277d6eccce6f46f))
+
 <<<<<<< HEAD
 =======
 ## [0.8.0](https://github.com/Thoomaastb/StoreStash/compare/v0.7.4...v0.8.0) (2026-04-01)
