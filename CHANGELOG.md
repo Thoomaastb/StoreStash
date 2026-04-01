@@ -1,3 +1,10 @@
+## [0.7.1](https://github.com/Thoomaastb/StoreStash/compare/v0.7.0...v0.7.1) (2026-04-01)
+
+
+### Bugfixes
+
+* product create 500 error and semantic-release version control (v0.7.1) ([4237e4c](https://github.com/Thoomaastb/StoreStash/commit/4237e4c4ce8c0083185034d832d4e82f4bfef0b3))
+
 ## [0.7.0](https://github.com/Thoomaastb/StoreStash/compare/v0.6.0...v0.7.0) (2026-04-01)
 
 
