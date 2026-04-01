@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/Thoomaastb/StoreStash/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License" /></a>
   <img src="https://img.shields.io/badge/docker-ready-brightgreen" alt="Docker" />
-  <img src="https://img.shields.io/badge/version-0.7.1--dev-orange" alt="Version" />
+  <img src="https://img.shields.io/badge/version-0.7.2--dev-orange" alt="Version" />
   <img src="https://img.shields.io/badge/platform-tablet%20%7C%20smartphone%20%7C%20desktop-blueviolet" alt="Platform" />
 </p>
 

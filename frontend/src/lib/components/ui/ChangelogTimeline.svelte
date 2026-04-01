@@ -12,6 +12,15 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
+			version: '0.7.2', date: '2026-04-01', type: 'patch',
+			highlights: [
+				'Sortierung: Name, Bestand, Kategorie',
+				'Bestandsfilter: Alle, Ausreichend, Knapp, Leer',
+				'Bulk-Aktionen: Mehrfachauswahl + Verbrauchen',
+				'Security Audit v0.7.2',
+			]
+		},
+		{
 			version: '0.7.1', date: '2026-04-01', type: 'patch',
 			highlights: [
 				'Product Create 500 Bug gefixt',

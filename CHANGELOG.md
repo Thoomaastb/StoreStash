@@ -7,19 +7,18 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
-## [0.7.1](https://github.com/Thoomaastb/StoreStash/compare/v0.7.0...v0.7.1) (2026-04-01)
-
-
-### Bugfixes
-
-* product create 500 error and semantic-release version control (v0.7.1) ([4237e4c](https://github.com/Thoomaastb/StoreStash/commit/4237e4c4ce8c0083185034d832d4e82f4bfef0b3))
-
-## [0.7.0](https://github.com/Thoomaastb/StoreStash/compare/v0.6.0...v0.7.0) (2026-04-01)
-
+## [0.7.2] — 2026-04-01
 
 ### Features
+- **Sortierung:** Produktliste sortierbar nach Name, Bestand (auf-/absteigend), Kategorie
+- **Bestandsfilter:** Produkte filtern nach Status — Alle, Ausreichend, Knapp, Leer
+- **Bulk-Aktionen:** Mehrfachauswahl-Modus mit "Alle auswählen" und "X× verbrauchen"
+  - Verbraucht je 1 Stück vom ältesten Bestandseintrag pro ausgewähltem Produkt
+- **Sort/Filter Panel:** Aufklappbares Panel neben der Suche
+- **Ergebniszähler:** Zeigt Anzahl gefundener Produkte
 
-* working theme system, category management, audit log, feature requests (v0.5.1) ([b94fc0e](https://github.com/Thoomaastb/StoreStash/commit/b94fc0e569869fc48de7f7d2cfbfb24336ab1627))
+### Sicherheit
+- Security Audit v0.7.2 (siehe `docs/SECURITY_AUDIT_v0.7.2.md`)
 
 ## [0.7.1] — 2026-04-01
 

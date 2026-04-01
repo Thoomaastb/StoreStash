@@ -53,10 +53,11 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ## Geplant
 
-### v0.7.2 — Sortierung & Filter
-- [ ] Sortierung (Name, Bestand, MHD) auf Produktliste
-- [ ] Erweiterte Filter (Lagerort, Bestandsstatus)
-- [ ] Bulk-Aktionen (mehrere Produkte verbrauchen)
+### v0.7.2 — Sortierung, Filter, Bulk-Aktionen ✅ ← aktuell
+- [x] Sortierung (Name, Bestand, Kategorie) auf Produktliste
+- [x] Bestandsfilter (Alle, Ausreichend, Knapp, Leer)
+- [x] Bulk-Aktionen (Mehrfachauswahl + Verbrauchen)
+- [x] Security Audit v0.7.2
 
 ### v0.8.0 — Barcode Scanner
 - [ ] Kamera-basierter Barcode-Scanner

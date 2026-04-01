@@ -17,8 +17,15 @@ export const stockEntries = writable<StockEntry[]>([]);
 
 export const searchQuery = writable('');
 export const selectedCategoryId = writable<string | null>(null);
+export const sortBy = writable<'name' | 'stock-asc' | 'stock-desc' | 'category'>('name');
+export const stockFilter = writable<'all' | 'low' | 'out' | 'ok'>('all');
 export const isLoading = writable(false);
 export const toastMessage = writable<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
+
+// ─── Bulk Selection ────────────────────────
+
+export const selectedProductIds = writable<Set<string>>(new Set());
+export const bulkMode = writable(false);
 
 // ─── Theme ─────────────────────────────────
 
@@ -55,20 +62,44 @@ export const theme = createThemeStore();
 
 // ─── Derived Stores ────────────────────────
 
-/** Products filtered by current search and category */
+/** Products filtered by search, category, stock status, then sorted */
 export const filteredProducts = derived(
-	[products, searchQuery, selectedCategoryId],
-	([$products, $search, $categoryId]) => {
+	[products, searchQuery, selectedCategoryId, sortBy, stockFilter],
+	([$products, $search, $categoryId, $sortBy, $stockFilter]) => {
 		let result = $products;
+
+		// Text search
 		if ($search) {
 			const q = $search.toLowerCase();
 			result = result.filter(
 				(p) => p.name.toLowerCase().includes(q) || p.barcode?.toLowerCase().includes(q)
 			);
 		}
+
+		// Category filter
 		if ($categoryId) {
 			result = result.filter((p) => p.category?.id === $categoryId);
 		}
+
+		// Stock status filter
+		if ($stockFilter === 'low') {
+			result = result.filter((p) => p.min_stock_amount > 0 && p.total_stock <= p.min_stock_amount && p.total_stock > 0);
+		} else if ($stockFilter === 'out') {
+			result = result.filter((p) => p.total_stock === 0);
+		} else if ($stockFilter === 'ok') {
+			result = result.filter((p) => p.min_stock_amount === 0 || p.total_stock > p.min_stock_amount);
+		}
+
+		// Sort
+		result = [...result].sort((a, b) => {
+			switch ($sortBy) {
+				case 'stock-asc': return a.total_stock - b.total_stock;
+				case 'stock-desc': return b.total_stock - a.total_stock;
+				case 'category': return (a.category?.name ?? 'zzz').localeCompare(b.category?.name ?? 'zzz');
+				default: return a.name.localeCompare(b.name);
+			}
+		});
+
 		return result;
 	}
 );
