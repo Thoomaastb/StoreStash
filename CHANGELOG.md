@@ -1,3 +1,20 @@
+<<<<<<< HEAD
+=======
+## [0.7.3](https://github.com/Thoomaastb/StoreStash/compare/v0.7.2...v0.7.3) (2026-04-01)
+
+
+### Bugfixes
+
+* settings page, i18n system, OLED theme fix, device session (v0.7.3) ([46078a4](https://github.com/Thoomaastb/StoreStash/commit/46078a4141de428ae6ef20db2c4001f0c493a8b2))
+
+## [0.7.2](https://github.com/Thoomaastb/StoreStash/compare/v0.7.1...v0.7.2) (2026-04-01)
+
+
+### Bugfixes
+
+* add sorting, stock filters, and bulk consume actions (v0.7.2) ([caba2b7](https://github.com/Thoomaastb/StoreStash/commit/caba2b7604e16d2c151a178c746261602209ab8b))
+
+>>>>>>> 23d0bfd32bd70d4448219620518dabfb94d50362
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
