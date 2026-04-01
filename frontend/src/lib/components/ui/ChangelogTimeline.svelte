@@ -12,50 +12,28 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
-			version: '0.5.1', date: '2026-04-01', type: 'minor',
+			version: '0.7.1', date: '2026-04-01', type: 'patch',
 			highlights: [
-				'Theme-System funktioniert! 5 Presets + Custom mit 5 Farben',
+				'Product Create 500 Bug gefixt',
+				'semantic-release: feat → Patch (kontrollierte Versionen)',
+				'Roadmap und Changelog bereinigt',
+			]
+		},
+		{
+			version: '0.7.0', date: '2026-04-01', type: 'minor',
+			highlights: [
+				'5 Themes + Custom Theme (Violett, Türkis, Orange, Pink, Gold)',
 				'Kategorie-Verwaltung mit Icon-Picker und Farbwahl',
 				'Bestandsverlauf / Audit Log Seite',
-				'GitHub Issue-Templates für Feature Requests',
+				'Inline-Changelog, Versionsbadge, README Redesign',
 			]
 		},
 		{
-			version: '0.5.0', date: '2026-04-01', type: 'minor',
-			highlights: [
-				'Automatisch von semantic-release erstellt',
-				'Enthält v0.4.3 Features (Themes, Changelog, README)',
-			]
-		},
-		{
-			version: '0.4.3', date: '2026-04-01', type: 'patch',
-			highlights: [
-				'Inline-Changelog als Timeline',
-				'Versionsbadge im Header',
-				'README mit Screenshots-Sektion',
-			]
-		},
-		{
-			version: '0.4.2', date: '2026-03-31', type: 'patch',
-			highlights: [
-				'Standard-Lagerorte & Kategorien beim ersten Start',
-				'Bottom Sheet Padding-Fix',
-			]
-		},
-		{
-			version: '0.4.1', date: '2026-03-31', type: 'patch',
-			highlights: [
-				'Security Hardening (Referenz-ID Check, max_length, Debug-Default)',
-				'Pictogram-Logo-Varianten',
-			]
-		},
-		{
-			version: '0.4.0', date: '2026-03-31', type: 'minor',
+			version: '0.4.x', date: '2026-03-31', type: 'patch',
 			highlights: [
 				'Produktdetail-Seite mit Bestandsverwaltung',
-				'Skeleton Loading statt Spinner',
-				'Offline-/Fehlerbanner mit Retry',
-				'Formular-Validierung',
+				'Skeleton Loading, Offline-Banner, Validierung',
+				'Seed Data, Security Hardening, Logo-Varianten',
 			]
 		},
 		{

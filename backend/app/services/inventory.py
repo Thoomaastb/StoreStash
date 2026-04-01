@@ -164,8 +164,13 @@ async def create_product(db: AsyncSession, **kwargs) -> Product:
     product = Product(**kwargs)
     db.add(product)
     await db.flush()
-    await db.refresh(product)
-    return product
+    # Re-fetch with relationships loaded for proper serialization
+    result = await db.execute(
+        select(Product)
+        .options(selectinload(Product.category), selectinload(Product.stock_entries))
+        .where(Product.id == product.id)
+    )
+    return result.scalar_one()
 
 
 async def update_product(

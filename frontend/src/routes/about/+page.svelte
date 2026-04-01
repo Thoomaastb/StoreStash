@@ -7,7 +7,7 @@
 	import ThemePicker from '$components/ui/ThemePicker.svelte';
 	import ChangelogTimeline from '$components/ui/ChangelogTimeline.svelte';
 
-	const version = '0.6.1-dev';
+	const version = '0.7.1-dev';
 	const year = new Date().getFullYear();
 
 	const techStack = [

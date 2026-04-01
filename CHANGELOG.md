@@ -7,6 +7,25 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.7.1] — 2026-04-01
+
+### Bugfixes
+- **Product Create 500 Fix:** Frontend sendet jetzt bereinigte Daten
+  (undefined category_id entfernt, min_stock_amount als Number konvertiert)
+- **Backend:** create_product lädt Relationships nach Insert
+  (verhindert Serialisierungsfehler in ProductResponse)
+- **semantic-release:** `feat:` macht jetzt Patch statt Minor.
+  Nur `feat(minor):` → Minor, `feat!:` → Major. Keine unerwarteten Versionssprünge mehr.
+
+### Geändert
+- Alle Versionen korrigiert auf v0.7.x-Basis
+- Roadmap komplett auf v0.7.0 aktualisiert
+- Changelog-Timeline in der App aktualisiert
+
+## [0.7.0] — 2026-04-01
+
+> Automatisch von semantic-release erstellt (enthält v0.6.1 Features)
+
 ## [0.6.1] — 2026-04-01
 
 ### Bugfixes

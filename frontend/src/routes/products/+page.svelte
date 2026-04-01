@@ -58,7 +58,17 @@
 		if (err) { nameError = err; return; }
 		saving = true;
 		try {
-			await api.products.create(newProduct);
+			// Clean data: remove undefined/empty optional fields, ensure numbers
+			const payload: Record<string, any> = {
+				name: newProduct.name.trim(),
+				default_quantity_unit: newProduct.default_quantity_unit || 'Stück',
+				min_stock_amount: Number(newProduct.min_stock_amount) || 0,
+			};
+			if (newProduct.category_id) payload.category_id = newProduct.category_id;
+			if (newProduct.description) payload.description = newProduct.description;
+			if (newProduct.barcode) payload.barcode = newProduct.barcode;
+
+			await api.products.create(payload as any);
 			const res = await api.products.list();
 			$products = res.items;
 			showToast('Produkt erstellt', 'success');
