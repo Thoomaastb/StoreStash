@@ -1,3 +1,10 @@
+## [0.6.0](https://github.com/Thoomaastb/StoreStash/compare/v0.5.0...v0.6.0) (2026-04-01)
+
+
+### Features
+
+* working theme system, category management, audit log, feature requests (v0.5.1) ([67918b9](https://github.com/Thoomaastb/StoreStash/commit/67918b92ae7dd66c08e78e823548dc28cfbe2a79))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
