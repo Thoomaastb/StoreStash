@@ -1,12 +1,15 @@
 <!--
   StoreStash — Header
-  App header with title, info link, and theme toggle.
+  App header with title, version badge, info link, and theme toggle.
 -->
 <script lang="ts">
 	import { theme } from '$stores';
 
 	export let title: string = 'StoreStash';
 	export let showBack: boolean = false;
+	export let showVersion: boolean = false;
+
+	const version = '0.4.3';
 </script>
 
 <header class="sticky top-0 z-30 bg-surface-50/80 dark:bg-surface-950/80 backdrop-blur-xl pt-safe">
@@ -28,9 +31,14 @@
 			<img src="/assets/logo-black-bg.png" alt="StoreStash" class="w-8 h-8 rounded-lg hidden dark:block" />
 		{/if}
 
-		<h1 class="font-display font-semibold text-xl tracking-tight flex-1">
-			{title}
-		</h1>
+		<div class="flex-1 min-w-0">
+			<h1 class="font-display font-semibold text-xl tracking-tight leading-none">
+				{title}
+			</h1>
+			{#if showVersion}
+				<span class="text-[10px] text-surface-400 font-mono leading-none">v{version}</span>
+			{/if}
+		</div>
 
 		<a
 			href="/about"

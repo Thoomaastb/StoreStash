@@ -14,7 +14,7 @@ class Settings(BaseSettings):
 
     # App
     app_name: str = "StoreStash"
-    app_version: str = "0.4.2-dev"
+    app_version: str = "0.4.3-dev"
     debug: bool = False
     log_level: str = "info"
 

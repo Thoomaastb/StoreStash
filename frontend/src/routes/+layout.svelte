@@ -7,10 +7,12 @@
 	import BottomNav from '$components/layout/BottomNav.svelte';
 	import Toast from '$components/ui/Toast.svelte';
 	import { theme } from '$stores';
+	import { colorTheme } from '$stores/themes';
 	import { onMount } from 'svelte';
 
 	onMount(() => {
 		theme.init();
+		colorTheme.init();
 	});
 </script>
 

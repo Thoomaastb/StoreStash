@@ -43,7 +43,7 @@
 	<title>StoreStash</title>
 </svelte:head>
 
-<Header title="StoreStash" />
+<Header title="StoreStash" showVersion={true} />
 
 <ConnectionBanner {error} onRetry={loadData} />
 

@@ -1,13 +1,29 @@
-<<<<<<< HEAD
-=======
-## [0.4.2](https://github.com/Thoomaastb/StoreStash/compare/v0.4.1...v0.4.2) (2026-03-31)
+# Changelog
 
+Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
+Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/)
+und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
-### Bugfixes
+> Ab v0.3.1 wird dieses Changelog automatisch durch
+> [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
-* bottom sheet padding and add default seed data (v0.4.2) ([d3dee03](https://github.com/Thoomaastb/StoreStash/commit/d3dee0391f0415a050de6d5a2d5b9f0a2cd3e8f6))
+## [0.4.3] — 2026-04-01
 
->>>>>>> 5fa5a68a085e70dec39a974cbacc1ffb1363aeb5
+### Features
+- **6 Farbthemes:** Classic, Friendly OLED, Ocean Blue, Forest Green, Danger Red, Light Danger Red
+  - Theme-Picker auf der About-Seite
+  - Auswahl wird im Browser gespeichert
+- **Inline-Changelog:** Scrollbare Timeline auf der About-Seite
+  - Expandierbare Versionseinträge mit Highlights
+  - Kein externer Link mehr nötig
+- **Versionsbadge:** App-Version dezent unter dem Titel auf dem Dashboard
+- **README Redesign:** Komplett überarbeitet mit Screenshots-Sektion,
+  Vergleichstabelle Grocy vs StoreStash, Security-Sektion, Platzhalterbilder
+
+### Geändert
+- About-Seite: komplett überarbeitet (Theme-Picker, Timeline, schlankere Links)
+- Header-Komponente: neues `showVersion` Prop
+
 ## [0.4.2] — 2026-03-31
 
 ### Features
