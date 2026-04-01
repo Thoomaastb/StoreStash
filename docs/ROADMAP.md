@@ -71,12 +71,12 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Bulk-Aktionen (Mehrfachauswahl + Verbrauchen)
 - [x] Security Audit v0.7.2
 
-### v0.8.0 — Barcode Scanner
-- [ ] `html5-qrcode` Library für Kamera-basiertes Scannen
-- [ ] Backend-Proxy für Open Food Facts API (`/api/v1/barcode/{code}`)
-- [ ] Scan → OFF API → Name, Kategorie vorausfüllen → User bestätigt
-- [ ] Fallback: Barcode nicht gefunden → manuelle Eingabe, Code gespeichert
-- [ ] Quick-Add: Scan → Produkt existiert? → direkt Bestand hinzufügen
+### v0.8.0 — Barcode Scanner ✅ ← aktuell
+- [x] `html5-qrcode` Library für Kamera-basiertes Scannen
+- [x] Backend-Proxy für Open Food Facts API (`/api/v1/barcode/{code}`)
+- [x] Scan → OFF API → Name, Kategorie vorausfüllen → User bestätigt
+- [x] Fallback: Barcode nicht gefunden → manuelle Eingabe, Code gespeichert
+- [x] Quick-Add: Scan → Produkt existiert? → direkt Bestand hinzufügen
 
 ### v0.9.0 — Einkaufsliste
 - [ ] Automatische Einkaufsliste (basierend auf Mindestbestand)
@@ -86,20 +86,26 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 ### v0.10.0-beta — Authentifizierung & Distribution
 - [ ] Lokale User-Verwaltung (Username/Passwort)
 - [ ] Session Management, Multi-User Support
+- [ ] API-Key-Authentifizierung (Maschine-zu-Maschine, z.B. Home Assistant)
+- [ ] Scope-basierte Keys: read-only, read-write, admin
 - [ ] EntraID (Azure AD) OAuth2 Integration
 - [ ] GHCR Docker Images (Multi-Arch: amd64 + arm64)
 
-### v0.11.0-beta — Production Readiness
+### v0.11.0-beta — Production Readiness & HA-Integration
+- [ ] Home Assistant REST-Sensor Integration (Doku + Beispiel-Config)
+- [ ] Webhooks: StoreStash → HA bei Events (Bestand niedrig, MHD abgelaufen)
+- [ ] Rate-Limiting per API-Key, IP-Whitelist pro Key
 - [ ] Automated Tests (Backend + Frontend)
-- [ ] Dokumentation vervollständigen
 - [ ] Performance-Optimierung
 - [ ] Security Audit
 
 ### v1.0.0 — Erster stabiler Release 🎉
+- [ ] Offizielle Dokumentation (MkDocs / Docusaurus)
 - [ ] GitHub Release mit vollständigem Changelog
 - [ ] Docker Hub / GHCR Image
 - [ ] README mit echten Screenshots
 - [ ] Contributing Guide finalisiert
+- [ ] Code Hygiene (tsconfig Docker-Build Warning, etc.)
 
 ---
 

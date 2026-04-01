@@ -73,6 +73,24 @@
 			</div>
 		</div>
 
+		<!-- Quick scan action -->
+		<a
+			href="/scan"
+			class="card px-4 py-3.5 mb-6 flex items-center gap-3.5 active:scale-[0.98] transition-transform"
+		>
+			<div class="w-10 h-10 rounded-2xl bg-brand-600/10 dark:bg-brand-400/10 flex items-center justify-center shrink-0">
+				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-brand-600 dark:text-brand-400">
+					<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+					<path d="M7 12h10"/><path d="M7 8h10"/><path d="M7 16h10"/>
+				</svg>
+			</div>
+			<div class="flex-1">
+				<p class="font-medium text-sm">Barcode scannen</p>
+				<p class="text-xs text-surface-500">Produkt per Kamera erfassen</p>
+			</div>
+			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
+		</a>
+
 		<!-- Low stock section -->
 		{#if $lowStockProducts.length > 0}
 			<section class="mb-6">

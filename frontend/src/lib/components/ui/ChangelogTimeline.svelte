@@ -12,6 +12,15 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
+			version: '0.8.0', date: '2026-04-01', type: 'minor',
+			highlights: [
+				'Barcode Scanner mit Kamera (html5-qrcode)',
+				'Open Food Facts Integration (Name, Brand, Nutri-Score)',
+				'Quick-Add: Scan → Produkt existiert → Bestand hinzufügen',
+				'Manuelle Barcode-Eingabe als Fallback',
+			]
+		},
+		{
 			version: '0.7.4', date: '2026-04-01', type: 'patch',
 			highlights: [
 				'Stock Create 500 Fix (Payload-Bereinigung)',

@@ -144,6 +144,21 @@ export const api = {
 		avgPrice: (productId: string) =>
 			request<{ product_id: string; avg_price: number | null }>(`/stock/avg-price/${productId}`),
 	},
+
+	// Barcode
+	barcode: {
+		lookup: (code: string) =>
+			request<{
+				barcode: string;
+				found: boolean;
+				name: string;
+				brand: string;
+				categories: string[];
+				image_url: string;
+				quantity: string;
+				nutriscore: string;
+			}>(`/barcode/${encodeURIComponent(code)}`),
+	},
 };
 
 export { ApiError };
