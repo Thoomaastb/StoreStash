@@ -9,7 +9,7 @@
 	export let showBack: boolean = false;
 	export let showVersion: boolean = false;
 
-	const version = '0.8.0';
+	const version = '0.9.0';
 </script>
 
 <header class="sticky top-0 z-30 bg-surface-50/80 dark:bg-surface-950/80 backdrop-blur-xl pt-safe">

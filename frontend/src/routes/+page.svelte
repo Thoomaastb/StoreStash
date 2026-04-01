@@ -1,6 +1,6 @@
 <!--
   StoreStash — Dashboard (Home)
-  Overview with quick stats, low stock warnings, and expiring items.
+  Overview with quick stats, quick consume, low stock warnings, and expiring items.
 -->
 <script lang="ts">
 	import Header from '$components/layout/Header.svelte';
@@ -17,6 +17,14 @@
 	let totalProducts = 0;
 	let loading = true;
 	let error = '';
+
+	// Quick consume: products with stock > 0, sorted by total_stock desc (most stocked = most used)
+	$: quickConsumeProducts = $products
+		.filter(p => p.total_stock > 0)
+		.sort((a, b) => b.total_stock - a.total_stock)
+		.slice(0, 8);
+
+	let consumingId: string | null = null;
 
 	async function loadData() {
 		loading = true;
@@ -36,6 +44,30 @@
 		}
 	}
 
+	async function quickConsume(product: ProductListItem) {
+		consumingId = product.id;
+		try {
+			// Get stock entries for this product, consume 1 from the oldest
+			const entries = await api.stock.list({ product_id: product.id });
+			if (entries.length === 0) {
+				showToast('Kein Bestand vorhanden', 'error');
+				return;
+			}
+			await api.stock.consume({
+				stock_entry_id: entries[0].id,
+				amount: 1,
+			});
+			// Reload products to update counts
+			const res = await api.products.list();
+			$products = res.items;
+			showToast(`${product.name}: 1× verbraucht`, 'success');
+		} catch {
+			showToast('Fehler', 'error');
+		} finally {
+			consumingId = null;
+		}
+	}
+
 	onMount(loadData);
 </script>
 
@@ -49,7 +81,6 @@
 
 <main class="page">
 	{#if loading}
-		<!-- Skeleton stats -->
 		<div class="grid grid-cols-3 gap-3 mb-6">
 			<Skeleton variant="stat" />
 			<Skeleton variant="stat" />
@@ -90,6 +121,46 @@
 			</div>
 			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
 		</a>
+
+		<!-- Quick Consume section -->
+		{#if quickConsumeProducts.length > 0}
+			<section class="mb-6">
+				<h2 class="font-display font-semibold text-sm text-surface-500 uppercase tracking-wider mb-3 px-1">
+					Quick Consume
+				</h2>
+				<div class="grid grid-cols-2 gap-2">
+					{#each quickConsumeProducts as product (product.id)}
+						{@const isConsuming = consumingId === product.id}
+						<button
+							on:click={() => quickConsume(product)}
+							disabled={isConsuming}
+							class="card px-3 py-3 flex items-center gap-2.5 text-left active:scale-[0.96] transition-all duration-100
+							       {isConsuming ? 'opacity-50' : ''}"
+						>
+							<div
+								class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-sm"
+								style={product.category?.color ? `background-color: ${product.category.color}22` : ''}
+							>
+								{product.category?.icon ?? '📦'}
+							</div>
+							<div class="flex-1 min-w-0">
+								<p class="text-xs font-medium truncate">{product.name}</p>
+								<p class="text-[10px] text-surface-400">{product.total_stock}× vorhanden</p>
+							</div>
+							<div class="w-7 h-7 rounded-lg bg-accent-danger/10 flex items-center justify-center shrink-0">
+								{#if isConsuming}
+									<div class="w-3 h-3 border border-accent-danger border-t-transparent rounded-full animate-spin"></div>
+								{:else}
+									<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-accent-danger">
+										<path d="M5 12h14"/>
+									</svg>
+								{/if}
+							</div>
+						</button>
+					{/each}
+				</div>
+			</section>
+		{/if}
 
 		<!-- Low stock section -->
 		{#if $lowStockProducts.length > 0}

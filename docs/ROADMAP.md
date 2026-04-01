@@ -78,10 +78,11 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Fallback: Barcode nicht gefunden → manuelle Eingabe, Code gespeichert
 - [x] Quick-Add: Scan → Produkt existiert? → direkt Bestand hinzufügen
 
-### v0.9.0 — Einkaufsliste
-- [ ] Automatische Einkaufsliste (basierend auf Mindestbestand)
-- [ ] Manuelle Einkaufsliste
-- [ ] Einkaufsliste abhaken → Bestand buchen
+### v0.9.0 — PWA & Quick Consume ✅ ← aktuell
+- [x] PWA: installierbar, Fullscreen, App-Icon, Manifest
+- [x] PWA Shortcuts: Long-Press Quick Actions ("Scannen", "Produkte", "Bestand")
+- [x] Dashboard: "Quick Consume" mit Ein-Tap Minus-Button
+- [x] Quick Consume: Tap → 1× verbraucht → Toast → fertig (kein Dialog)
 
 ### v0.10.0-beta — Authentifizierung & Distribution
 - [ ] Lokale User-Verwaltung (Username/Passwort)
@@ -109,15 +110,16 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ---
 
-## Future Ideas (v2.0+)
+## Future Ideas (v1.0.0+)
 
 > Ideen für die Zukunft — kein fester Zeitplan, Community-Input willkommen!
 
+- 🛒 **Einkaufsliste** — Automatisch basierend auf Mindestbestand, manuell ergänzbar
+- 📲 **Bring! Integration** — Einkaufsliste direkt mit Bring! synchronisieren
 - 🛒 **Prospekt-Verlinkungen** — Verknüpfungen zu Supermarkt-Prospekten (Marktguru, KaufDA)
 - 📊 **Preisvergleich über Zeit** — Preisentwicklung pro Produkt als Chart
 - 🔗 **Externe Verknüpfungen** — Rezepte, Händler, Lieferanten an Produkte verknüpfen
 - 🔔 **Angebots-Alerts** — "Produkt X ist gerade im Angebot bei Y"
-- 📱 **PWA / Native App** — Installierbar als App auf dem Homescreen
 - 🔄 **Multi-Device Sync** — Einstellungen über Geräte synchronisieren (via Auth)
 - 📸 **Produktbilder** — Bilder von Open Food Facts oder eigene Uploads
 

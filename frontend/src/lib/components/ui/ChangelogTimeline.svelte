@@ -12,6 +12,14 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
+			version: '0.9.0', date: '2026-04-01', type: 'minor',
+			highlights: [
+				'PWA: installierbar, Fullscreen, Shortcuts',
+				'Quick Consume: Ein-Tap Verbrauchen auf Dashboard',
+				'Einkaufsliste → v1.0.0+ verschoben',
+			]
+		},
+		{
 			version: '0.8.0', date: '2026-04-01', type: 'minor',
 			highlights: [
 				'Barcode Scanner mit Kamera (html5-qrcode)',
