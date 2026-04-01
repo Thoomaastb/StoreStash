@@ -1,10 +1,3 @@
-## [0.6.0](https://github.com/Thoomaastb/StoreStash/compare/v0.5.0...v0.6.0) (2026-04-01)
-
-
-### Features
-
-* working theme system, category management, audit log, feature requests (v0.5.1) ([67918b9](https://github.com/Thoomaastb/StoreStash/commit/67918b92ae7dd66c08e78e823548dc28cfbe2a79))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,24 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.6.1] — 2026-04-01
+
+### Bugfixes
+- **Theme-System Build-Fix:** Tailwind-Farben bleiben statisch (Build-kompatibel),
+  Themes werden via injiziertem `<style>`-Tag zur Laufzeit angewendet
+- Docker Frontend Build-Fehler behoben
+- Alle Versionen auf v0.6.x-Basis korrigiert (semantic-release bumped to v0.6.0)
+
+### Features (aus v0.5.1, v0.6.0)
+- **Funktionierendes Theme-System:** 5 Presets + Custom Theme mit 5 Farben
+- **Kategorie-Verwaltung:** Eigene Seite mit CRUD, Icon-Picker, Farbwahl
+- **Bestandsverlauf:** Audit Log Seite, gruppiert nach Datum
+- **GitHub Issue-Templates:** Feature Request + Bug Report
+
+## [0.6.0] — 2026-04-01
+
+> Automatisch von semantic-release erstellt
 
 ## [0.5.1] — 2026-04-01
 

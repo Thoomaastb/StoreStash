@@ -5,33 +5,14 @@ export default {
 	theme: {
 		extend: {
 			colors: {
-				// Dynamic theme colors via CSS variables
+				// Brand colors (overridden at runtime by theme system via CSS variables)
 				brand: {
-					50:  'var(--brand-50)',
-					100: 'var(--brand-100)',
-					200: 'var(--brand-200)',
-					300: 'var(--brand-300)',
-					400: 'var(--brand-400)',
-					500: 'var(--brand-500)',
-					600: 'var(--brand-600)',
-					700: 'var(--brand-700)',
-					800: 'var(--brand-800)',
-					900: 'var(--brand-900)',
-					950: 'var(--brand-950)',
+					50: '#faf7f2', 100: '#f3ede3', 200: '#e6d9c5', 300: '#d4bea0', 400: '#c1a07a',
+					500: '#b38a5e', 600: '#a67652', 700: '#8a5f45', 800: '#714e3c', 900: '#5d4134', 950: '#31211a',
 				},
 				surface: {
-					0:   'var(--surface-0)',
-					50:  'var(--surface-50)',
-					100: 'var(--surface-100)',
-					200: 'var(--surface-200)',
-					300: 'var(--surface-300)',
-					400: 'var(--surface-400)',
-					500: 'var(--surface-500)',
-					600: 'var(--surface-600)',
-					700: 'var(--surface-700)',
-					800: 'var(--surface-800)',
-					900: 'var(--surface-900)',
-					950: 'var(--surface-950)',
+					0: '#ffffff', 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4', 300: '#d6d3d1',
+					400: '#a8a29e', 500: '#78716c', 600: '#57534e', 700: '#44403c', 800: '#292524', 900: '#1c1917', 950: '#0c0a09',
 				},
 				accent: {
 					fresh: '#4ade80',
