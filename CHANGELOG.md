@@ -1,10 +1,3 @@
-## [0.7.2](https://github.com/Thoomaastb/StoreStash/compare/v0.7.1...v0.7.2) (2026-04-01)
-
-
-### Bugfixes
-
-* add sorting, stock filters, and bulk consume actions (v0.7.2) ([caba2b7](https://github.com/Thoomaastb/StoreStash/commit/caba2b7604e16d2c151a178c746261602209ab8b))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,24 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.7.4] — 2026-04-01
+
+### Bugfixes
+- **Stock Create 500 Fix:** API Client bereinigt Payloads bei allen Stock-Operationen
+  (add, consume, transfer) — undefined-Felder entfernt, Zahlen konvertiert
+- Systematische Payload-Bereinigung in allen API-Calls
+
+### Features
+- **Ganzzahl-Mengen als Default:** Menge step=1 / min=1, Teilmengen (0.1er)
+  in Settings aktivierbar via `allowFractions` Device-Setting
+- **Gewichteter Preisdurchschnitt:** Backend-Endpoint `/api/v1/stock/avg-price/{id}`
+  berechnet ⌀-Preis gewichtet nach Menge. Im Add-Stock-Formular angezeigt als
+  "Preis — ⌀ X.XX €" mit Ein-Tap "⌀"-Button zur Übernahme
+- Kein Auto-Fill von Durchschnittspreisen — User entscheidet bewusst
+
+### Roadmap
+- Future Ideas (v2.0+): Prospekt-Verlinkungen, Preisvergleich, Rezept-Verknüpfungen
 
 ## [0.7.3] — 2026-04-01
 

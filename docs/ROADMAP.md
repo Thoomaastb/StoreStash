@@ -53,7 +53,12 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ## Geplant
 
-### v0.7.3 — Settings, i18n, Device Session ✅ ← aktuell
+### v0.7.4 — Stock Fix, Ganzzahl-Mengen, Preisdurchschnitt ✅ ← aktuell
+- [x] Stock Create 500 Fix (Payload-Bereinigung alle API-Calls)
+- [x] Ganzzahl-Mengen Default, Teilmengen in Settings aktivierbar
+- [x] Gewichteter Preisdurchschnitt (⌀ Anzeige + Übernahme-Button)
+
+### v0.7.3 — Settings, i18n, Device Session ✅
 - [x] Settings-Seite (Gear-Icon → /settings)
 - [x] i18n-System (DE + EN, erweiterbar durch Community)
 - [x] Device Session (Geräte-ID + Einstellungen ohne Login)
@@ -67,9 +72,11 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Security Audit v0.7.2
 
 ### v0.8.0 — Barcode Scanner
-- [ ] Kamera-basierter Barcode-Scanner
-- [ ] Produkt-Lookup via Barcode
-- [ ] Quick-Add Workflow: Scan → Menge → Fertig
+- [ ] `html5-qrcode` Library für Kamera-basiertes Scannen
+- [ ] Backend-Proxy für Open Food Facts API (`/api/v1/barcode/{code}`)
+- [ ] Scan → OFF API → Name, Kategorie vorausfüllen → User bestätigt
+- [ ] Fallback: Barcode nicht gefunden → manuelle Eingabe, Code gespeichert
+- [ ] Quick-Add: Scan → Produkt existiert? → direkt Bestand hinzufügen
 
 ### v0.9.0 — Einkaufsliste
 - [ ] Automatische Einkaufsliste (basierend auf Mindestbestand)
@@ -93,6 +100,20 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [ ] Docker Hub / GHCR Image
 - [ ] README mit echten Screenshots
 - [ ] Contributing Guide finalisiert
+
+---
+
+## Future Ideas (v2.0+)
+
+> Ideen für die Zukunft — kein fester Zeitplan, Community-Input willkommen!
+
+- 🛒 **Prospekt-Verlinkungen** — Verknüpfungen zu Supermarkt-Prospekten (Marktguru, KaufDA)
+- 📊 **Preisvergleich über Zeit** — Preisentwicklung pro Produkt als Chart
+- 🔗 **Externe Verknüpfungen** — Rezepte, Händler, Lieferanten an Produkte verknüpfen
+- 🔔 **Angebots-Alerts** — "Produkt X ist gerade im Angebot bei Y"
+- 📱 **PWA / Native App** — Installierbar als App auf dem Homescreen
+- 🔄 **Multi-Device Sync** — Einstellungen über Geräte synchronisieren (via Auth)
+- 📸 **Produktbilder** — Bilder von Open Food Facts oder eigene Uploads
 
 ---
 

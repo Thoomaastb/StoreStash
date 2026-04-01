@@ -100,3 +100,10 @@ async def expiring_stock(
     """Get stock entries expiring soon."""
     expiring_before = date.today() + timedelta(days=days)
     return await svc.get_stock_entries(db, expiring_before=expiring_before)
+
+
+@router.get("/avg-price/{product_id}")
+async def average_price(product_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    """Get weighted average price for a product (weighted by amount)."""
+    avg = await svc.get_weighted_avg_price(db, product_id)
+    return {"product_id": str(product_id), "avg_price": avg}

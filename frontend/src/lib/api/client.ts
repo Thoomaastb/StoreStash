@@ -104,18 +104,45 @@ export const api = {
 			const qs = query.toString();
 			return request<StockEntry[]>(`/stock${qs ? '?' + qs : ''}`);
 		},
-		add: (data: StockEntryCreate) =>
-			request<StockEntry>('/stock', { method: 'POST', body: JSON.stringify(data) }),
-		consume: (data: StockConsumeRequest) =>
-			request<StockEntry | null>('/stock/consume', { method: 'POST', body: JSON.stringify(data) }),
-		transfer: (data: StockTransferRequest) =>
-			request<StockEntry>('/stock/transfer', { method: 'POST', body: JSON.stringify(data) }),
+		add: (data: StockEntryCreate) => {
+			// Clean payload: ensure numbers, remove empty optional fields
+			const payload: Record<string, any> = {
+				product_id: data.product_id,
+				location_id: data.location_id,
+				amount: Number(data.amount) || 1,
+			};
+			if (data.best_before_date) payload.best_before_date = data.best_before_date;
+			if (data.purchased_date) payload.purchased_date = data.purchased_date;
+			if (data.price !== undefined && data.price !== null && String(data.price) !== '') payload.price = Number(data.price);
+			if (data.note) payload.note = data.note;
+			return request<StockEntry>('/stock', { method: 'POST', body: JSON.stringify(payload) });
+		},
+		consume: (data: StockConsumeRequest) => {
+			const payload: Record<string, any> = {
+				stock_entry_id: data.stock_entry_id,
+				amount: Number(data.amount) || 1,
+			};
+			if (data.spoiled) payload.spoiled = true;
+			if (data.note) payload.note = data.note;
+			return request<StockEntry | null>('/stock/consume', { method: 'POST', body: JSON.stringify(payload) });
+		},
+		transfer: (data: StockTransferRequest) => {
+			const payload: Record<string, any> = {
+				stock_entry_id: data.stock_entry_id,
+				target_location_id: data.target_location_id,
+			};
+			if (data.amount !== undefined && data.amount !== null) payload.amount = Number(data.amount);
+			if (data.note) payload.note = data.note;
+			return request<StockEntry>('/stock/transfer', { method: 'POST', body: JSON.stringify(payload) });
+		},
 		expiring: (days = 7) => request<StockEntry[]>(`/stock/expiring?days=${days}`),
 		log: (productId?: string, limit = 50) => {
 			const query = new URLSearchParams({ limit: String(limit) });
 			if (productId) query.set('product_id', productId);
 			return request<StockLog[]>(`/stock/log?${query}`);
 		},
+		avgPrice: (productId: string) =>
+			request<{ product_id: string; avg_price: number | null }>(`/stock/avg-price/${productId}`),
 	},
 };
 

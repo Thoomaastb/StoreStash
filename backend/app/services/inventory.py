@@ -373,3 +373,28 @@ async def get_stock_log(
         query = query.where(StockLog.product_id == product_id)
     result = await db.execute(query)
     return list(result.scalars().all())
+
+
+async def get_weighted_avg_price(
+    db: AsyncSession,
+    product_id: uuid.UUID,
+) -> Optional[float]:
+    """Calculate weighted average price for a product (weighted by amount).
+    Only considers entries where price is set."""
+    result = await db.execute(
+        select(StockEntry.amount, StockEntry.price)
+        .where(StockEntry.product_id == product_id)
+        .where(StockEntry.price.isnot(None))
+        .where(StockEntry.price > 0)
+    )
+    rows = result.all()
+    if not rows:
+        return None
+
+    total_value = sum(row.amount * row.price for row in rows)
+    total_amount = sum(row.amount for row in rows)
+
+    if total_amount <= 0:
+        return None
+
+    return round(total_value / total_amount, 2)

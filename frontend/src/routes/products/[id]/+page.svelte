@@ -12,12 +12,14 @@
 	import EmptyState from '$components/ui/EmptyState.svelte';
 	import { api } from '$api/client';
 	import { locations, showToast } from '$stores';
+	import { deviceSession } from '$stores/device';
 	import type { Product, StockEntry, StockEntryCreate, Location } from '$types';
 
 	let product: Product | null = null;
 	let stockEntries: StockEntry[] = [];
 	let loading = true;
 	let error = '';
+	let avgPrice: number | null = null;
 
 	// Add stock state
 	let showAddStock = false;
@@ -56,6 +58,11 @@
 			if (locs.length > 0 && !addStockData.location_id) {
 				addStockData.location_id = prod.default_location_id ?? locs[0].id;
 			}
+			// Load avg price (non-blocking)
+			try {
+				const res = await api.stock.avgPrice(productId);
+				avgPrice = res.avg_price;
+			} catch { avgPrice = null; }
 		} catch (err) {
 			error = 'Produkt konnte nicht geladen werden';
 		} finally {
@@ -301,11 +308,35 @@
 				<div class="grid grid-cols-2 gap-3">
 					<div>
 						<label class="text-xs text-surface-500 mb-1 block px-1">Menge *</label>
-						<input bind:value={addStockData.amount} type="number" min="0.1" step="0.1" class="input" />
+						<input
+							bind:value={addStockData.amount}
+							type="number"
+							min={$deviceSession.allowFractions ? '0.1' : '1'}
+							step={$deviceSession.allowFractions ? '0.1' : '1'}
+							class="input"
+						/>
 					</div>
 					<div>
-						<label class="text-xs text-surface-500 mb-1 block px-1">Preis</label>
-						<input bind:value={addStockData.price} type="number" min="0" step="0.01" placeholder="0.00" class="input" />
+						<label class="text-xs text-surface-500 mb-1 block px-1">
+							Preis{#if avgPrice !== null} — <span class="text-brand-600 dark:text-brand-400">⌀ {avgPrice.toFixed(2)} €</span>{/if}
+						</label>
+						<div class="flex gap-1.5">
+							<input
+								bind:value={addStockData.price}
+								type="number"
+								min="0"
+								step="0.01"
+								placeholder={avgPrice !== null ? avgPrice.toFixed(2) : '0.00'}
+								class="input flex-1"
+							/>
+							{#if avgPrice !== null}
+								<button
+									on:click={() => (addStockData.price = avgPrice)}
+									class="btn-secondary btn-sm text-xs shrink-0 px-2"
+									title="Durchschnittspreis übernehmen"
+								>⌀</button>
+							{/if}
+						</div>
 					</div>
 				</div>
 

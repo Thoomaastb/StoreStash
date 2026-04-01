@@ -12,6 +12,14 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
+			version: '0.7.4', date: '2026-04-01', type: 'patch',
+			highlights: [
+				'Stock Create 500 Fix (Payload-Bereinigung)',
+				'Ganzzahl-Mengen als Default, Teilmengen in Settings',
+				'Gewichteter Preisdurchschnitt mit ⌀-Übernahme',
+			]
+		},
+		{
 			version: '0.7.3', date: '2026-04-01', type: 'patch',
 			highlights: [
 				'Settings-Seite mit Theme, Sprache, Verwaltungslinks',

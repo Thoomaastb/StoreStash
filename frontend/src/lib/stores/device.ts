@@ -12,6 +12,7 @@ export interface DeviceSettings {
 	themeId: string;
 	customColorId: string | null;
 	darkMode: boolean;
+	allowFractions: boolean;
 	createdAt: string;
 	lastSeen: string;
 }
@@ -43,6 +44,7 @@ function loadSettings(): DeviceSettings {
 		themeId: 'classic',
 		customColorId: null,
 		darkMode: false,
+		allowFractions: false,
 		createdAt: new Date().toISOString(),
 		lastSeen: new Date().toISOString(),
 	};
@@ -51,7 +53,7 @@ function loadSettings(): DeviceSettings {
 function createDeviceStore() {
 	const initial = typeof localStorage !== 'undefined' ? loadSettings() : {
 		deviceId: 'ssr', locale: 'de', themeId: 'classic', customColorId: null,
-		darkMode: false, createdAt: '', lastSeen: '',
+		darkMode: false, allowFractions: false, createdAt: '', lastSeen: '',
 	};
 
 	const { subscribe, set, update } = writable<DeviceSettings>(initial);
