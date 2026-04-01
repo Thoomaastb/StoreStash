@@ -1,3 +1,10 @@
+## [0.8.0](https://github.com/Thoomaastb/StoreStash/compare/v0.7.4...v0.8.0) (2026-04-01)
+
+
+### Features
+
+* **minor:** barcode scanner with Open Food Facts integration (v0.8.0) ([50bf076](https://github.com/Thoomaastb/StoreStash/commit/50bf076835d59c34b44df60d675a978e7e3cf9ad))
+
 <<<<<<< HEAD
 =======
 ## [0.7.4](https://github.com/Thoomaastb/StoreStash/compare/v0.7.3...v0.7.4) (2026-04-01)
