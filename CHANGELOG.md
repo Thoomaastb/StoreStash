@@ -1,3 +1,10 @@
+## [0.7.4](https://github.com/Thoomaastb/StoreStash/compare/v0.7.3...v0.7.4) (2026-04-01)
+
+
+### Bugfixes
+
+* stock create 500, integer amounts default, weighted avg price (v0.7.4) ([f465a6a](https://github.com/Thoomaastb/StoreStash/commit/f465a6a5584d8a8a91307003535af52ddd6e8fce))
+
 <<<<<<< HEAD
 =======
 ## [0.7.3](https://github.com/Thoomaastb/StoreStash/compare/v0.7.2...v0.7.3) (2026-04-01)
