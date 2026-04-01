@@ -1,3 +1,10 @@
+## [0.7.2](https://github.com/Thoomaastb/StoreStash/compare/v0.7.1...v0.7.2) (2026-04-01)
+
+
+### Bugfixes
+
+* add sorting, stock filters, and bulk consume actions (v0.7.2) ([caba2b7](https://github.com/Thoomaastb/StoreStash/commit/caba2b7604e16d2c151a178c746261602209ab8b))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
