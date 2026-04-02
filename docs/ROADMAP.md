@@ -45,18 +45,15 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ### v0.7.2 — Sortierung, Filter, Bulk-Aktionen ✅
 - Sortierung (Name, Bestand, Kategorie), Bestandsfilter
-- Bulk-Aktionen (Mehrfachauswahl + Verbrauchen)
-- Security Audit v0.7.2
+- Bulk-Aktionen, Security Audit v0.7.2
 
 ### v0.7.3 — Settings, i18n, Device Session ✅
-- Settings-Seite mit Gear-Icon
-- i18n (DE + EN), Device Session ohne Login
+- Settings-Seite, i18n (DE + EN), Device Session
 - OLED Theme Fix, Scrollbar-Fix
 
 ### v0.7.4 — Stock Fix, Ganzzahl-Mengen, Preisdurchschnitt ✅
 - Payload-Bereinigung aller API-Calls
-- Ganzzahl-Mengen Default, Teilmengen in Settings
-- Gewichteter Preisdurchschnitt (⌀ Anzeige + Übernahme)
+- Ganzzahl-Mengen Default, gewichteter Preisdurchschnitt
 
 ### v0.8.0 — Barcode Scanner ✅
 - Kamera-basiertes Scannen via html5-qrcode
@@ -71,35 +68,83 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ## Geplant
 
-### v0.10.0 — Authentifizierung & Distribution
-- [ ] Lokale User-Verwaltung (Username/Passwort)
-- [ ] Session Management, Multi-User Support
-- [ ] API-Key-Authentifizierung (Maschine-zu-Maschine, z.B. Home Assistant)
-- [ ] Scope-basierte Keys: read-only, read-write, admin
-- [ ] EntraID (Azure AD) OAuth2 Integration
+### v0.10.0 — Authentifizierung & Autorisierung
+> Siehe [AUTH_DESIGN.md](AUTH_DESIGN.md) für das vollständige Design-Dokument.
+
+- [ ] Setup-Wizard beim ersten Start (Admin-Account anlegen)
+- [ ] Lokale User-Verwaltung (Argon2id, RBAC: viewer/user/admin)
+- [ ] HTTP-Only Cookie Sessions (kein JWT im localStorage)
+- [ ] Kiosk-Modus (Device-Token per QR-Code, granulare Permissions)
+- [ ] API-Keys für Home Assistant (SHA-256 gehasht, scope-basiert)
+- [ ] CSRF-Protection (Double Submit Cookie)
+- [ ] Login Rate-Limiting (per Username + per IP)
+- [ ] Auth-Event Audit-Log
+- [ ] `AUTH_ENABLED=false` Notfallschalter für Migration
 - [ ] GHCR Docker Images (Multi-Arch: amd64 + arm64)
 
-### v0.11.0 — Production Readiness & HA-Integration
-- [ ] Home Assistant REST-Sensor Integration (Doku + Beispiel-Config)
-- [ ] Webhooks: StoreStash → HA bei Events (Bestand niedrig, MHD abgelaufen)
-- [ ] Rate-Limiting per API-Key, IP-Whitelist pro Key
-- [ ] Automated Tests (Backend + Frontend)
-- [ ] Performance-Optimierung, Security Audit
+### v0.11.0 — Schnellaktionen & Wiederkehrende Produkte
+- [ ] Favoriten-Produkte (markierbar, eigener Bereich)
+- [ ] "Zuletzt gekauft" und "Häufig gekauft" Listen
+- [ ] 1-Tap Re-Add (letzten Einkauf wiederholen)
+- [ ] Standard-Menge pro Produkt (Quick-Add übernimmt Default)
+- [ ] Standard-Lagerort pro Produkt (kein Auswählen mehr nötig)
+- [ ] Standard-Haltbarkeit pro Produktgruppe/Kategorie
+- [ ] Ziel: Erfassung in 2–3 Taps statt 6–8
+
+### v0.12.0 — Undo & Sicherheitsnetz
+- [ ] Undo-Toast: letzte Aktion 5 Sekunden rückgängig machbar
+- [ ] Soft-Delete für Produkte und Kategorien
+- [ ] Papierkorb-Ansicht (Wiederherstellung innerhalb von 30 Tagen)
+- [ ] Wiederherstellung versehentlich verbrauchter Einträge
+- [ ] Konfliktarme Bulk-Undo-Logik
+
+### v0.13.0 — Produktzusammenführung & Alias-Logik
+- [ ] Produkt-Merge (zwei Produkte zu einem zusammenführen)
+- [ ] Alias-Mapping (Banane = Bananen = Bio Banane)
+- [ ] Dubletten-Vorschläge (Levenshtein-Distance auf Produktnamen)
+- [ ] Canonical Product + Varianten
+- [ ] Barcode-Konflikt-Warnung (selber Barcode, anderes Produkt)
 
 ### v1.0.0 — Erster stabiler Release 🎉
+> Alle Features die StoreStash "erwachsen" machen.
+
+**Kern-Features:**
+- [ ] Geöffnet/Angebrochen-Status (opened_at, after_opening_days, Priorisierung)
+- [ ] MHD-Priorisierung ("Heute verbrauchen", "Diese Woche", "Bald kritisch")
+- [ ] Verbrauchsprognose Stufe 1 (Reichweite, Nachkaufintervall, "wird bald knapp")
+- [ ] In-App Benachrichtigungen (täglicher/wöchentlicher Digest)
+- [ ] Intelligentes Dashboard ("5 Produkte bald kritisch", "3 fast leer")
+- [ ] Onboarding-Flow ("Lege deinen Haushalt in 3 Minuten an")
+- [ ] CSV Import/Export
+
+**Qualität & Distribution:**
 - [ ] Offizielle Dokumentation (MkDocs / Docusaurus)
-- [ ] GitHub Release mit vollständigem Changelog
-- [ ] Docker Hub / GHCR Image
+- [ ] Automated Tests (Backend + Frontend)
+- [ ] Docker Hub / GHCR Images
 - [ ] README mit echten Screenshots
 - [ ] Contributing Guide finalisiert
-- [ ] Code Hygiene (tsconfig Docker-Build Warning, etc.)
-- [ ] CHANGELOG.md Merge-Konflikte bereinigen
+- [ ] Code Hygiene (tsconfig Warning, CHANGELOG Cleanup)
+- [ ] Security Audit v1.0
 
 ---
 
-## Future Ideas (v1.0.0+)
+## Post v1.0 — Feature Releases
 
-> Konkrete Features für nach dem stabilen Release — Community-Input willkommen!
+### v1.x — Erweiterungen
+- [ ] EntraID (Azure AD) OAuth2 Integration (PKCE Flow)
+- [ ] Home Assistant REST-Sensor Integration + Webhooks
+- [ ] PWA Push Notifications (Web Push API)
+- [ ] Grocy-Import (strategisches Marketing-Feature)
+- [ ] Intelligente Dubletten-Vorschläge (Fuzzy Matching)
+- [ ] Papierkorb + Bulk-Undo erweitert
+- [ ] Verbrauchsprognose Stufe 2 (gleitender Durchschnitt, Saisonalität)
+- [ ] Rate-Limiting per API-Key, IP-Whitelist pro Key
+
+---
+
+## Future Ideas (v2.0+)
+
+> Konkrete Features für die Zukunft — Community-Input willkommen!
 
 - 🛒 **Einkaufsliste** — Automatisch basierend auf Mindestbestand, manuell ergänzbar
 - 📲 **Bring! Integration** — Einkaufsliste direkt mit Bring! synchronisieren
@@ -108,29 +153,30 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - 👥 **Echtzeitkollaboration** — Live-Sync beim Einkaufen für mehrere Personen
 - 🧾 **OCR Kassenbon-Extraktion** — Bestandserfassung direkt vom Bon
 - 📍 **Standortbasiertes Management** — Umlagerungshinweise, Doppelkauf-Vermeidung
-- 💰 **Visuelle Kostenkontrolle** — Dashboard mit Budget pro Kategorie, Ausgaben-Trends
+- 💰 **Visuelle Kostenkontrolle** — Budget-Dashboard pro Kategorie, Ausgaben-Trends
 - 🦸 **Lebensmittelrettungs-Score** — "Du hast 47,30 € vor der Tonne gerettet"
-- 🛒 **Prospekt-Verlinkungen** — Verknüpfungen zu Supermarkt-Prospekten (Marktguru, KaufDA)
 - 📊 **Preisvergleich über Zeit** — Preisentwicklung pro Produkt als Chart
-- 🔗 **Externe Verknüpfungen** — Rezepte, Händler, Lieferanten an Produkte verknüpfen
-- 🔔 **Angebots-Alerts** — "Produkt X ist gerade im Angebot bei Y"
+- 🔗 **Externe Verknüpfungen** — Rezepte, Händler, Lieferanten
+- 🔔 **Angebots-Alerts** — "Produkt X ist im Angebot bei Y"
+- 📸 **Produktbilder** — Open Food Facts oder eigene Uploads
 - 🔄 **Multi-Device Sync** — Einstellungen über Geräte synchronisieren
-- 📸 **Produktbilder** — Bilder von Open Food Facts oder eigene Uploads
+- 📦 **Verpackungsgrößen** — Kaufeinheiten, Preis pro 100g
+- 🗑️ **Abfallanalyse / Waste Intelligence** — Entsorgungs-Tracking und Optimierung
 
 ---
 
 ## Visionary (v3.0+ / Langfristforschung)
 
-> Ambitionierte Ideen — können kommen, oder auch nicht. Dienen als Inspiration und Richtung.
+> Ambitionierte Ideen — können kommen, oder auch nicht.
 
-- 🤖 **LLM-gestützte Bon-Extraktion** — Vision Models wandeln abfotografierte Kassenbons direkt in saubere JSON-Strukturen um, statt fehleranfälliger Standard-OCR
-- 💎 **Open Core Geschäftsmodell** — Intelligente Bon-Extraktion als Premium-Feature. Nutzer hinterlegen eigene API-Schlüssel oder nutzen einen kostenpflichtigen Managed Service
-- 📡 **Offline-First via CRDTs** — Conflict-Free Replicated Data Types für fehlerfreie Live-Synchronisation der Einkaufsliste, selbst bei Verbindungsabbruch im Supermarkt
-- 🏢 **Native Mandantenfähigkeit** — Row-Level-Security in PostgreSQL 16 für hunderte isolierte Haushalte auf einer Instanz
-- 🔌 **Plugin-Architektur** — Modulares System für Community-Scraper (à la Mealie), ohne den Kerncode zu berühren
-- 📻 **MQTT Auto Discovery** — Leichtgewichtige Home-Assistant-Integration ohne manuellen Konfigurationsaufwand
-- 🧪 **Dynamische MHD-Heuristik** — System lernt aus Nutzerverhalten, wann Produkte wirklich schlecht werden (nicht nur das gedruckte Datum)
-- 📈 **Saisonale Einkaufsmatrix** — Historische Preisschwankungen analysieren und proaktiv zum strategischen Vorratsaufbau raten
+- 🤖 **LLM-gestützte Bon-Extraktion** — Vision Models → saubere JSON-Strukturen
+- 💎 **Open Core Geschäftsmodell** — Premium Bon-Service oder eigene API-Keys
+- 📡 **Offline-First via CRDTs** — Konfliktfreie Echtzeit-Sync auch ohne Verbindung
+- 🏢 **Native Mandantenfähigkeit** — PostgreSQL Row-Level-Security (Low Priority)
+- 🔌 **Plugin-Architektur** — Community Scraper à la Mealie (Low Priority)
+- 📻 **MQTT Auto Discovery** — Zero-Config Home-Assistant-Anbindung
+- 🧪 **Dynamische MHD-Heuristik** — Lernt echte Haltbarkeit aus Nutzerverhalten
+- 📈 **Saisonale Einkaufsmatrix** — Historische Preiszyklen → strategischer Vorratsaufbau
 
 ---
 
