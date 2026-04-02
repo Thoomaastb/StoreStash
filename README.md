@@ -12,14 +12,14 @@
   <a href="https://github.com/Thoomaastb/StoreStash/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License" /></a>
   <img src="https://img.shields.io/badge/docker-ready-brightgreen" alt="Docker" />
   <img src="https://img.shields.io/badge/version-0.9.0--dev-orange" alt="Version" />
-  <img src="https://img.shields.io/badge/platform-tablet%20%7C%20smartphone%20%7C%20desktop-blueviolet" alt="Platform" />
+  <img src="https://img.shields.io/badge/PWA-installable-blueviolet" alt="PWA" />
 </p>
 
 ---
 
 ## What is StoreStash?
 
-StoreStash is a modern inventory management application inspired by [Grocy](https://grocy.info/), redesigned from scratch with a focus on **mobile-first UX**, **speed**, and **simplicity**. It runs entirely self-hosted in Docker — your data stays yours.
+StoreStash is a modern inventory management app inspired by [Grocy](https://grocy.info/), redesigned from scratch with a focus on **mobile-first UX**, **speed**, and **simplicity**. It runs entirely self-hosted in Docker — your data stays yours.
 
 ### Why StoreStash?
 
@@ -27,15 +27,17 @@ StoreStash is a modern inventory management application inspired by [Grocy](http
 |---|---|---|
 | **UI** | Desktop-first, PHP-rendered | Touch-first, reactive SPA |
 | **Stack** | PHP + SQLite | SvelteKit + FastAPI + PostgreSQL |
-| **Theme** | Single theme | 6 color themes (incl. OLED) |
-| **Mobile** | Responsive, not optimized | Built for tablets & smartphones |
+| **Themes** | Single theme | 5 presets + custom colors |
+| **Mobile** | Responsive, not optimized | PWA — installable, fullscreen |
+| **Barcode** | Plugin-based | Built-in (Open Food Facts) |
+| **Quick Actions** | Navigate → find → consume | One-tap consume from dashboard |
 | **Start** | Manual setup | `docker compose up` with seed data |
 
 ---
 
 ## Screenshots
 
-> 📸 **Screenshots coming soon** — the images below are placeholders. We'll update these with real app screenshots as the UI matures.
+> 📸 **Screenshots coming soon** — we'll update these with real app screenshots as the UI matures.
 
 <p align="center">
   <img src="docs/screenshots/placeholder-dashboard.jpg" alt="Dashboard" width="280" />
@@ -43,7 +45,7 @@ StoreStash is a modern inventory management application inspired by [Grocy](http
 </p>
 
 <p align="center">
-  <em>Left: Dashboard with stock overview — Right: Product list with search & categories</em>
+  <em>Left: Dashboard with Quick Consume — Right: Product list with filters</em>
 </p>
 
 <p align="center">
@@ -52,7 +54,7 @@ StoreStash is a modern inventory management application inspired by [Grocy](http
 </p>
 
 <p align="center">
-  <em>Left: Stock management with expiration tracking — Right: 6 color themes including OLED</em>
+  <em>Left: Barcode Scanner with Open Food Facts — Right: 5 color themes + custom</em>
 </p>
 
 <p align="center">
@@ -65,27 +67,38 @@ StoreStash is a modern inventory management application inspired by [Grocy](http
 
 ### Available now
 
-- **Product Management** — Create, edit, delete, and organize products with categories
-- **Stock Tracking** — Track quantities, expiration dates (MHD), and storage locations
-- **Product Detail** — Full overview with stock entries, add/consume/edit in one place
-- **Location Management** — Define storage locations (fridge, pantry, freezer, etc.)
-- **Quick Actions** — Consume, add, transfer stock with minimal taps
-- **Search & Filter** — Full-text search, category filter chips
-- **6 Color Themes** — Classic, Friendly OLED, Ocean Blue, Forest Green, Danger Red, Light Danger Red
-- **Dark/Light Mode** — Automatic detection + manual toggle
-- **Seed Data** — Default locations & categories on first start
-- **Offline Detection** — Connection banner with retry
-- **Skeleton Loading** — Smooth loading states, no spinners
+- **📦 Product Management** — Create, edit, organize with categories & icons
+- **📊 Stock Tracking** — Quantities, expiration dates (MHD), storage locations
+- **📷 Barcode Scanner** — Camera-based scanning with Open Food Facts lookup
+- **⚡ Quick Consume** — One-tap from dashboard, no dialogs, under 2 seconds
+- **🔍 Search, Sort & Filter** — Full-text search, category chips, stock status filter
+- **✅ Bulk Actions** — Multi-select and batch consume
+- **🎨 6 Color Themes** — Classic, OLED, Ocean, Forest, Danger + custom colors
+- **🌍 Multilingual** — German & English, community-extensible
+- **📱 PWA** — Installable, fullscreen, home screen shortcuts
+- **🗂️ Category Management** — CRUD with icon picker & color selection
+- **📋 Audit Log** — Full stock change history
+- **⚙️ Settings** — Theme, language, device preferences — no login required
+- **💰 Price Tracking** — Weighted average price per product
 
-### Planned
+### Coming Soon
 
 See the full [Roadmap](docs/ROADMAP.md) for details.
 
-- 🔍 Barcode scanner (camera-based)
-- 🛒 Shopping list generation
 - 🔐 Authentication (local + EntraID / Azure AD)
-- 👥 Multi-user support
-- 🐳 GHCR Docker images
+- 🔑 API keys for Home Assistant integration
+- 🏠 Home Assistant REST sensors & webhooks
+- 🐳 GHCR Docker images (multi-arch)
+
+### Vision — what makes StoreStash different
+
+> We're not just building an inventory app. We're building an **intelligent household assistant**.
+
+- 🦸 **Food Rescue Score** — Track how much money you saved by consuming before expiry
+- 🧠 **Predictive Shopping** — System learns your consumption cycles
+- 🍳 **Smart Recipes** — Suggest meals based on what's about to expire
+- 📲 **Bring! Integration** — Sync shopping lists with the apps you already use
+- 🧾 **Receipt Scanning** — LLM-powered extraction from grocery receipts
 
 ---
 
@@ -121,6 +134,8 @@ docker compose up -d
 
 StoreStash is now running at **http://localhost:3000** 🎉
 
+On your phone, open the URL and tap "Add to Home Screen" for the full PWA experience.
+
 ### 3. Optional: Clean install (no seed data)
 
 ```env
@@ -149,66 +164,11 @@ SEED_DEFAULT_DATA=false
 | Database | [PostgreSQL](https://www.postgresql.org/) 16 | PostgreSQL |
 | ORM | [SQLAlchemy](https://www.sqlalchemy.org/) 2.0 + Alembic | MIT |
 | CSS | [Tailwind CSS](https://tailwindcss.com/) 3 | MIT |
+| Barcode | [html5-qrcode](https://github.com/mebjas/html5-qrcode) | Apache 2.0 |
+| Food Data | [Open Food Facts](https://openfoodfacts.org/) | ODbL |
 | Container | [Docker](https://www.docker.com/) + Docker Compose | Apache 2.0 |
 | Icons | [Lucide](https://lucide.dev/) | ISC |
-| Validation | [Pydantic](https://docs.pydantic.dev/) v2 | MIT |
 | CI/CD | [semantic-release](https://github.com/semantic-release/semantic-release) | MIT |
-
----
-
-## Development
-
-```bash
-# Backend
-cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-
-# Frontend (separate terminal)
-cd frontend
-npm install
-npm run dev
-```
-
-API docs: `http://localhost:8000/docs` (requires `DEBUG=true`)
-
----
-
-## Project Structure
-
-```
-StoreStash/
-├── backend/
-│   ├── app/
-│   │   ├── api/v1/          # REST endpoints
-│   │   ├── core/            # Config, database, seed
-│   │   ├── models/          # SQLAlchemy models
-│   │   ├── schemas/         # Pydantic schemas
-│   │   └── services/        # Business logic
-│   ├── alembic/             # DB migrations
-│   └── Dockerfile
-├── frontend/
-│   ├── src/
-│   │   ├── lib/
-│   │   │   ├── components/  # Svelte components (UI, inventory, layout)
-│   │   │   ├── stores/      # Svelte stores + theme system
-│   │   │   ├── api/         # Typed API client
-│   │   │   └── types/       # TypeScript types
-│   │   └── routes/          # SvelteKit pages
-│   ├── static/assets/       # Logos & images
-│   └── Dockerfile
-├── docker/
-│   └── nginx.conf           # Reverse proxy + security headers
-├── docs/
-│   ├── screenshots/         # App screenshots
-│   ├── ROADMAP.md
-│   ├── CONTRIBUTING.md
-│   └── SECURITY_AUDIT_*.md
-├── .github/workflows/       # CI/CD (build + release)
-├── docker-compose.yml
-└── .env.example
-```
 
 ---
 
@@ -216,7 +176,7 @@ StoreStash/
 
 StoreStash takes security seriously. Key measures:
 
-- Secret key validation on startup (won't start without it)
+- Secret key validation on startup
 - CORS restricted to explicit origins
 - CSP and security headers via Nginx
 - SQL injection protection (SQLAlchemy ORM + LIKE escaping)
@@ -229,6 +189,55 @@ StoreStash takes security seriously. Key measures:
 
 ---
 
+## Project Structure
+
+```
+StoreStash/
+├── backend/
+│   ├── app/
+│   │   ├── api/v1/          # REST endpoints (products, stock, barcode)
+│   │   ├── core/            # Config, database, seed
+│   │   ├── models/          # SQLAlchemy models
+│   │   ├── schemas/         # Pydantic schemas
+│   │   └── services/        # Business logic
+│   └── Dockerfile
+├── frontend/
+│   ├── src/
+│   │   ├── lib/
+│   │   │   ├── components/  # Svelte components (UI, inventory, layout)
+│   │   │   ├── stores/      # Svelte stores + theme system + device session
+│   │   │   ├── api/         # Typed API client
+│   │   │   ├── i18n/        # Translations (DE, EN)
+│   │   │   └── types/       # TypeScript types
+│   │   └── routes/          # 10 SvelteKit pages
+│   ├── static/
+│   │   ├── assets/          # Logos & images
+│   │   ├── manifest.json    # PWA manifest
+│   │   └── sw.js            # Service worker
+│   └── Dockerfile
+├── docker/
+│   └── nginx.conf           # Reverse proxy + security headers
+├── docs/
+│   ├── screenshots/         # App screenshots
+│   ├── ROADMAP.md           # Full roadmap with vision
+│   └── SECURITY_AUDIT_*.md  # Security audits
+├── .github/
+│   ├── workflows/           # CI/CD (build + release)
+│   └── ISSUE_TEMPLATE/      # Feature request + bug report
+├── docker-compose.yml
+└── .env.example
+```
+
+---
+
+## Contributing
+
+Contributions welcome! Please read [CONTRIBUTING.md](docs/CONTRIBUTING.md) first.
+
+**Translations especially welcome** — copy `frontend/src/lib/i18n/de.ts`, translate, and submit a PR!
+
+---
+
 ## License
 
 This project is licensed under **AGPL-3.0**. See [LICENSE](./LICENSE).
@@ -237,16 +246,10 @@ You can use, modify, and distribute StoreStash freely. If you run a modified ver
 
 ---
 
-## Contributing
-
-Contributions welcome! Please read [CONTRIBUTING.md](docs/CONTRIBUTING.md) first.
-
----
-
 ## Acknowledgements
 
 - Inspired by [Grocy](https://grocy.info/) by Bernd Bestel (MIT License)
-- Built with many excellent open-source libraries (see Tech Stack)
+- Food data by [Open Food Facts](https://openfoodfacts.org/) (ODbL License)
 - Placeholder screenshots by [Kelly Sikkema](https://unsplash.com/@kellysikkema) on [Unsplash](https://unsplash.com)
 
 ---
