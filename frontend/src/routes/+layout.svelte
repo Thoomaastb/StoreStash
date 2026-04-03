@@ -16,14 +16,14 @@
 
 	let authChecked = false;
 	let authenticated = false;
-	let authEnabled = true;
+	let authEnabled = false; // Default false until confirmed by backend
 
 	// Pages that don't require auth
 	const publicPaths = ['/login', '/setup'];
 
 	$: currentPath = $page.url.pathname;
 	$: isPublicPage = publicPaths.some(p => currentPath.startsWith(p));
-	$: showChrome = authChecked && (authenticated || !authEnabled) && !isPublicPage;
+	$: showChrome = authChecked && !isPublicPage;
 
 	onMount(async () => {
 		theme.init();
@@ -53,7 +53,9 @@
 				}
 			}
 		} catch {
-			// Backend unreachable — show app anyway (offline mode)
+			// Backend unreachable or no auth endpoint — show app normally
+			authEnabled = false;
+			authenticated = false;
 		}
 		authChecked = true;
 	});

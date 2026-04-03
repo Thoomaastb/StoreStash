@@ -68,7 +68,7 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ## Geplant
 
-### v0.10.0 — Authentifizierung & Autorisierung ✅ ← aktuell
+### v0.10.0 — Authentifizierung & Autorisierung ✅
 > Siehe [AUTH_DESIGN.md](AUTH_DESIGN.md) für das vollständige Design-Dokument.
 
 - [x] Setup-Wizard beim ersten Start (Admin-Account anlegen)
@@ -82,15 +82,28 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Alle Stock 500er behoben
 - [ ] GHCR Docker Images (Multi-Arch: amd64 + arm64)
 
-### v0.10.1 — Security Audit: Auth-Fokus 🔒
+### v0.11.0 — Auth Frontend ✅
+> Automatisch von semantic-release erstellt (enthält v0.10.x Features)
+
+- [x] Setup-Wizard UI (`/setup`)
+- [x] Login-Seite (`/login`)
+- [x] Auth-Guard im Root Layout
+- [x] Logout-Button in Settings
+
+### v0.11.1 — BottomNav Fix ✅ ← aktuell
+- [x] BottomNav fehlte nach Auth-Guard Einführung (Timing-Bug)
+- [x] Auth-Guard Fallback: zeigt App normal wenn Backend nicht erreichbar
+- [x] Roadmap auf v0.11.0-Basis korrigiert
+
+### v0.11.2 — Security Audit: Auth-Fokus 🔒
 > Siehe [SECURITY_PLAN.md](SECURITY_PLAN.md) für den vollständigen Audit-Plan.
 
 - [ ] OWASP ASVS Level 1 (Kapitel V2–V4: Auth, Sessions, Access Control)
 - [ ] API-Key & Kiosk-Token Sicherheitsprüfung
 - [ ] Rate-Limiting Verifizierung
-- [ ] Findings fixen bevor v0.10.2 startet
+- [ ] Findings fixen bevor v0.11.3 startet
 
-### v0.10.2 — Nerd Stats 🤓
+### v0.11.3 — Nerd Stats 🤓
 - [ ] Subtiles 📊 Icon im Header (neben ⚙️ und 🌙)
 - [ ] Stats-Seite (`/stats`) mit Kennzahlen und Charts
 - [ ] Gesamtwert des Inventars (Σ Preis × Menge)

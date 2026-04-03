@@ -1,10 +1,3 @@
-## [0.10.0](https://github.com/Thoomaastb/StoreStash/compare/v0.9.2...v0.10.0) (2026-04-03)
-
-
-### Features
-
-* **minor:** authentication system, self-hosted fonts, all 500 fixes (v0.10.0) ([128e04e](https://github.com/Thoomaastb/StoreStash/commit/128e04eab19fce0d8b88d38931d1540f486a3215))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,15 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.11.1] — 2026-04-03
+
+### Bugfixes
+- **BottomNav Fix:** Navigation fehlte nach Auth-Guard Einführung
+  - `authEnabled` Default auf `false` geändert (statt `true`)
+  - `showChrome` zeigt BottomNav sobald Auth-Check abgeschlossen
+  - Fallback: App funktioniert normal wenn Backend nicht erreichbar
+- **Roadmap:** Versionsnummern auf v0.11.0-Basis korrigiert
 
 ## [0.10.1] — 2026-04-03
 
