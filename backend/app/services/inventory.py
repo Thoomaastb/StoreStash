@@ -207,7 +207,7 @@ async def get_stock_entries(
     query = (
         select(StockEntry)
         .options(
-            selectinload(StockEntry.product),
+            selectinload(StockEntry.product).selectinload(Product.category),
             selectinload(StockEntry.location),
         )
         .order_by(StockEntry.best_before_date.asc().nullslast())

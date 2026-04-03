@@ -1,8 +1,7 @@
 // StoreStash — Service Worker
 // Provides PWA installability and basic offline shell caching.
-// Full offline support planned for v1.0.
 
-const CACHE_NAME = 'storestash-v0.9.0';
+const CACHE_NAME = 'storestash-v0.9.1';
 const SHELL_ASSETS = [
   '/',
   '/manifest.json',
@@ -31,25 +30,29 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch: network-first with cache fallback for navigation
+// Fetch: network-first with cache fallback
 self.addEventListener('fetch', (event) => {
-  // Skip non-GET and API calls
-  if (event.request.method !== 'GET' || event.request.url.includes('/api/')) {
-    return;
-  }
+  const url = new URL(event.request.url);
+
+  // Only handle http/https (skip chrome-extension://, etc.)
+  if (!url.protocol.startsWith('http')) return;
+
+  // Skip API calls and non-GET requests
+  if (event.request.method !== 'GET') return;
+  if (url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        // Cache successful responses
-        if (response.ok) {
+        if (response.ok && url.origin === self.location.origin) {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          caches.open(CACHE_NAME).then((cache) => {
+            try { cache.put(event.request, clone); } catch { /* ignore */ }
+          });
         }
         return response;
       })
       .catch(() => {
-        // Offline fallback
         return caches.match(event.request).then((cached) => cached || caches.match('/'));
       })
   );
