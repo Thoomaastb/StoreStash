@@ -82,6 +82,14 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [ ] `AUTH_ENABLED=false` Notfallschalter für Migration
 - [ ] GHCR Docker Images (Multi-Arch: amd64 + arm64)
 
+### v0.10.1 — Security Audit: Auth-Fokus 🔒
+> Siehe [SECURITY_PLAN.md](SECURITY_PLAN.md) für den vollständigen Audit-Plan.
+
+- [ ] OWASP ASVS Level 1 (Kapitel V2–V4: Auth, Sessions, Access Control)
+- [ ] API-Key & Kiosk-Token Sicherheitsprüfung
+- [ ] Rate-Limiting Verifizierung
+- [ ] Findings fixen bevor v0.11.0 startet
+
 ### v0.11.0 — Schnellaktionen & Wiederkehrende Produkte
 - [ ] Favoriten-Produkte (markierbar, eigener Bereich)
 - [ ] "Zuletzt gekauft" und "Häufig gekauft" Listen
@@ -98,6 +106,11 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [ ] Wiederherstellung versehentlich verbrauchter Einträge
 - [ ] Konfliktarme Bulk-Undo-Logik
 
+### v0.12.1 — Security Audit: Standard 🔒
+- [ ] Neue Endpoints seit v0.10.1 prüfen
+- [ ] Soft-Delete: kein Daten-Leak durch gelöschte Einträge
+- [ ] Dependency-Scan (pip-audit, npm audit)
+
 ### v0.13.0 — Produktzusammenführung & Alias-Logik
 - [ ] Produkt-Merge (zwei Produkte zu einem zusammenführen)
 - [ ] Alias-Mapping (Banane = Bananen = Bio Banane)
@@ -107,6 +120,15 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ### v1.0.0 — Erster stabiler Release 🎉
 > Alle Features die StoreStash "erwachsen" machen.
+
+**Security (v1.0.0-rc):** 🔒
+- [ ] OWASP ASVS Level 2 Voll-Audit
+- [ ] SAST: Bandit (Python), ESLint Security (TypeScript), Hadolint, Trivy
+- [ ] DAST: API-Fuzzing, Auth-Bypass-Tests, CSRF-Verifizierung
+- [ ] API-Audit & Härtung
+- [ ] Infrastruktur-Empfehlung (TLS, Backups, Monitoring)
+- [ ] `SECURITY.md` mit Responsible Disclosure Policy
+- [ ] Dependabot aktivieren
 
 **Kern-Features:**
 - [ ] Geöffnet/Angebrochen-Status (opened_at, after_opening_days, Priorisierung)

@@ -1,0 +1,124 @@
+/* StoreStash Docs — Custom Branding */
+
+:root {
+  --ifm-color-primary: #a67652;
+  --ifm-color-primary-dark: #956a49;
+  --ifm-color-primary-darker: #8d6445;
+  --ifm-color-primary-darkest: #745239;
+  --ifm-color-primary-light: #b2825e;
+  --ifm-color-primary-lighter: #b78964;
+  --ifm-color-primary-lightest: #c79e7d;
+  --ifm-font-family-base: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --ifm-heading-font-family: 'Outfit', 'DM Sans', system-ui, sans-serif;
+  --ifm-code-font-size: 95%;
+  --ifm-border-radius: 0.75rem;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #c1a07a;
+  --ifm-color-primary-dark: #b5906a;
+  --ifm-color-primary-darker: #af8862;
+  --ifm-color-primary-darkest: #966d47;
+  --ifm-color-primary-light: #cdaf8a;
+  --ifm-color-primary-lighter: #d3b792;
+  --ifm-color-primary-lightest: #e5d2b8;
+  --ifm-background-color: #0c0a09;
+  --ifm-background-surface-color: #1c1917;
+}
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300..700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Navbar */
+.navbar {
+  backdrop-filter: blur(12px);
+}
+
+[data-theme='dark'] .navbar {
+  background: rgba(12, 10, 9, 0.85);
+}
+
+/* Hero on intro page */
+.hero-banner {
+  background: linear-gradient(135deg, #1c1917 0%, #292524 50%, #44403c 100%);
+  padding: 4rem 2rem;
+  border-radius: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.hero-banner h1 {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fafaf9;
+  margin-bottom: 0.5rem;
+}
+
+.hero-banner p {
+  color: #a8a29e;
+  font-size: 1.1rem;
+}
+
+/* Feature cards */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.feature-card {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+/* API endpoint styling */
+.api-method {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.api-method.get { background: #dcfce7; color: #166534; }
+.api-method.post { background: #dbeafe; color: #1e40af; }
+.api-method.patch { background: #fef9c3; color: #854d0e; }
+.api-method.delete { background: #fee2e2; color: #991b1b; }
+
+[data-theme='dark'] .api-method.get { background: #052e16; color: #86efac; }
+[data-theme='dark'] .api-method.post { background: #172554; color: #93c5fd; }
+[data-theme='dark'] .api-method.patch { background: #422006; color: #fde047; }
+[data-theme='dark'] .api-method.delete { background: #450a0a; color: #fca5a5; }
+
+/* Version badge */
+.version-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--ifm-color-primary-lightest);
+  color: var(--ifm-color-primary-darkest);
+}
+
+[data-theme='dark'] .version-badge {
+  background: rgba(193, 160, 122, 0.15);
+  color: var(--ifm-color-primary-light);
+}
