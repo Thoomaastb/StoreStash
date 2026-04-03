@@ -7,6 +7,16 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.9.1] — 2026-04-03
+
+### Features
+- **Demo-Modus** — `DEMO_MODE=true` befüllt die Datenbank mit realistischen Beispieldaten
+  - 40 Produkte aus 10 Kategorien (Milch, Obst, Fleisch, Backwaren, Getränke, ...)
+  - 42 Bestandseinträge über 6 Lagerorte mit Preisen und MHD
+  - Audit-Log-Einträge für alle Demo-Bestände
+  - Idempotent — überspringt wenn bereits Produkte existieren
+  - Deaktivierbar mit `DEMO_MODE=false` (Default)
+
 ## [0.9.0] — 2026-04-01
 
 ### Features

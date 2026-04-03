@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1 import api_router
 from app.core.config import get_settings
 from app.core.database import engine, async_session, Base
-from app.core.seed import seed_default_data
+from app.core.seed import seed_default_data, seed_demo_data
 
 settings = get_settings()
 logger = logging.getLogger("storestash")
@@ -20,7 +20,7 @@ logger = logging.getLogger("storestash")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Create tables on startup, optionally seed default data."""
+    """Create tables on startup, optionally seed default/demo data."""
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
@@ -31,6 +31,11 @@ async def lifespan(app: FastAPI):
     else:
         logger.info("SEED_DEFAULT_DATA is false, skipping seed.")
 
+    # Seed demo data if enabled (requires default data)
+    if settings.demo_mode:
+        async with async_session() as session:
+            await seed_demo_data(session)
+    
     yield
     await engine.dispose()
 

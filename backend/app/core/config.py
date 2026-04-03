@@ -14,7 +14,7 @@ class Settings(BaseSettings):
 
     # App
     app_name: str = "StoreStash"
-    app_version: str = "0.9.0-dev"
+    app_version: str = "0.9.1-dev"
     debug: bool = False
     log_level: str = "info"
 
@@ -23,6 +23,9 @@ class Settings(BaseSettings):
 
     # Seed — populate default locations on first start
     seed_default_data: bool = True
+
+    # Demo — populate with sample products, stock entries, and log data
+    demo_mode: bool = False
 
     # Security — no default! Must be set via env or .env file.
     secret_key: str = ""
