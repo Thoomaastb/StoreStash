@@ -1,3 +1,10 @@
+## [0.11.2](https://github.com/Thoomaastb/StoreStash/compare/v0.11.1...v0.11.2) (2026-04-03)
+
+
+### Bugfixes
+
+* security audit auth-focus — all 9 findings fixed (v0.11.2) ([a2b13ad](https://github.com/Thoomaastb/StoreStash/commit/a2b13adeee662988978f68ce6793f2e8b63b57d1))
+
 ## [0.11.1](https://github.com/Thoomaastb/StoreStash/compare/v0.11.0...v0.11.1) (2026-04-03)
 
 
