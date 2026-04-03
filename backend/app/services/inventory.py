@@ -253,8 +253,17 @@ async def add_stock(db: AsyncSession, **kwargs) -> StockEntry:
     )
     db.add(log)
     await db.flush()
-    await db.refresh(entry)
-    return entry
+
+    # Re-fetch with relationships for proper serialization
+    result = await db.execute(
+        select(StockEntry)
+        .options(
+            selectinload(StockEntry.product).selectinload(Product.category),
+            selectinload(StockEntry.location),
+        )
+        .where(StockEntry.id == entry.id)
+    )
+    return result.scalar_one()
 
 
 async def consume_stock(
@@ -265,7 +274,12 @@ async def consume_stock(
     note: Optional[str] = None,
 ) -> Optional[StockEntry]:
     result = await db.execute(
-        select(StockEntry).where(StockEntry.id == stock_entry_id)
+        select(StockEntry)
+        .options(
+            selectinload(StockEntry.product).selectinload(Product.category),
+            selectinload(StockEntry.location),
+        )
+        .where(StockEntry.id == stock_entry_id)
     )
     entry = result.scalar_one_or_none()
     if not entry:

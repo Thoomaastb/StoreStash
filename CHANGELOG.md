@@ -1,10 +1,3 @@
-## [0.9.1](https://github.com/Thoomaastb/StoreStash/compare/v0.9.0...v0.9.1) (2026-04-03)
-
-
-### Bugfixes
-
-* add demo mode with sample data (v0.9.1) ([fb77415](https://github.com/Thoomaastb/StoreStash/commit/fb77415f435835ec7044c170ee7cf9cdc269bb42))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,24 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.9.2] — 2026-04-03
+
+### Bugfixes
+- **Consume 500 Fix:** Alle Stock-Operationen (add, consume, transfer) laden
+  jetzt Product.category und Location Relationships — keine 500er mehr
+- **Expiring 500 Fix:** get_stock_entries lädt verschachtelte Relationships
+- **CSP:** Google Fonts in connect-src erlaubt (kein Fetch-Block mehr)
+- **Service Worker:** Überspringt chrome-extension:// und Nicht-HTTP-Schemas
+- **Meta Tag:** `mobile-web-app-capable` ergänzt (deprecated Warning behoben)
+- **Transfer Toast:** "kommt in v0.5" → "zukünftige Version"
+
+### Geändert
+- **Logos:** Überall transparente Varianten statt Hintergrund-Versionen
+  (Header, About, Apple Touch Icon)
+- **Settings Sprache:** Große Flaggen (🇩🇪 🇬🇧) mit leichter Schrift darunter
+- **Teilmengen-Toggle:** Neuer Switch in Settings "Teilmengen erlauben"
+  (steuert step/min bei Mengenfeldern via Device Session)
 
 ## [0.9.1] — 2026-04-03
 

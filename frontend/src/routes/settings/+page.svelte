@@ -35,17 +35,45 @@
 		<h3 class="font-display font-semibold text-sm text-surface-500 uppercase tracking-wider mb-3 px-1">
 			{$t('settings.language')}
 		</h3>
-		<div class="flex gap-2">
+		<div class="flex gap-3">
 			{#each LOCALES as loc (loc.id)}
 				<button
 					on:click={() => setLocale(loc.id)}
-					class="card px-4 py-3 flex-1 text-center active:scale-[0.97] transition-all
+					class="card px-5 py-4 flex-1 flex flex-col items-center gap-2 active:scale-[0.97] transition-all
 					       {$locale === loc.id ? 'ring-2 ring-brand-600 dark:ring-brand-400' : ''}"
 				>
-					<span class="text-2xl block mb-1">{loc.flag}</span>
-					<span class="text-sm font-medium">{loc.name}</span>
+					<span class="text-4xl block">{loc.flag}</span>
+					<span class="text-xs text-surface-400 font-light">{loc.name}</span>
 				</button>
 			{/each}
+		</div>
+	</section>
+
+	<!-- Quantities -->
+	<section class="mb-8">
+		<h3 class="font-display font-semibold text-sm text-surface-500 uppercase tracking-wider mb-3 px-1">
+			Mengen
+		</h3>
+		<div class="card px-4 py-3.5 flex items-center justify-between">
+			<div>
+				<p class="font-medium text-sm">Teilmengen erlauben</p>
+				<p class="text-xs text-surface-500">0.1, 0.5, ... statt nur ganze Zahlen</p>
+			</div>
+			<button
+				on:click={() => {
+					const newVal = !$deviceSession.allowFractions;
+					deviceSession.patch({ allowFractions: newVal });
+				}}
+				class="relative w-12 h-7 rounded-full transition-colors duration-200
+				       {$deviceSession.allowFractions ? 'bg-brand-600' : 'bg-surface-600'}"
+				role="switch"
+				aria-checked={$deviceSession.allowFractions}
+			>
+				<span
+					class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform duration-200
+					       {$deviceSession.allowFractions ? 'translate-x-5' : ''}"
+				></span>
+			</button>
 		</div>
 	</section>
 

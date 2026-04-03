@@ -117,7 +117,7 @@
 	}
 
 	function handleTransfer(_e: CustomEvent<{ entry: StockEntry }>) {
-		showToast('Transfer kommt in v0.5', 'info');
+		showToast('Transfer wird in einer zukünftigen Version verfügbar', 'info');
 	}
 
 	function openEdit() {

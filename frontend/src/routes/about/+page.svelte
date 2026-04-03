@@ -7,7 +7,7 @@
 	import ThemePicker from '$components/ui/ThemePicker.svelte';
 	import ChangelogTimeline from '$components/ui/ChangelogTimeline.svelte';
 
-	const version = '0.9.1-dev';
+	const version = '0.9.2-dev';
 	const year = new Date().getFullYear();
 
 	const techStack = [
@@ -29,8 +29,8 @@
 <main class="page">
 	<!-- App Identity -->
 	<div class="flex flex-col items-center text-center mb-8 pt-4 animate-fade-in">
-		<img src="/assets/logo-white-bg.png" alt="StoreStash Logo" class="w-24 h-24 rounded-3xl shadow-soft mb-4 dark:hidden" />
-		<img src="/assets/logo-black-bg.png" alt="StoreStash Logo" class="w-24 h-24 rounded-3xl shadow-soft mb-4 hidden dark:block" />
+		<!-- Logo uses transparent version for all themes -->
+		<img src="/assets/logo-transparent.png" alt="StoreStash Logo" class="w-24 h-24 rounded-3xl shadow-soft mb-4" />
 		<h2 class="font-display font-bold text-2xl tracking-tight">StoreStash</h2>
 		<p class="text-sm text-surface-500 mt-1">
 			Moderne Inventarverwaltung — selbst gehostet

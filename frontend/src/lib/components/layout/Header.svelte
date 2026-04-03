@@ -9,7 +9,7 @@
 	export let showBack: boolean = false;
 	export let showVersion: boolean = false;
 
-	const version = '0.9.1';
+	const version = '0.9.2';
 </script>
 
 <header class="sticky top-0 z-30 bg-surface-50/80 dark:bg-surface-950/80 backdrop-blur-xl pt-safe">
@@ -27,8 +27,8 @@
 		{/if}
 
 		{#if !showBack}
-			<img src="/assets/logo-white-bg.png" alt="StoreStash" class="w-8 h-8 rounded-lg dark:hidden" />
-			<img src="/assets/logo-black-bg.png" alt="StoreStash" class="w-8 h-8 rounded-lg hidden dark:block" />
+			<!-- Logo uses transparent version for all themes -->
+			<img src="/assets/logo-transparent.png" alt="StoreStash" class="w-8 h-8 rounded-lg" />
 		{/if}
 
 		<div class="flex-1 min-w-0">
