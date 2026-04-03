@@ -1,3 +1,10 @@
+## [0.9.2](https://github.com/Thoomaastb/StoreStash/compare/v0.9.1...v0.9.2) (2026-04-03)
+
+
+### Bugfixes
+
+* resolve all 500 errors, transparent logos, settings improvements (v0.9.2) ([6cfe5c5](https://github.com/Thoomaastb/StoreStash/commit/6cfe5c5e3ac83eac233869079f133940b98b2aca))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
