@@ -7,6 +7,23 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
+## [0.10.1] — 2026-04-03
+
+### Features
+- **Setup-Wizard UI** (`/setup`) — Erststart-Seite mit Admin-Account-Erstellung
+  - Passwort-Stärke-Indikator, Bestätigung, Validierung
+  - Auto-Login nach Setup
+- **Login-Seite** (`/login`) — Username/Passwort mit Fehlermeldungen
+- **Auth-Guard** — Root Layout prüft Auth-Status, redirected zu /setup oder /login
+- **Logout** — Button in Settings, löscht Session serverseitig + Cookie
+- **Loading-Screen** — Logo-Animation während Auth-Check
+
+### Geändert
+- **Fonts:** Variable Font Referenzen auf echte Dateinamen angepasst
+  (`DMSans-VariableFont_opsz,wght.woff2`, etc.)
+- **Layout:** BottomNav nur sichtbar wenn authentifiziert
+- Login/Setup Seiten ohne BottomNav (eigenständiges Layout)
+
 ## [0.10.0] — 2026-04-03
 
 ### Features

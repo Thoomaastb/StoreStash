@@ -13,6 +13,13 @@
 		locale.set(id as 'de' | 'en');
 		deviceSession.patch({ locale: id });
 	}
+
+	async function logout() {
+		try {
+			await fetch('/api/v1/auth/logout', { method: 'POST' });
+		} catch { /* ignore */ }
+		window.location.href = '/login';
+	}
 </script>
 
 <svelte:head>
@@ -124,5 +131,20 @@
 				<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-surface-400"><path d="m9 18 6-6-6-6"/></svg>
 			</a>
 		</div>
+	</section>
+
+	<!-- Logout -->
+	<section class="mb-8">
+		<button
+			on:click={logout}
+			class="w-full card px-4 py-3.5 flex items-center gap-3 text-accent-danger active:scale-[0.98] transition-transform"
+		>
+			<div class="w-9 h-9 rounded-xl bg-accent-danger/10 flex items-center justify-center shrink-0">
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-accent-danger">
+					<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+				</svg>
+			</div>
+			<p class="font-medium text-sm">Abmelden</p>
+		</button>
 	</section>
 </main>
