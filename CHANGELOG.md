@@ -1,3 +1,10 @@
+## [0.9.1](https://github.com/Thoomaastb/StoreStash/compare/v0.9.0...v0.9.1) (2026-04-03)
+
+
+### Bugfixes
+
+* add demo mode with sample data (v0.9.1) ([fb77415](https://github.com/Thoomaastb/StoreStash/commit/fb77415f435835ec7044c170ee7cf9cdc269bb42))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
