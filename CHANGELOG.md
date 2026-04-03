@@ -1,3 +1,17 @@
+## [0.11.1](https://github.com/Thoomaastb/StoreStash/compare/v0.11.0...v0.11.1) (2026-04-03)
+
+
+### Bugfixes
+
+* BottomNav missing after auth guard, roadmap corrected (v0.11.1) ([6cb6b63](https://github.com/Thoomaastb/StoreStash/commit/6cb6b635e8a8783da759fc5f35ddfa7bc2f7a935))
+
+## [0.10.0](https://github.com/Thoomaastb/StoreStash/compare/v0.9.2...v0.10.0) (2026-04-03)
+
+
+### Features
+
+* **minor:** authentication system, self-hosted fonts, all 500 fixes (v0.10.0) ([128e04e](https://github.com/Thoomaastb/StoreStash/commit/128e04eab19fce0d8b88d38931d1540f486a3215))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
