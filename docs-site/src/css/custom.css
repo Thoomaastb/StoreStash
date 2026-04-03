@@ -27,7 +27,8 @@
 }
 
 /* Import fonts */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300..700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts: self-hosted, no external requests */
+@import url('/fonts/fonts.css');
 
 /* Navbar */
 .navbar {

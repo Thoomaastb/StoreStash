@@ -35,6 +35,9 @@ services:
       DEBUG: ${DEBUG:-false}
       SEED_DEFAULT_DATA: ${SEED_DEFAULT_DATA:-true}
       DEMO_MODE: ${DEMO_MODE:-false}
+      AUTH_ENABLED: ${AUTH_ENABLED:-true}
+      AUTH_PEPPER: ${AUTH_PEPPER:-}
+      KIOSK_ENABLED: ${KIOSK_ENABLED:-false}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s

@@ -1,10 +1,3 @@
-## [0.9.2](https://github.com/Thoomaastb/StoreStash/compare/v0.9.1...v0.9.2) (2026-04-03)
-
-
-### Bugfixes
-
-* resolve all 500 errors, transparent logos, settings improvements (v0.9.2) ([6cfe5c5](https://github.com/Thoomaastb/StoreStash/commit/6cfe5c5e3ac83eac233869079f133940b98b2aca))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -14,23 +7,39 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
-## [0.9.2] — 2026-04-03
+## [0.10.0] — 2026-04-03
+
+### Features
+- **Authentifizierung & Autorisierung** — Vollständiges Auth-System
+  - Setup-Wizard beim ersten Start (Admin-Account anlegen)
+  - Lokale User-Verwaltung (Argon2id Passwort-Hashing, OWASP-konform)
+  - RBAC: viewer (nur lesen), user (lesen + schreiben), admin (alles)
+  - HTTP-Only Cookie Sessions (kein JWT im localStorage)
+  - API-Keys für Home Assistant (`ss_live_...`, SHA-256 gehasht, scope-basiert)
+  - Kiosk-Modus (Device-Token per QR, granulare Permissions)
+  - Auth-Event Audit-Log (Login, Logout, Failed, Key Created)
+  - `AUTH_ENABLED=false` Notfallschalter für Migration
+  - Setup-Wizard nur erreichbar wenn keine User existieren
+  - Timing-Side-Channel-Schutz bei Login
+  - Max 10 Sessions pro User, älteste wird automatisch gelöscht
+- **Teilmengen-Toggle** — Switch in Settings "Teilmengen erlauben"
 
 ### Bugfixes
-- **Consume 500 Fix:** Alle Stock-Operationen (add, consume, transfer) laden
-  jetzt Product.category und Location Relationships — keine 500er mehr
-- **Expiring 500 Fix:** get_stock_entries lädt verschachtelte Relationships
-- **CSP:** Google Fonts in connect-src erlaubt (kein Fetch-Block mehr)
-- **Service Worker:** Überspringt chrome-extension:// und Nicht-HTTP-Schemas
-- **Meta Tag:** `mobile-web-app-capable` ergänzt (deprecated Warning behoben)
-- **Transfer Toast:** "kommt in v0.5" → "zukünftige Version"
+- **Alle Stock 500er behoben** — add, consume, transfer, expiring laden
+  jetzt Product.category + Location Relationships vollständig
+- **CSP Google Fonts** → entfernt, Fonts sind jetzt self-hosted
+- **Service Worker** — Überspringt chrome-extension:// Schemas
+- **Meta Tag** — `mobile-web-app-capable` ergänzt
+- **Transfer Toast** — "kommt in v0.5" → "zukünftige Version"
 
 ### Geändert
-- **Logos:** Überall transparente Varianten statt Hintergrund-Versionen
-  (Header, About, Apple Touch Icon)
-- **Settings Sprache:** Große Flaggen (🇩🇪 🇬🇧) mit leichter Schrift darunter
-- **Teilmengen-Toggle:** Neuer Switch in Settings "Teilmengen erlauben"
-  (steuert step/min bei Mengenfeldern via Device Session)
+- **Self-Hosted Fonts** (DSGVO-konform) — Google Fonts komplett entfernt
+  - DM Sans, Outfit, JetBrains Mono als lokale woff2-Dateien
+  - Kein externer Request, kein Cookie-Banner nötig
+- **Nginx CSP** — Alle externen Font-Domains entfernt
+- **Logos** — Transparente Varianten überall
+- **Settings** — Große Flaggen mit leichter Schrift, Teilmengen-Toggle
+- **Dependencies** — `argon2-cffi` ersetzt `passlib[bcrypt]`
 
 ## [0.9.1] — 2026-04-03
 

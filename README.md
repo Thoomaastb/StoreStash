@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/Thoomaastb/StoreStash/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License" /></a>
   <img src="https://img.shields.io/badge/docker-ready-brightgreen" alt="Docker" />
-  <img src="https://img.shields.io/badge/version-0.9.2--dev-orange" alt="Version" />
+  <img src="https://img.shields.io/badge/version-0.10.0--dev-orange" alt="Version" />
   <img src="https://img.shields.io/badge/PWA-installable-blueviolet" alt="PWA" />
 </p>
 
@@ -185,7 +185,7 @@ StoreStash takes security seriously. Key measures:
 - Non-root Docker containers
 - Regular security audits (see `docs/SECURITY_AUDIT_*.md`)
 
-> ⚠️ **Note:** Authentication is not yet implemented (planned for v0.10.0). Do not expose StoreStash to the public internet without additional protection (VPN, IP whitelist, etc.)
+> ⚠️ **Note:** Authentication is available since v0.10.0 (`AUTH_ENABLED=true`). For existing installations upgrading from v0.9.x, set `AUTH_ENABLED=false` initially, then run the setup wizard to create your admin account.
 
 ---
 

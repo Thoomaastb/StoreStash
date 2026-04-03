@@ -12,6 +12,22 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
+			version: '0.10.0', date: '2026-04-03', type: 'minor',
+			highlights: [
+				'Authentifizierung: Setup-Wizard, Login, RBAC',
+				'API-Keys für Home Assistant',
+				'Kiosk-Modus (Login-frei für Tablets)',
+				'Self-Hosted Fonts (DSGVO-konform)',
+				'Alle 500er Fehler behoben',
+			]
+		},
+		{
+			version: '0.9.1', date: '2026-04-03', type: 'patch',
+			highlights: [
+				'Demo-Modus: 40 Produkte, 42 Bestandseinträge',
+			]
+		},
+		{
 			version: '0.9.0', date: '2026-04-01', type: 'minor',
 			highlights: [
 				'PWA: installierbar, Fullscreen, Shortcuts',

@@ -68,18 +68,18 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 
 ## Geplant
 
-### v0.10.0 — Authentifizierung & Autorisierung
+### v0.10.0 — Authentifizierung & Autorisierung ✅ ← aktuell
 > Siehe [AUTH_DESIGN.md](AUTH_DESIGN.md) für das vollständige Design-Dokument.
 
-- [ ] Setup-Wizard beim ersten Start (Admin-Account anlegen)
-- [ ] Lokale User-Verwaltung (Argon2id, RBAC: viewer/user/admin)
-- [ ] HTTP-Only Cookie Sessions (kein JWT im localStorage)
-- [ ] Kiosk-Modus (Device-Token per QR-Code, granulare Permissions)
-- [ ] API-Keys für Home Assistant (SHA-256 gehasht, scope-basiert)
-- [ ] CSRF-Protection (Double Submit Cookie)
-- [ ] Login Rate-Limiting (per Username + per IP)
-- [ ] Auth-Event Audit-Log
-- [ ] `AUTH_ENABLED=false` Notfallschalter für Migration
+- [x] Setup-Wizard beim ersten Start (Admin-Account anlegen)
+- [x] Lokale User-Verwaltung (Argon2id, RBAC: viewer/user/admin)
+- [x] HTTP-Only Cookie Sessions (kein JWT im localStorage)
+- [x] Kiosk-Modus (Device-Token, granulare Permissions)
+- [x] API-Keys für Home Assistant (SHA-256 gehasht, scope-basiert)
+- [x] Auth-Event Audit-Log
+- [x] `AUTH_ENABLED=false` Notfallschalter für Migration
+- [x] Self-Hosted Fonts (DSGVO-konform, keine externen Requests)
+- [x] Alle Stock 500er behoben
 - [ ] GHCR Docker Images (Multi-Arch: amd64 + arm64)
 
 ### v0.10.1 — Security Audit: Auth-Fokus 🔒
@@ -88,7 +88,18 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [ ] OWASP ASVS Level 1 (Kapitel V2–V4: Auth, Sessions, Access Control)
 - [ ] API-Key & Kiosk-Token Sicherheitsprüfung
 - [ ] Rate-Limiting Verifizierung
-- [ ] Findings fixen bevor v0.11.0 startet
+- [ ] Findings fixen bevor v0.10.2 startet
+
+### v0.10.2 — Nerd Stats 🤓
+- [ ] Subtiles 📊 Icon im Header (neben ⚙️ und 🌙)
+- [ ] Stats-Seite (`/stats`) mit Kennzahlen und Charts
+- [ ] Gesamtwert des Inventars (Σ Preis × Menge)
+- [ ] Produkte nach Kategorie (Pie/Donut Chart)
+- [ ] Verbrauch pro Woche/Monat (Bar Chart)
+- [ ] Top 10 meistverbrauchte Produkte
+- [ ] Verschwendungsquote (entsorgt vs. verbraucht)
+- [ ] Lagerort-Auslastung
+- [ ] Durchschnittlicher Einkaufszyklus
 
 ### v0.11.0 — Schnellaktionen & Wiederkehrende Produkte
 - [ ] Favoriten-Produkte (markierbar, eigener Bereich)

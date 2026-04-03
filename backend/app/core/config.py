@@ -14,7 +14,7 @@ class Settings(BaseSettings):
 
     # App
     app_name: str = "StoreStash"
-    app_version: str = "0.9.2-dev"
+    app_version: str = "0.10.0-dev"
     debug: bool = False
     log_level: str = "info"
 
@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     # Security — no default! Must be set via env or .env file.
     secret_key: str = ""
     access_token_expire_minutes: int = 60 * 24 * 7  # 7 days
+
+    # Auth
+    auth_enabled: bool = True
+    auth_pepper: str = ""  # Optional server-side pepper for password hashing
+    kiosk_enabled: bool = False
 
     # CORS — explicit origins only, no wildcards in production
     cors_origins: str = "http://localhost:3000"

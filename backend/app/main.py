@@ -14,6 +14,10 @@ from app.core.config import get_settings
 from app.core.database import engine, async_session, Base
 from app.core.seed import seed_default_data, seed_demo_data
 
+# Import all models so Base.metadata.create_all creates their tables
+import app.models.inventory  # noqa: F401
+import app.models.auth  # noqa: F401
+
 settings = get_settings()
 logger = logging.getLogger("storestash")
 

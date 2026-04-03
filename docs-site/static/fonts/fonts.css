@@ -1,0 +1,108 @@
+/*
+ * StoreStash — Self-Hosted Fonts
+ * 
+ * SETUP: Download the font files and place them in this directory.
+ * 
+ * Download from https://gwfh.mranftl.com/fonts (google-webfonts-helper):
+ *   1. DM Sans — select: 300, 400, 500, 600, 700 (latin)
+ *   2. Outfit — select: 400, 500, 600, 700 (latin)
+ *   3. JetBrains Mono — select: 400, 500 (latin)
+ * 
+ * Or download from https://fonts.google.com and convert with a woff2 converter.
+ * 
+ * Expected files in /fonts/ directory:
+ *   dm-sans-v15-latin-300.woff2
+ *   dm-sans-v15-latin-regular.woff2
+ *   dm-sans-v15-latin-500.woff2
+ *   dm-sans-v15-latin-600.woff2
+ *   dm-sans-v15-latin-700.woff2
+ *   outfit-v11-latin-regular.woff2
+ *   outfit-v11-latin-500.woff2
+ *   outfit-v11-latin-600.woff2
+ *   outfit-v11-latin-700.woff2
+ *   jetbrains-mono-v18-latin-regular.woff2
+ *   jetbrains-mono-v18-latin-500.woff2
+ */
+
+/* DM Sans */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v15-latin-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v15-latin-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v15-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v15-latin-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/dm-sans-v15-latin-700.woff2') format('woff2');
+}
+
+/* Outfit */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/outfit-v11-latin-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/outfit-v11-latin-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/outfit-v11-latin-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/outfit-v11-latin-700.woff2') format('woff2');
+}
+
+/* JetBrains Mono */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-v18-latin-regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-v18-latin-500.woff2') format('woff2');
+}
