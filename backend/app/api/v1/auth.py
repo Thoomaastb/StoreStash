@@ -3,7 +3,9 @@ StoreStash — Auth API
 Login, logout, setup wizard, user management, API keys, kiosk devices.
 """
 
+import time
 import uuid
+from collections import defaultdict
 from typing import Optional
 from datetime import datetime
 
@@ -31,9 +33,53 @@ from app.services.auth_service import (
     log_auth_event,
     get_user_count,
     update_user_password,
+    DUMMY_HASH,
 )
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
+
+# ─── Rate Limiter ─────────────────────────────────────────
+
+RATE_WINDOW = 900  # 15 minutes
+MAX_PER_USERNAME = 5
+MAX_PER_IP = 20
+
+_fail_by_username: dict[str, list[float]] = defaultdict(list)
+_fail_by_ip: dict[str, list[float]] = defaultdict(list)
+
+
+def _check_rate_limit(username: str, ip: str) -> None:
+    """Raise 429 if login rate limit exceeded."""
+    now = time.time()
+    cutoff = now - RATE_WINDOW
+
+    # Clean old entries
+    _fail_by_username[username] = [t for t in _fail_by_username[username] if t > cutoff]
+    _fail_by_ip[ip] = [t for t in _fail_by_ip[ip] if t > cutoff]
+
+    if len(_fail_by_username[username]) >= MAX_PER_USERNAME:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many login attempts. Try again later.",
+        )
+    if len(_fail_by_ip[ip]) >= MAX_PER_IP:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many login attempts. Try again later.",
+        )
+
+
+def _record_failure(username: str, ip: str) -> None:
+    """Record a failed login attempt."""
+    now = time.time()
+    _fail_by_username[username].append(now)
+    _fail_by_ip[ip].append(now)
+
+
+# ─── Allowed values ───────────────────────────────────────
+
+VALID_SCOPES = {"read", "write", "consume", "admin"}
+VALID_KIOSK_PERMISSIONS = {"read", "consume", "add_stock", "create_product", "edit", "scan"}
 
 
 # ─── Schemas ──────────────────────────────────────────────
@@ -175,37 +221,44 @@ async def login(
     db: AsyncSession = Depends(get_db),
 ):
     """Authenticate with username and password."""
+    client_ip = request.client.host if request.client else "unknown"
+
+    # Rate limiting
+    _check_rate_limit(data.username, client_ip)
+
     user = await get_user_by_username(db, data.username)
 
     # Always run password check to prevent timing side-channel
     if not user:
-        verify_password("dummy", "$argon2id$v=19$m=65536,t=3,p=4$dummy$dummy")
+        verify_password("dummy", DUMMY_HASH)
+        _record_failure(data.username, client_ip)
         await log_auth_event(
             db, "login_failed", username=data.username,
-            ip_address=request.client.host if request.client else None,
-            detail="User not found",
+            ip_address=client_ip,
+            detail="Invalid credentials",
         )
         await db.commit()
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
     if not verify_password(data.password, user.password_hash):
+        _record_failure(data.username, client_ip)
         await log_auth_event(
             db, "login_failed", user_id=user.id, username=user.username,
-            ip_address=request.client.host if request.client else None,
-            detail="Wrong password",
+            ip_address=client_ip,
+            detail="Invalid credentials",
         )
         await db.commit()
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
     raw_token, session = await create_session(
         db, user,
-        ip_address=request.client.host if request.client else None,
+        ip_address=client_ip,
         user_agent=request.headers.get("user-agent"),
     )
 
     await log_auth_event(
         db, "login_success", user_id=user.id, username=user.username,
-        ip_address=request.client.host if request.client else None,
+        ip_address=client_ip,
     )
 
     await db.commit()
@@ -301,6 +354,11 @@ async def create_new_api_key(
     auth: AuthContext = Depends(require_admin),
 ):
     """Create an API key. The key is shown ONCE in the response."""
+    # Validate scopes
+    invalid = set(data.scopes) - VALID_SCOPES
+    if invalid:
+        raise HTTPException(400, f"Invalid scopes: {invalid}. Allowed: {VALID_SCOPES}")
+
     full_key, api_key = await create_api_key(
         db, name=data.name, created_by_id=auth.user_id, scopes=data.scopes,
     )
@@ -328,6 +386,11 @@ async def create_kiosk(
     auth: AuthContext = Depends(require_admin),
 ):
     """Create a kiosk device token. Token shown ONCE."""
+    # Validate permissions
+    invalid = set(data.permissions) - VALID_KIOSK_PERMISSIONS
+    if invalid:
+        raise HTTPException(400, f"Invalid permissions: {invalid}. Allowed: {VALID_KIOSK_PERMISSIONS}")
+
     raw_token, device = await create_kiosk_device(
         db, name=data.name, created_by=auth.user_id, permissions=data.permissions,
     )

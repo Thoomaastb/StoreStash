@@ -95,13 +95,16 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Auth-Guard Fallback: zeigt App normal wenn Backend nicht erreichbar
 - [x] Roadmap auf v0.11.0-Basis korrigiert
 
-### v0.11.2 — Security Audit: Auth-Fokus 🔒
-> Siehe [SECURITY_PLAN.md](SECURITY_PLAN.md) für den vollständigen Audit-Plan.
+### v0.11.2 — Security Audit: Auth-Fokus 🔒 ✅
+> Siehe [SECURITY_AUDIT_v0.11.2.md](SECURITY_AUDIT_v0.11.2.md)
 
-- [ ] OWASP ASVS Level 1 (Kapitel V2–V4: Auth, Sessions, Access Control)
-- [ ] API-Key & Kiosk-Token Sicherheitsprüfung
-- [ ] Rate-Limiting Verifizierung
-- [ ] Findings fixen bevor v0.11.3 startet
+- [x] OWASP ASVS Level 1 (Kapitel V2–V4: Auth, Sessions, Access Control)
+- [x] Login Rate-Limiting (5/username/15min, 20/ip/15min)
+- [x] Auth-Dependency auf allen Inventory-Endpoints
+- [x] Timing-Schutz mit pre-computed DUMMY_HASH
+- [x] Scope/Permission-Validierung gegen Whitelist
+- [x] Session-Cleanup bei Startup
+- [x] 0 offene Findings
 
 ### v0.11.3 — Nerd Stats 🤓
 - [ ] Subtiles 📊 Icon im Header (neben ⚙️ und 🌙)

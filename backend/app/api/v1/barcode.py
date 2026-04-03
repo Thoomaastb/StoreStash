@@ -10,7 +10,7 @@ from typing import Optional
 import httpx
 from fastapi import APIRouter, HTTPException
 
-router = APIRouter(prefix="/barcode", tags=["Barcode"])
+router = APIRouter(prefix="/barcode", tags=["Barcode"], dependencies=[Depends(get_current_auth)])
 
 logger = logging.getLogger("storestash.barcode")
 

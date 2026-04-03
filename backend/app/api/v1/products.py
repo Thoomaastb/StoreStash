@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
+from app.core.auth import get_current_auth
 from app.schemas.inventory import (
     PaginatedResponse,
     ProductCreate,
@@ -20,7 +21,7 @@ from app.schemas.inventory import (
 )
 from app.services import inventory_service as svc
 
-router = APIRouter(prefix="/products", tags=["Products"])
+router = APIRouter(prefix="/products", tags=["Products"], dependencies=[Depends(get_current_auth)])
 
 
 @router.get("", response_model=PaginatedResponse)

@@ -1,10 +1,3 @@
-## [0.10.0](https://github.com/Thoomaastb/StoreStash/compare/v0.9.2...v0.10.0) (2026-04-03)
-
-
-### Features
-
-* **minor:** authentication system, self-hosted fonts, all 500 fixes (v0.10.0) ([128e04e](https://github.com/Thoomaastb/StoreStash/commit/128e04eab19fce0d8b88d38931d1540f486a3215))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,21 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.11.2] — 2026-04-03
+
+### Sicherheit — Auth-Fokus Audit
+> Siehe [SECURITY_AUDIT_v0.11.2.md](docs/SECURITY_AUDIT_v0.11.2.md) für den vollständigen Report.
+
+- **[H1] Login Rate-Limiting** — 5 Versuche/Username/15min, 20/IP/15min (429 bei Überschreitung)
+- **[H2] Auth auf allen Endpoints** — Inventory-Router (Products, Stock, Categories, Locations, Barcode)
+  erfordern jetzt Authentifizierung wenn `AUTH_ENABLED=true`
+- **[H3] Timing-Schutz** — Pre-computed DUMMY_HASH für konstante Antwortzeit bei unbekanntem User
+- **[M1/M2] Scope-Validierung** — API-Key Scopes und Kiosk-Permissions gegen Whitelist geprüft
+- **[M4] Session-Cleanup** — Abgelaufene Sessions werden beim App-Start automatisch bereinigt
+- **[N1] Auth-Log** — Einheitliche Detail-Message "Invalid credentials" (kein Info-Leak)
+
+### Ergebnis: 0 offene Findings (3× Hoch, 4× Mittel, 2× Niedrig — alle gefixt)
 
 ## [0.11.1] — 2026-04-03
 

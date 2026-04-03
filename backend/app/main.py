@@ -13,6 +13,7 @@ from app.api.v1 import api_router
 from app.core.config import get_settings
 from app.core.database import engine, async_session, Base
 from app.core.seed import seed_default_data, seed_demo_data
+from app.services.auth_service import cleanup_expired_sessions
 
 # Import all models so Base.metadata.create_all creates their tables
 import app.models.inventory  # noqa: F401
@@ -39,6 +40,13 @@ async def lifespan(app: FastAPI):
     if settings.demo_mode:
         async with async_session() as session:
             await seed_demo_data(session)
+
+    # Cleanup expired sessions on startup
+    async with async_session() as session:
+        cleaned = await cleanup_expired_sessions(session)
+        await session.commit()
+        if cleaned:
+            logger.info("Cleaned up %d expired sessions.", cleaned)
     
     yield
     await engine.dispose()

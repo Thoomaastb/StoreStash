@@ -28,6 +28,9 @@ ph = PasswordHasher(
     parallelism=4,
 )
 
+# Pre-compute a dummy hash for timing-safe login checks (H3 fix)
+DUMMY_HASH = ph.hash("storestash-dummy-password-for-timing-protection")
+
 
 # ─── Data Structures ───────────────────────────────────────
 
