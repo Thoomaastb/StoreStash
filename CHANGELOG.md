@@ -1,3 +1,10 @@
+## [0.11.0](https://github.com/Thoomaastb/StoreStash/compare/v0.10.0...v0.11.0) (2026-04-03)
+
+
+### Features
+
+* **minor:** authentication system with login UI, self-hosted fonts, all fixes (v0.10.1) ([50a9bef](https://github.com/Thoomaastb/StoreStash/commit/50a9befe59f7084e175b162d13d3821d160c60d8))
+
 ## [0.10.0](https://github.com/Thoomaastb/StoreStash/compare/v0.9.2...v0.10.0) (2026-04-03)
 
 
