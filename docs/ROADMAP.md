@@ -90,7 +90,7 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Auth-Guard im Root Layout
 - [x] Logout-Button in Settings
 
-### v0.11.1 — BottomNav Fix ✅ ← aktuell
+### v0.11.1 — BottomNav Fix ✅
 - [x] BottomNav fehlte nach Auth-Guard Einführung (Timing-Bug)
 - [x] Auth-Guard Fallback: zeigt App normal wenn Backend nicht erreichbar
 - [x] Roadmap auf v0.11.0-Basis korrigiert
@@ -106,7 +106,7 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Session-Cleanup bei Startup
 - [x] 0 offene Findings
 
-### v0.11.3 — Nerd Stats 🤓 ✅ ← aktuell
+### v0.11.4 — Nerd Stats 🤓 ✅
 - [x] Subtiles 📊 Icon im Header (neben ⚙️ und 🌙)
 - [x] Stats-Seite (`/stats`) mit Kennzahlen und Charts
 - [x] Gesamtwert des Inventars (Σ Preis × Menge)
@@ -116,7 +116,12 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Verschwendungsquote (entsorgt vs. verbraucht)
 - [x] SVG-Flaggen (plattformunabhängig)
 
-### v0.11.0 — Schnellaktionen & Wiederkehrende Produkte
+### v0.11.5 — Versions-Cleanup ✅ ← aktuell
+- [x] CHANGELOG, Roadmap und alle Versionsreferenzen synchronisiert
+- [x] App-Header zeigt aktuelle Version
+- [x] ChangelogTimeline-Komponente aktualisiert
+
+### v0.12.0 — Schnellaktionen & Wiederkehrende Produkte
 - [ ] Favoriten-Produkte (markierbar, eigener Bereich)
 - [ ] "Zuletzt gekauft" und "Häufig gekauft" Listen
 - [ ] 1-Tap Re-Add (letzten Einkauf wiederholen)
@@ -125,19 +130,19 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [ ] Standard-Haltbarkeit pro Produktgruppe/Kategorie
 - [ ] Ziel: Erfassung in 2–3 Taps statt 6–8
 
-### v0.12.0 — Undo & Sicherheitsnetz
+### v0.13.0 — Undo & Sicherheitsnetz
 - [ ] Undo-Toast: letzte Aktion 5 Sekunden rückgängig machbar
 - [ ] Soft-Delete für Produkte und Kategorien
 - [ ] Papierkorb-Ansicht (Wiederherstellung innerhalb von 30 Tagen)
 - [ ] Wiederherstellung versehentlich verbrauchter Einträge
 - [ ] Konfliktarme Bulk-Undo-Logik
 
-### v0.12.1 — Security Audit: Standard 🔒
-- [ ] Neue Endpoints seit v0.10.1 prüfen
+### v0.13.1 — Security Audit: Standard 🔒
+- [ ] Neue Endpoints seit v0.11.2 prüfen
 - [ ] Soft-Delete: kein Daten-Leak durch gelöschte Einträge
 - [ ] Dependency-Scan (pip-audit, npm audit)
 
-### v0.13.0 — Produktzusammenführung & Alias-Logik
+### v0.14.0 — Produktzusammenführung & Alias-Logik
 - [ ] Produkt-Merge (zwei Produkte zu einem zusammenführen)
 - [ ] Alias-Mapping (Banane = Bananen = Bio Banane)
 - [ ] Dubletten-Vorschläge (Levenshtein-Distance auf Produktnamen)

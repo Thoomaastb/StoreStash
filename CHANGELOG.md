@@ -1,10 +1,3 @@
-## [0.11.3](https://github.com/Thoomaastb/StoreStash/compare/v0.11.2...v0.11.3) (2026-04-08)
-
-
-### Bugfixes
-
-* security audit auth-focus — all 9 findings fixed (v0.11.2) ([748d86b](https://github.com/Thoomaastb/StoreStash/commit/748d86ba82553888c296528037059b9ffde81d99))
-
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
@@ -13,6 +6,32 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
+
+## [0.11.5] — 2026-04-03
+
+### Geändert
+- **Versions-Cleanup:** CHANGELOG, Roadmap, App-Header und alle Versionsreferenzen
+  konsistent nachgezogen nachdem semantic-release v0.11.4 statt erwartetem v0.11.3
+  veröffentlicht hat (`feat:` triggert Minor-Bump in unserer Convention)
+- ChangelogTimeline-Komponente in der App aktualisiert
+- Roadmap-Bezeichnungen vereinheitlicht
+
+## [0.11.4] — 2026-04-03
+
+### Features
+- **Nerd Stats 📊** — Neue Statistik-Seite (`/stats`)
+  - Subtiles Chart-Icon im Header (neben Einstellungen und Theme-Toggle)
+  - Overview: Inventarwert, Gesamtmenge, Produkte, Einträge, Expiry-Status
+  - Verschwendungsquote (consumed vs. spoiled)
+  - Produkte nach Kategorie (Balkendiagramm mit Kategorie-Farben)
+  - Lagerort-Auslastung (Balkendiagramm)
+  - Top 10 meistverbrauchte Produkte
+  - Backend-Endpoints: `/stats/overview`, `/by-category`, `/by-location`,
+    `/top-consumed`, `/waste-ratio`, `/activity`
+- **SVG-Flaggen** — Ersetzen Emoji-Flags die auf manchen Systemen als "DE"/"GB"
+  statt 🇩🇪/🇬🇧 angezeigt wurden
+  - Neue Flag-Komponente mit DE, GB, FR, ES, IT Flaggen
+  - Plattformunabhängig, kein Emoji-Font benötigt
 
 ## [0.11.2] — 2026-04-03
 

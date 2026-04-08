@@ -12,6 +12,43 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
+			version: '0.11.5', date: '2026-04-03', type: 'patch',
+			highlights: [
+				'Versions-Cleanup: Changelog & Roadmap synchronisiert',
+				'Dokumentation und App-Versionen vereinheitlicht',
+			]
+		},
+		{
+			version: '0.11.4', date: '2026-04-03', type: 'patch',
+			highlights: [
+				'Nerd Stats Dashboard mit Charts und Kennzahlen',
+				'Verschwendungsquote, Top 10, Lagerort-Auslastung',
+				'SVG-Flaggen statt Emoji (plattformunabhängig)',
+			]
+		},
+		{
+			version: '0.11.2', date: '2026-04-03', type: 'patch',
+			highlights: [
+				'Security Audit: Auth-Fokus (9 Findings, alle gefixt)',
+				'Login Rate-Limiting (5/username/15min)',
+				'Auth-Dependency auf allen Inventory-Endpoints',
+				'Timing-Schutz mit pre-computed DUMMY_HASH',
+			]
+		},
+		{
+			version: '0.11.1', date: '2026-04-03', type: 'patch',
+			highlights: [
+				'BottomNav Fix nach Auth-Guard Einführung',
+			]
+		},
+		{
+			version: '0.11.0', date: '2026-04-03', type: 'minor',
+			highlights: [
+				'Auth Frontend: Setup-Wizard, Login, Logout',
+				'Auth-Guard im Root Layout',
+			]
+		},
+		{
 			version: '0.10.0', date: '2026-04-03', type: 'minor',
 			highlights: [
 				'Authentifizierung: Setup-Wizard, Login, RBAC',
