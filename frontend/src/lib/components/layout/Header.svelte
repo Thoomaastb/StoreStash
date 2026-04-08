@@ -9,7 +9,7 @@
 	export let showBack: boolean = false;
 	export let showVersion: boolean = false;
 
-	const version = '0.11.2';
+	const version = '0.11.3';
 </script>
 
 <header class="sticky top-0 z-30 bg-surface-50/80 dark:bg-surface-950/80 backdrop-blur-xl pt-safe">
@@ -39,6 +39,18 @@
 				<span class="text-[10px] text-surface-400 font-mono leading-none">v{version}</span>
 			{/if}
 		</div>
+
+		<a
+			href="/stats"
+			class="btn-icon btn-ghost"
+			aria-label="Nerd Stats"
+		>
+			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="18" x2="18" y1="20" y2="10"/>
+				<line x1="12" x2="12" y1="20" y2="4"/>
+				<line x1="6" x2="6" y1="20" y2="14"/>
+			</svg>
+		</a>
 
 		<a
 			href="/settings"

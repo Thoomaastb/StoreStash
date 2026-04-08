@@ -5,6 +5,7 @@
 <script lang="ts">
 	import Header from '$components/layout/Header.svelte';
 	import ThemePicker from '$components/ui/ThemePicker.svelte';
+	import Flag from '$components/ui/Flag.svelte';
 	import { locale, LOCALES } from '$lib/i18n';
 	import { t } from '$lib/i18n';
 	import { deviceSession } from '$stores/device';
@@ -46,10 +47,10 @@
 			{#each LOCALES as loc (loc.id)}
 				<button
 					on:click={() => setLocale(loc.id)}
-					class="card px-5 py-4 flex-1 flex flex-col items-center gap-2 active:scale-[0.97] transition-all
+					class="card px-5 py-4 flex-1 flex flex-col items-center gap-3 active:scale-[0.97] transition-all
 					       {$locale === loc.id ? 'ring-2 ring-brand-600 dark:ring-brand-400' : ''}"
 				>
-					<span class="text-4xl block">{loc.flag}</span>
+					<Flag locale={loc.id} size={48} />
 					<span class="text-xs text-surface-400 font-light">{loc.name}</span>
 				</button>
 			{/each}

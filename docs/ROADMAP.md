@@ -106,16 +106,15 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Session-Cleanup bei Startup
 - [x] 0 offene Findings
 
-### v0.11.3 — Nerd Stats 🤓
-- [ ] Subtiles 📊 Icon im Header (neben ⚙️ und 🌙)
-- [ ] Stats-Seite (`/stats`) mit Kennzahlen und Charts
-- [ ] Gesamtwert des Inventars (Σ Preis × Menge)
-- [ ] Produkte nach Kategorie (Pie/Donut Chart)
-- [ ] Verbrauch pro Woche/Monat (Bar Chart)
-- [ ] Top 10 meistverbrauchte Produkte
-- [ ] Verschwendungsquote (entsorgt vs. verbraucht)
-- [ ] Lagerort-Auslastung
-- [ ] Durchschnittlicher Einkaufszyklus
+### v0.11.3 — Nerd Stats 🤓 ✅ ← aktuell
+- [x] Subtiles 📊 Icon im Header (neben ⚙️ und 🌙)
+- [x] Stats-Seite (`/stats`) mit Kennzahlen und Charts
+- [x] Gesamtwert des Inventars (Σ Preis × Menge)
+- [x] Produkte nach Kategorie (Balkendiagramm mit Farben)
+- [x] Lagerort-Auslastung (Balkendiagramm)
+- [x] Top 10 meistverbrauchte Produkte
+- [x] Verschwendungsquote (entsorgt vs. verbraucht)
+- [x] SVG-Flaggen (plattformunabhängig)
 
 ### v0.11.0 — Schnellaktionen & Wiederkehrende Produkte
 - [ ] Favoriten-Produkte (markierbar, eigener Bereich)
