@@ -1,3 +1,10 @@
+## [0.11.4](https://github.com/Thoomaastb/StoreStash/compare/v0.11.3...v0.11.4) (2026-04-08)
+
+
+### Features
+
+* nerd stats dashboard + SVG flags (v0.11.3) ([345639a](https://github.com/Thoomaastb/StoreStash/commit/345639adcc752887a37eb8abc02bd028ae8f1c09))
+
 ## [0.11.3](https://github.com/Thoomaastb/StoreStash/compare/v0.11.2...v0.11.3) (2026-04-08)
 
 
