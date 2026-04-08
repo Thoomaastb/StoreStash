@@ -8,7 +8,9 @@ import logging
 from typing import Optional
 
 import httpx
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
+
+from app.core.auth import get_current_auth
 
 router = APIRouter(prefix="/barcode", tags=["Barcode"], dependencies=[Depends(get_current_auth)])
 

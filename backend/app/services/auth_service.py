@@ -191,20 +191,28 @@ async def create_session(
 async def validate_session(db: AsyncSession, raw_token: str) -> Optional[AuthContext]:
     """Validate a session token from cookie. Returns AuthContext or None."""
     token_h = hash_token(raw_token)
+    now = datetime.now(timezone.utc)
     result = await db.execute(
         select(Session)
         .options(selectinload(Session.user))
         .where(
             Session.token_hash == token_h,
-            Session.expires_at > datetime.now(timezone.utc),
+            Session.expires_at > now,
         )
     )
     session = result.scalar_one_or_none()
     if not session or not session.user or not session.user.is_active:
         return None
 
+    # Idle timeout: reject if last activity > 24 hours ago (M2 fix)
+    idle_limit = now - timedelta(hours=24)
+    if session.last_active_at and session.last_active_at < idle_limit:
+        await db.delete(session)
+        await db.flush()
+        return None
+
     # Update last active
-    session.last_active_at = datetime.now(timezone.utc)
+    session.last_active_at = now
     await db.flush()
 
     return AuthContext(
