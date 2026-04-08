@@ -37,28 +37,31 @@ StoreStash is a modern inventory management app inspired by [Grocy](https://groc
 
 ## Screenshots
 
-> 📸 **Screenshots coming soon** — we'll update these with real app screenshots as the UI matures.
-
 <p align="center">
-  <img src="docs/screenshots/placeholder-dashboard.jpg" alt="Dashboard" width="280" />
-  <img src="docs/screenshots/placeholder-products.jpg" alt="Products" width="280" />
+  <img src="docs/screenshots/dashboard.png" alt="Dashboard" width="260" />
+  <img src="docs/screenshots/products.png" alt="Products" width="260" />
 </p>
 
 <p align="center">
-  <em>Left: Dashboard with Quick Consume — Right: Product list with filters</em>
+  <em>Dashboard with Quick Consume — Product list with category filters</em>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/placeholder-stock.jpg" alt="Stock Management" width="280" />
-  <img src="docs/screenshots/placeholder-themes.jpg" alt="Themes" width="280" />
+  <img src="docs/screenshots/stock.png" alt="Stock Management" width="260" />
+  <img src="docs/screenshots/locations.png" alt="Locations" width="260" />
 </p>
 
 <p align="center">
-  <em>Left: Barcode Scanner with Open Food Facts — Right: 5 color themes + custom</em>
+  <em>Stock entries with consume/transfer — Storage locations management</em>
 </p>
 
 <p align="center">
-  <sub>Placeholder photo by <a href="https://unsplash.com/@kellysikkema">Kelly Sikkema</a> on <a href="https://unsplash.com">Unsplash</a></sub>
+  <img src="docs/screenshots/settings.png" alt="Settings" width="260" />
+  <img src="docs/screenshots/dashboard-light.png" alt="Light Mode" width="260" />
+</p>
+
+<p align="center">
+  <em>Settings with themes & language — Same dashboard in Light Mode</em>
 </p>
 
 ---
@@ -250,7 +253,6 @@ You can use, modify, and distribute StoreStash freely. If you run a modified ver
 
 - Inspired by [Grocy](https://grocy.info/) by Bernd Bestel (MIT License)
 - Food data by [Open Food Facts](https://openfoodfacts.org/) (ODbL License)
-- Placeholder screenshots by [Kelly Sikkema](https://unsplash.com/@kellysikkema) on [Unsplash](https://unsplash.com)
 
 ---
 
