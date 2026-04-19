@@ -21,7 +21,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copy application code
 COPY --chown=app:app . .
-COPY --chown=app:app ../docker/backend-entrypoint.sh /entrypoint.sh
+COPY --chown=app:app entrypoint.sh /entrypoint.sh
 
 USER app
 
