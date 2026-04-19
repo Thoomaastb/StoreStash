@@ -1,6 +1,3 @@
-## [1.0.0](https://github.com/Thoomaastb/StoreStash/compare/v0.11.8...v1.0.0) (2026-04-19)
-
-
 ### ⚠ BREAKING CHANGES
 
 * StoreStash v0.12.0 — first public release
