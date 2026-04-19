@@ -1,3 +1,15 @@
+## [1.0.0](https://github.com/Thoomaastb/StoreStash/compare/v0.11.8...v1.0.0) (2026-04-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* StoreStash v0.12.0 — first public release
+
+### Features
+
+* first public release ([7e96963](https://github.com/Thoomaastb/StoreStash/commit/7e96963dfd4344313501d61fae372110a6ad123b))
+* StoreStash v0.12.0 — first public release ([bfcd9ad](https://github.com/Thoomaastb/StoreStash/commit/bfcd9adb9e6aff8b128e53c9f5199c8355d41335))
+
 ## [0.11.8](https://github.com/Thoomaastb/StoreStash/compare/v0.11.7...v0.11.8) (2026-04-19)
 
 
