@@ -9,7 +9,7 @@ title: Willkommen
 <div className="hero-banner">
   <h1>📦 StoreStash</h1>
   <p>Moderne Inventarverwaltung — selbst gehostet, touch-optimiert, intelligent.</p>
-  <span className="version-badge">v0.11.5</span>
+  <span className="version-badge">v0.12.0</span>
 </div>
 
 ## Was ist StoreStash?

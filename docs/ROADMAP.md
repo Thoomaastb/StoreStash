@@ -116,12 +116,23 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [x] Verschwendungsquote (entsorgt vs. verbraucht)
 - [x] SVG-Flaggen (plattformunabhängig)
 
-### v0.11.5 — Versions-Cleanup ✅ ← aktuell
+### v0.11.5 — Versions-Cleanup ✅
 - [x] CHANGELOG, Roadmap und alle Versionsreferenzen synchronisiert
 - [x] App-Header zeigt aktuelle Version
 - [x] ChangelogTimeline-Komponente aktualisiert
 
-### v0.12.0 — Schnellaktionen & Wiederkehrende Produkte
+### v0.12.0 — Public Release 🎉 ✅ ← aktuell
+- [x] Versionen konsolidiert (Backend, Frontend, Docs-Site, App-Header)
+- [x] Multi-Arch Docker-Images auf GHCR (amd64 + arm64)
+- [x] `docker-compose.prod.yml` mit fertigen Images
+- [x] SECURITY.md mit Responsible Disclosure Policy
+- [x] CODE_OF_CONDUCT.md (Contributor Covenant 2.1)
+- [x] Dependabot konfiguriert
+- [x] Docs-Site live (docs.storestash.de)
+- [x] Docker-Entrypoint mit SECRET_KEY Auto-Gen
+- [x] `AUTH_ENABLED=false` als First-Run-Default
+
+### v0.13.0 — Schnellaktionen & Wiederkehrende Produkte
 - [ ] Favoriten-Produkte (markierbar, eigener Bereich)
 - [ ] "Zuletzt gekauft" und "Häufig gekauft" Listen
 - [ ] 1-Tap Re-Add (letzten Einkauf wiederholen)
@@ -130,19 +141,19 @@ StoreStash folgt [Semantic Versioning](https://semver.org/lang/de/):
 - [ ] Standard-Haltbarkeit pro Produktgruppe/Kategorie
 - [ ] Ziel: Erfassung in 2–3 Taps statt 6–8
 
-### v0.13.0 — Undo & Sicherheitsnetz
+### v0.14.0 — Undo & Sicherheitsnetz
 - [ ] Undo-Toast: letzte Aktion 5 Sekunden rückgängig machbar
 - [ ] Soft-Delete für Produkte und Kategorien
 - [ ] Papierkorb-Ansicht (Wiederherstellung innerhalb von 30 Tagen)
 - [ ] Wiederherstellung versehentlich verbrauchter Einträge
 - [ ] Konfliktarme Bulk-Undo-Logik
 
-### v0.13.1 — Security Audit: Standard 🔒
+### v0.14.1 — Security Audit: Standard 🔒
 - [ ] Neue Endpoints seit v0.11.2 prüfen
 - [ ] Soft-Delete: kein Daten-Leak durch gelöschte Einträge
 - [ ] Dependency-Scan (pip-audit, npm audit)
 
-### v0.14.0 — Produktzusammenführung & Alias-Logik
+### v0.15.0 — Produktzusammenführung & Alias-Logik
 - [ ] Produkt-Merge (zwei Produkte zu einem zusammenführen)
 - [ ] Alias-Mapping (Banane = Bananen = Bio Banane)
 - [ ] Dubletten-Vorschläge (Levenshtein-Distance auf Produktnamen)

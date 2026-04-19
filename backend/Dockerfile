@@ -21,9 +21,10 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copy application code
 COPY --chown=app:app . .
+COPY --chown=app:app ../docker/backend-entrypoint.sh /entrypoint.sh
 
 USER app
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+ENTRYPOINT ["/entrypoint.sh"]

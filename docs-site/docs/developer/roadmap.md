@@ -7,7 +7,7 @@ title: Roadmap
 
 Die vollständige Roadmap mit allen geplanten Features findest du in der [ROADMAP.md](https://github.com/Thoomaastb/StoreStash/blob/main/docs/ROADMAP.md) im Repository.
 
-## Aktueller Stand: v0.11.5
+## Aktueller Stand: v0.12.0
 
 ✅ Grundgerüst, API, Frontend, CI/CD, Themes, i18n, Kategorien, Audit Log, Sortierung, Filter, Bulk, Barcode Scanner, PWA, Quick Consume, Demo-Modus, **Auth-System** (Setup-Wizard, Login, RBAC, Sessions, API-Keys, Kiosk), **Self-Hosted Fonts** (DSGVO), **Nerd Stats** (Dashboard mit Charts), **Security Audit v0.11.2** (0 offene Findings)
 

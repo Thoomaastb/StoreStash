@@ -1,6 +1,6 @@
 {
   "name": "storestash-frontend",
-  "version": "0.12.0-dev",
+  "version": "0.12.0",
   "private": true,
   "scripts": {
     "dev": "vite dev --host --port 3000",

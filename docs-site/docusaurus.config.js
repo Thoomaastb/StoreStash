@@ -32,7 +32,7 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           routeBasePath: '/',
-          editUrl: undefined, // Repo is private
+          editUrl: 'https://github.com/Thoomaastb/StoreStash/tree/main/docs-site/',
         },
         blog: false,
         theme: {

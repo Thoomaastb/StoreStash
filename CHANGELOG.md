@@ -7,7 +7,35 @@ und dieses Projekt folgt [Semantic Versioning](https://semver.org/lang/de/).
 > Ab v0.3.1 wird dieses Changelog automatisch durch
 > [semantic-release](https://github.com/semantic-release/semantic-release) gepflegt.
 
-## [0.11.5] — 2026-04-03
+## [0.12.0] — 2026-04-19
+
+### 🎉 Erster öffentlicher Release
+
+StoreStash wird unter AGPL-3.0 veröffentlicht. Die Funktionalität entspricht
+v0.11.5, aber die Infrastruktur rund um das Repo ist releasereif gemacht
+worden.
+
+### Geändert
+- **Versionen konsolidiert:** Backend, Frontend, Docs-Site und App-Header
+  verwenden jetzt durchgängig dieselbe Version
+- **`AUTH_ENABLED=false` als First-Run-Default** — Erststart ohne manuellen
+  Setup-Wizard, Auth kann per `.env` aktiviert werden
+- **Docker-Entrypoint:** Backend generiert SECRET_KEY automatisch, wenn leer
+  (mit deutlicher Warnung im Log — empfohlen wird weiterhin explizite Setzung)
+
+### Infrastruktur
+- **Multi-Arch Docker-Images** auf GitHub Container Registry (`linux/amd64`
+  und `linux/arm64`) — direkt nutzbar auf Raspberry Pi, Apple Silicon und
+  Hetzner-ARM-Instanzen
+- **`docker-compose.prod.yml`** — nutzt GHCR-Images statt lokalem Build
+- **SECURITY.md** mit Responsible Disclosure Policy (mail@storestash.app)
+- **CODE_OF_CONDUCT.md** (Contributor Covenant 2.1)
+- **Dependabot** für pip, npm, GitHub Actions und Docker
+- **Docs-Site** live unter `docs.storestash.de` (Cloudflare Pages)
+- **CONTRIBUTING.md** ins Root verschoben, damit GitHub den Hinweis bei PRs
+  automatisch anzeigt
+
+
 
 ### Geändert
 - **Versions-Cleanup:** CHANGELOG, Roadmap, App-Header und alle Versionsreferenzen

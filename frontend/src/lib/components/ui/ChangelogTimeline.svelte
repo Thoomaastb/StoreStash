@@ -12,6 +12,16 @@
 
 	const changelog: ChangelogEntry[] = [
 		{
+			version: '0.12.0', date: '2026-04-19', type: 'minor',
+			highlights: [
+				'Erster öffentlicher Release 🎉',
+				'Multi-Arch Docker-Images auf GHCR (amd64 + arm64)',
+				'Offizielle Docs-Site unter docs.storestash.de',
+				'SECURITY.md mit Responsible Disclosure Policy',
+				'Dependabot für automatische Dependency-Updates',
+			]
+		},
+		{
 			version: '0.11.5', date: '2026-04-03', type: 'patch',
 			highlights: [
 				'Versions-Cleanup: Changelog & Roadmap synchronisiert',
