@@ -109,7 +109,7 @@ jobs:
           d2 --theme 200 --layout elk docs/architecture.d2 docs/architecture.png
 
       - name: Upload diagram artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: architecture-diagram
           path: |
