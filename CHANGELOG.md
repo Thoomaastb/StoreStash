@@ -1,3 +1,10 @@
+## [0.11.5](https://github.com/Thoomaastb/StoreStash/compare/v0.11.4...v0.11.5) (2026-04-19)
+
+
+### Features
+
+* favorites, SVG charts, wider layout, price fix (v0.12.0) ([b15940b](https://github.com/Thoomaastb/StoreStash/commit/b15940b621a04b317388c94d6ece466f2b6b1618))
+
 # Changelog
 
 Alle relevanten Änderungen an StoreStash werden hier dokumentiert.
