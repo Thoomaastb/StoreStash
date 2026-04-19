@@ -1,3 +1,10 @@
+## [0.11.8](https://github.com/Thoomaastb/StoreStash/compare/v0.11.7...v0.11.8) (2026-04-19)
+
+
+### Features
+
+* v0.12.0 — favorites, charts, wider layout, GHCR, launch prep ([de945e6](https://github.com/Thoomaastb/StoreStash/commit/de945e664468bae29767d34f27b414361a393848))
+
 ## [0.11.7](https://github.com/Thoomaastb/StoreStash/compare/v0.11.6...v0.11.7) (2026-04-19)
 
 
