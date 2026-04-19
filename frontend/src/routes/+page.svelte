@@ -21,10 +21,24 @@
 	// Quick consume: products with stock > 0, sorted by total_stock desc (most stocked = most used)
 	$: quickConsumeProducts = $products
 		.filter(p => p.total_stock > 0)
-		.sort((a, b) => b.total_stock - a.total_stock)
-		.slice(0, 8);
+		.sort((a, b) => {
+			if (a.is_favorite !== b.is_favorite) return a.is_favorite ? -1 : 1;
+			return b.total_stock - a.total_stock;
+		})
+		.slice(0, 10);
 
 	let consumingId: string | null = null;
+
+	async function toggleFavorite(product: ProductListItem) {
+		try {
+			const res = await fetch(`/api/v1/products/${product.id}/favorite`, { method: 'PATCH' });
+			if (res.ok) {
+				const data = await res.json();
+				product.is_favorite = data.is_favorite;
+				$products = [...$products];
+			}
+		} catch {}
+	}
 
 	async function loadData() {
 		loading = true;
@@ -131,32 +145,45 @@
 				<div class="grid grid-cols-2 gap-2">
 					{#each quickConsumeProducts as product (product.id)}
 						{@const isConsuming = consumingId === product.id}
-						<button
-							on:click={() => quickConsume(product)}
-							disabled={isConsuming}
-							class="card px-3 py-3 flex items-center gap-2.5 text-left active:scale-[0.96] transition-all duration-100
-							       {isConsuming ? 'opacity-50' : ''}"
-						>
-							<div
-								class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-sm"
-								style={product.category?.color ? `background-color: ${product.category.color}22` : ''}
+						{@const isFav = product.is_favorite}
+						<div class="card px-3 py-3 flex items-center gap-2.5 {isConsuming ? 'opacity-50' : ''}">
+							<button
+								on:click|stopPropagation={() => toggleFavorite(product)}
+								class="w-5 h-5 flex items-center justify-center shrink-0 transition-transform active:scale-125"
+								aria-label={isFav ? 'Favorit entfernen' : 'Als Favorit markieren'}
 							>
-								{product.category?.icon ?? '📦'}
-							</div>
-							<div class="flex-1 min-w-0">
-								<p class="text-xs font-medium truncate">{product.name}</p>
-								<p class="text-[10px] text-surface-400">{product.total_stock}× vorhanden</p>
-							</div>
-							<div class="w-7 h-7 rounded-lg bg-accent-danger/10 flex items-center justify-center shrink-0">
-								{#if isConsuming}
-									<div class="w-3 h-3 border border-accent-danger border-t-transparent rounded-full animate-spin"></div>
+								{#if isFav}
+									<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="text-amber-400"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
 								{:else}
-									<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-accent-danger">
-										<path d="M5 12h14"/>
-									</svg>
+									<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-surface-600"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
 								{/if}
-							</div>
-						</button>
+							</button>
+							<button
+								on:click={() => quickConsume(product)}
+								disabled={isConsuming}
+								class="flex-1 flex items-center gap-2 text-left active:scale-[0.96] transition-all duration-100 min-w-0"
+							>
+								<div
+									class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-sm"
+									style={product.category?.color ? `background-color: ${product.category.color}22` : ''}
+								>
+									{product.category?.icon ?? '📦'}
+								</div>
+								<div class="flex-1 min-w-0">
+									<p class="text-xs font-medium truncate">{product.name}</p>
+									<p class="text-[10px] text-surface-400">{product.total_stock}× vorhanden</p>
+								</div>
+								<div class="w-7 h-7 rounded-lg bg-accent-danger/10 flex items-center justify-center shrink-0">
+									{#if isConsuming}
+										<div class="w-3 h-3 border border-accent-danger border-t-transparent rounded-full animate-spin"></div>
+									{:else}
+										<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-accent-danger">
+											<path d="M5 12h14"/>
+										</svg>
+									{/if}
+								</div>
+							</button>
+						</div>
 					{/each}
 				</div>
 			</section>

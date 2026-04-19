@@ -84,6 +84,7 @@ class ProductBase(BaseModel):
     min_stock_amount: float = Field(0, ge=0)
     default_quantity_unit: str = Field("Stück", max_length=_MAX_UNIT)
     default_best_before_days: Optional[int] = Field(None, ge=0, le=36500)
+    is_favorite: bool = False
 
 
 class ProductCreate(ProductBase):
@@ -99,6 +100,7 @@ class ProductUpdate(BaseModel):
     min_stock_amount: Optional[float] = Field(None, ge=0)
     default_quantity_unit: Optional[str] = Field(None, max_length=_MAX_UNIT)
     default_best_before_days: Optional[int] = Field(None, ge=0, le=36500)
+    is_favorite: Optional[bool] = None
 
 
 class ProductResponse(ProductBase):
@@ -117,6 +119,7 @@ class ProductListResponse(BaseModel):
     category: Optional[CategoryResponse] = None
     default_quantity_unit: str
     min_stock_amount: float
+    is_favorite: bool = False
     total_stock: float = 0
 
 

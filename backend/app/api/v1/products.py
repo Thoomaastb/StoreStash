@@ -96,3 +96,16 @@ async def delete_product(product_id: uuid.UUID, db: AsyncSession = Depends(get_d
     deleted = await svc.delete_product(db, product_id)
     if not deleted:
         raise HTTPException(status_code=404, detail="Product not found")
+
+
+@router.patch("/{product_id}/favorite")
+async def toggle_favorite(product_id: uuid.UUID, db: AsyncSession = Depends(get_db)):
+    """Toggle the is_favorite flag on a product."""
+    product = await svc.get_product(db, product_id)
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    product.is_favorite = not product.is_favorite
+    await db.flush()
+    await db.commit()
+    await db.refresh(product)
+    return {"id": str(product.id), "is_favorite": product.is_favorite}

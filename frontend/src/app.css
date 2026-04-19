@@ -112,9 +112,9 @@
 		padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px);
 	}
 
-	/* Page container for mobile-first */
+	/* Page container — responsive width */
 	.page {
-		@apply max-w-2xl mx-auto px-4 pb-24 pt-4;
+		@apply max-w-5xl mx-auto px-4 pb-24 pt-4;
 	}
 }
 

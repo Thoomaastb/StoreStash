@@ -47,6 +47,7 @@ export interface ProductListItem {
 	category?: Category | null;
 	default_quantity_unit: string;
 	min_stock_amount: number;
+	is_favorite: boolean;
 	total_stock: number;
 }
 

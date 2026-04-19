@@ -31,7 +31,7 @@
 	       backdrop-blur-xl border-t border-surface-200/50 dark:border-surface-800/50
 	       pb-safe"
 >
-	<div class="max-w-2xl mx-auto flex items-stretch">
+	<div class="max-w-5xl mx-auto flex items-stretch">
 		{#each navItems as item}
 			{@const active = isActive(item.href, $page.url.pathname)}
 			<a

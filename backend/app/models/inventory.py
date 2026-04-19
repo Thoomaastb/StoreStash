@@ -88,6 +88,7 @@ class Product(Base):
     min_stock_amount: Mapped[float] = mapped_column(Float, default=0)
     default_quantity_unit: Mapped[str] = mapped_column(String(50), default="Stück")
     default_best_before_days: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    is_favorite: Mapped[bool] = mapped_column(default=False)
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()

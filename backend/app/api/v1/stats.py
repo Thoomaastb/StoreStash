@@ -21,8 +21,8 @@ router = APIRouter(prefix="/stats", tags=["Stats"], dependencies=[Depends(get_cu
 async def stats_overview(db: AsyncSession = Depends(get_db)):
     """High-level stats: total value, product count, stock count, etc."""
 
-    # Total inventory value (sum of price * amount)
-    value_query = select(func.coalesce(func.sum(StockEntry.price * StockEntry.amount), 0))
+    # Total inventory value (sum of purchase price per entry)
+    value_query = select(func.coalesce(func.sum(StockEntry.price), 0))
     total_value = (await db.execute(value_query)).scalar() or 0
 
     # Counts
@@ -75,7 +75,7 @@ async def stats_by_category(db: AsyncSession = Depends(get_db)):
             Category.color,
             func.count(Product.id).label("product_count"),
             func.coalesce(func.sum(StockEntry.amount), 0).label("total_amount"),
-            func.coalesce(func.sum(StockEntry.price * StockEntry.amount), 0).label("total_value"),
+            func.coalesce(func.sum(StockEntry.price), 0).label("total_value"),
         )
         .select_from(Category)
         .outerjoin(Product, Product.category_id == Category.id)
@@ -111,7 +111,7 @@ async def stats_by_location(db: AsyncSession = Depends(get_db)):
             Location.is_freezer,
             func.count(StockEntry.id).label("entry_count"),
             func.coalesce(func.sum(StockEntry.amount), 0).label("total_amount"),
-            func.coalesce(func.sum(StockEntry.price * StockEntry.amount), 0).label("total_value"),
+            func.coalesce(func.sum(StockEntry.price), 0).label("total_value"),
         )
         .select_from(Location)
         .outerjoin(StockEntry, StockEntry.location_id == Location.id)

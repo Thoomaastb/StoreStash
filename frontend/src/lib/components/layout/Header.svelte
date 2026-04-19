@@ -9,11 +9,11 @@
 	export let showBack: boolean = false;
 	export let showVersion: boolean = false;
 
-	const version = '0.11.5';
+	const version = '0.12.0';
 </script>
 
 <header class="sticky top-0 z-30 bg-surface-50/80 dark:bg-surface-950/80 backdrop-blur-xl pt-safe">
-	<div class="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
+	<div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-3">
 		{#if showBack}
 			<a
 				href="/"
