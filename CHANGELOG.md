@@ -1,3 +1,10 @@
+## [0.11.7](https://github.com/Thoomaastb/StoreStash/compare/v0.11.6...v0.11.7) (2026-04-19)
+
+
+### Bugfixes
+
+* workflow fix ([66194a6](https://github.com/Thoomaastb/StoreStash/commit/66194a69c5df16150ce0516e33b98d440114a86d))
+
 ## [0.11.6](https://github.com/Thoomaastb/StoreStash/compare/v0.11.5...v0.11.6) (2026-04-19)
 
 
