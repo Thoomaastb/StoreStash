@@ -61,7 +61,8 @@ StoreStash is a modern inventory management app inspired by [Grocy](https://groc
 </p>
 
 <p align="center">
-  <em>Settings with themes & language — Same dashboard in Light Mode</em>
+  <em>Settings with themes &amp; language — Same dashboard in Light Mode</em>
+</p>
 </p>
 
 ---
