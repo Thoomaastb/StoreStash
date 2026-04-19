@@ -1,3 +1,10 @@
+## [0.11.6](https://github.com/Thoomaastb/StoreStash/compare/v0.11.5...v0.11.6) (2026-04-19)
+
+
+### Features
+
+* v0.12.0 launch prep — GHCR, dependabot, entrypoint, community files, launch materials ([abb9fae](https://github.com/Thoomaastb/StoreStash/commit/abb9fae8d495f740f0ce32f9d3a23323b98cd606))
+
 ## [0.11.5](https://github.com/Thoomaastb/StoreStash/compare/v0.11.4...v0.11.5) (2026-04-19)
 
 
