@@ -72,7 +72,7 @@ jobs:
             type=semver,pattern={{major}}.{{minor}},value=v${{ needs.release.outputs.new_release_version }}
             type=raw,value=latest
 
-      - uses: docker/build-push-action@v5
+      - uses: docker/build-push-action@v7
         with:
           context: ./${{ matrix.component }}
           platforms: linux/amd64,linux/arm64
