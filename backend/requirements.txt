@@ -15,7 +15,7 @@ pydantic==2.10.3          # MIT License
 pydantic-settings==2.7.0  # MIT License
 
 # Security
-argon2-cffi==23.1.0              # BSD License — OWASP recommended password hashing
+argon2-cffi==25.1.0              # BSD License — OWASP recommended password hashing
 python-jose[cryptography]==3.3.0  # MIT License
 
 # Utilities
