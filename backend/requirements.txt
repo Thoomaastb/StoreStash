@@ -3,7 +3,7 @@
 
 # Web Framework
 fastapi==0.115.6          # MIT License
-uvicorn[standard]==0.34.0 # BSD License
+uvicorn[standard]==0.44.0 # BSD License
 
 # Database
 sqlalchemy[asyncio]==2.0.36  # MIT License
