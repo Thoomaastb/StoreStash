@@ -2,7 +2,7 @@
 # All packages are MIT or compatible with AGPL-3.0
 
 # Web Framework
-fastapi==0.115.6          # MIT License
+fastapi==0.136.1          # MIT License
 uvicorn[standard]==0.34.0 # BSD License
 
 # Database
