@@ -11,7 +11,7 @@ asyncpg==0.30.0              # Apache 2.0 License
 alembic==1.14.0              # MIT License
 
 # Validation & Serialization
-pydantic==2.10.3          # MIT License
+pydantic==2.13.4          # MIT License
 pydantic-settings==2.7.0  # MIT License
 
 # Security
