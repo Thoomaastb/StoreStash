@@ -19,5 +19,5 @@ argon2-cffi==23.1.0              # BSD License — OWASP recommended password ha
 python-jose[cryptography]==3.3.0  # MIT License
 
 # Utilities
-python-multipart==0.0.18  # Apache 2.0 License
+python-multipart==0.0.28  # Apache 2.0 License
 httpx==0.28.1              # BSD License
